@@ -141,7 +141,7 @@ function page({ c, now, closures, hits, parking, live, nearby, players, tr = {} 
   // 在 LINE 問 Tennis Nut 這座球場（11-28：LINE 是不裝 App 也能用的另一條路）。台灣的球場才放
   // ——LINE 在台灣人人都有；連結打開跟 Nutty 的一對一、先填好這一句（沒加好友 LINE 會先請他加）。
   const askLine = c.country === "TW"
-    ? `<p class="nudge line-ask">不想裝 App？<a href="https://line.me/R/oaMessage/${encodeURIComponent("@tennisnut")}/?${encodeURIComponent(`${c.name}現在能打嗎`)}" target="_blank" rel="noopener">在 LINE 問 Tennis Nut「${h(c.name)}現在能打嗎」</a>，隨時看得到場況。</p>`
+    ? `<p class="nudge line-ask"><a href="https://line.me/R/oaMessage/${encodeURIComponent("@tennisnut")}/?${encodeURIComponent(`${c.name}現在能打嗎`)}" target="_blank" rel="noopener">在 LINE 問 Tennis Nut「${h(c.name)}現在能打嗎」</a>，隨時看得到場況。</p>`
     : "";
   const liveHtml = live && live.playing_now > 0
     ? `<p class="live"><span class="pulse"></span>現在 ${live.playing_now} 人在這裡打球</p>`
