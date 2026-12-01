@@ -7,6 +7,69 @@
   ],
   "releases": [
     {
+      "build": 2980,
+      "version": "1.54.0",
+      "date": "2026-12-01",
+      "title": "第 1.54 版更新：打球賺的堅果，換得到 Tennis Nut 周邊了",
+      "summary": "我的堅果 → 堅果用途 → Tennis Nut 周邊：打球、回報球場資訊賺的堅果可以換貼紙，寄到你家；排汗衫和軟膠吊飾開放登記，人數夠了才會做。",
+      "highlights": [
+        {
+          "emoji": "🎁",
+          "title": "Tennis Nut 周邊",
+          "body": "在我的堅果 → 堅果用途 → Tennis Nut 周邊。打球、回報球場資訊賺的堅果，可以換 Tennis Nut 貼紙（綠、白兩款），寄到你家。\n\n註冊禮不算在內，算的是你自己在球場上賺的那一份。"
+        },
+        {
+          "emoji": "👕",
+          "title": "排汗衫和吊飾：先登記",
+          "body": "涼感排汗衫和軟膠吊飾還沒開賣。選好顏色、尺寸和數量就能登記，一次可以選好幾種顏色，也看得到每個顏色已經登記了幾件。\n\n人數夠了才會訂做，開賣時會通知你，到時候再決定要不要買。"
+        },
+        {
+          "emoji": "🎓",
+          "title": "專家諮詢一個價錢",
+          "body": "開一次諮詢 100 堅果，描述和影片一起給教練看；之後在對話裡追問、再傳影片都不另外扣。教練回覆時限 5 天，婉拒或逾時沒回會全額退還。"
+        },
+        {
+          "emoji": "🌰",
+          "title": "我的堅果更簡潔",
+          "body": "餘額縮成一列，堅果用途移到最上面。"
+        }
+      ],
+      "fixes": [
+        "取消約球可以附上理由（下雨、場地沒借到⋯），通知和約球對話都看得到",
+        "打開在別台裝置收到的確認信，不會再被記成當機"
+      ],
+      "en": {
+        "title": "v1.54 · Trade the nuts you earn for Tennis Nut merch",
+        "summary": "My nuts → What nuts are for → Tennis Nut merch: trade nuts you earn by playing and reporting courts for stickers mailed to you. The dry-fit tee and soft keychain are open for sign-ups; we make them once enough people want them.",
+        "highlights": [
+          {
+            "emoji": "🎁",
+            "title": "Tennis Nut merch",
+            "body": "Under My nuts → What nuts are for → Tennis Nut merch. Nuts you earn by playing and reporting courts can be traded for Tennis Nut stickers (green or white), mailed to you.\n\nThe welcome bonus doesn't count; it's the nuts you earned on court."
+          },
+          {
+            "emoji": "👕",
+            "title": "Tee and keychain: sign up first",
+            "body": "The dry-fit tee and soft keychain aren't on sale yet. Pick colours, sizes and quantities to sign up, several colours at once, and see how many pieces each colour has.\n\nWe make them once enough people sign up and let you know when they go on sale; you decide then whether to buy."
+          },
+          {
+            "emoji": "🎓",
+            "title": "One price for expert consults",
+            "body": "A consult is 100 nuts, with your description and videos together. Follow-ups and more videos in the chat are free. Coaches reply within 5 days; if they decline or time out, you get a full refund."
+          },
+          {
+            "emoji": "🌰",
+            "title": "A slimmer My nuts",
+            "body": "The balance is a single line and the uses are listed first."
+          }
+        ],
+        "fixes": [
+          "Add a reason when cancelling a hit (rain, no court…); it shows in the notification and the hit chat",
+          "Opening a confirmation email sent from another device no longer counts as a crash"
+        ]
+      }
+    },
+    {
       "build": 2900,
       "version": "1.48.0",
       "date": "2026-11-21",
@@ -1703,8 +1766,8 @@
       "icon": "📖",
       "image": "/shot-2690-bag.jpg",
       "verified": {
-        "build": "2960",
-        "date": "2026-11-28"
+        "build": "2980",
+        "date": "2026-12-01"
       }
     },
     {
@@ -1713,8 +1776,8 @@
       "href": "/line",
       "icon": "💬",
       "verified": {
-        "build": "2960",
-        "date": "2026-11-29"
+        "build": "2980",
+        "date": "2026-12-01"
       }
     },
     {
@@ -1724,8 +1787,8 @@
       "icon": "🚀",
       "image": "/og-getting-started.png",
       "verified": {
-        "build": "2960",
-        "date": "2026-11-28"
+        "build": "2980",
+        "date": "2026-12-01"
       }
     },
     {
@@ -1734,8 +1797,8 @@
       "href": "/add-friend",
       "icon": "🤝",
       "verified": {
-        "build": "2960",
-        "date": "2026-11-28"
+        "build": "2980",
+        "date": "2026-12-01"
       }
     },
     {
@@ -1744,8 +1807,8 @@
       "href": "/hit",
       "icon": "🎾",
       "verified": {
-        "build": "2960",
-        "date": "2026-11-28"
+        "build": "2980",
+        "date": "2026-12-01"
       }
     },
     {
@@ -1754,8 +1817,8 @@
       "href": "/consultation",
       "icon": "💬",
       "verified": {
-        "build": "2960",
-        "date": "2026-11-28"
+        "build": "2980",
+        "date": "2026-12-01"
       }
     },
     {
@@ -1764,8 +1827,8 @@
       "href": "/consultation-flow",
       "icon": "🧭",
       "verified": {
-        "build": "2960",
-        "date": "2026-11-28"
+        "build": "2980",
+        "date": "2026-12-01"
       }
     },
     {
@@ -1774,8 +1837,8 @@
       "href": "/nuts",
       "icon": "🌰",
       "verified": {
-        "build": "2960",
-        "date": "2026-11-28"
+        "build": "2980",
+        "date": "2026-12-01"
       }
     },
     {
@@ -1784,8 +1847,8 @@
       "href": "/passport",
       "icon": "🛂",
       "verified": {
-        "build": "2960",
-        "date": "2026-11-28"
+        "build": "2980",
+        "date": "2026-12-01"
       }
     },
     {
@@ -1794,8 +1857,8 @@
       "href": "/favourites",
       "icon": "❤️",
       "verified": {
-        "build": "2960",
-        "date": "2026-11-28"
+        "build": "2980",
+        "date": "2026-12-01"
       }
     },
     {
@@ -1804,8 +1867,8 @@
       "href": "/live-presence",
       "icon": "📍",
       "verified": {
-        "build": "2960",
-        "date": "2026-11-28"
+        "build": "2980",
+        "date": "2026-12-01"
       }
     },
     {
@@ -1814,8 +1877,8 @@
       "href": "/friends",
       "icon": "👥",
       "verified": {
-        "build": "2960",
-        "date": "2026-11-28"
+        "build": "2980",
+        "date": "2026-12-01"
       }
     },
     {
@@ -1824,8 +1887,8 @@
       "href": "/practice-log",
       "icon": "📓",
       "verified": {
-        "build": "2960",
-        "date": "2026-11-28"
+        "build": "2980",
+        "date": "2026-12-01"
       }
     },
     {
@@ -1834,8 +1897,8 @@
       "href": "/teams",
       "icon": "🏳️",
       "verified": {
-        "build": "2960",
-        "date": "2026-11-28"
+        "build": "2980",
+        "date": "2026-12-01"
       }
     },
     {
@@ -1844,8 +1907,8 @@
       "href": "/match-log",
       "icon": "🏆",
       "verified": {
-        "build": "2960",
-        "date": "2026-11-28"
+        "build": "2980",
+        "date": "2026-12-01"
       }
     },
     {
@@ -1854,8 +1917,8 @@
       "href": "/gear-posts",
       "icon": "🎾",
       "verified": {
-        "build": "2960",
-        "date": "2026-11-28"
+        "build": "2980",
+        "date": "2026-12-01"
       }
     },
     {
@@ -1864,8 +1927,8 @@
       "href": "/dev-chat",
       "icon": "💬",
       "verified": {
-        "build": "2960",
-        "date": "2026-11-28"
+        "build": "2980",
+        "date": "2026-12-01"
       }
     }
   ]

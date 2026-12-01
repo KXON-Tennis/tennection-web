@@ -6,8 +6,8 @@
    "blurb": "從註冊、球袋、裝備心得、加好友與聊天、練習比賽、約球、球隊，到諮詢、回報球場、沉浸模式和合作店家——每個功能在哪裡、怎麼用。",
    "url": "https://tennisnut.kxon.net/app-guide",
    "verified": {
-    "build": "2960",
-    "date": "2026-11-28"
+    "build": "2980",
+    "date": "2026-12-01"
    },
    "sections": [
     {
@@ -123,8 +123,8 @@
    "blurb": "兩種用法、不用裝 App：給自己用——加 Tennis Nut 好友查球場、記這一場、排空檔、看護照；給球友群組用——拉進群組揪球數 +1、秀大家的護照、把群組登錄成球隊。",
    "url": "https://tennisnut.kxon.net/line",
    "verified": {
-    "build": "2960",
-    "date": "2026-11-29"
+    "build": "2980",
+    "date": "2026-12-01"
    },
    "sections": [
     {
@@ -160,8 +160,8 @@
    "blurb": "裝備、好友、最愛球場、地圖、記第一筆練習、試一個挑戰、問專家——走完一遍，App 就會開始替你做事。",
    "url": "https://tennisnut.kxon.net/getting-started",
    "verified": {
-    "build": "2960",
-    "date": "2026-11-28"
+    "build": "2980",
+    "date": "2026-12-01"
    },
    "sections": [
     {
@@ -212,8 +212,8 @@
    "blurb": "面對面掃一下、把 ID 傳給他，或把別人給你的 ID 貼上。入口在護照：球員證旁的「掃描對方」，或「我的好友」的「＋新增」。",
    "url": "https://tennisnut.kxon.net/add-friend",
    "verified": {
-    "build": "2960",
-    "date": "2026-11-28"
+    "build": "2980",
+    "date": "2026-12-01"
    },
    "sections": [
     {
@@ -244,8 +244,8 @@
    "blurb": "說出你什麼時候有空、在地圖上找球友、約一場球，再在約球對話裡講好細節。",
    "url": "https://tennisnut.kxon.net/hit",
    "verified": {
-    "build": "2960",
-    "date": "2026-11-28"
+    "build": "2980",
+    "date": "2026-12-01"
    },
    "sections": [
     {
@@ -291,8 +291,8 @@
    "blurb": "開案計一次專家諮詢（含影片，100 堅果），之後聊天免費、要再一份正式解答才用堅果；教練答不了會全額退還。而堅果只從打球來。",
    "url": "https://tennisnut.kxon.net/consultation",
    "verified": {
-    "build": "2960",
-    "date": "2026-11-28"
+    "build": "2980",
+    "date": "2026-12-01"
    },
    "sections": [
     {
@@ -333,8 +333,8 @@
    "blurb": "四個階段、什麼時候扣堅果、專家答不了怎麼辦，還有結案時那份處方箋。",
    "url": "https://tennisnut.kxon.net/consultation-flow",
    "verified": {
-    "build": "2960",
-    "date": "2026-11-28"
+    "build": "2980",
+    "date": "2026-12-01"
    },
    "sections": [
     {
@@ -365,8 +365,8 @@
    "blurb": "只有一個入口和一個出口：打球與維護球場資料賺，卡住的時候換一份專家解答。買不到。",
    "url": "https://tennisnut.kxon.net/nuts",
    "verified": {
-    "build": "2960",
-    "date": "2026-11-28"
+    "build": "2980",
+    "date": "2026-12-01"
    },
    "sections": [
     {
@@ -377,7 +377,7 @@
     {
      "id": "s2",
      "heading": "怎麼用",
-     "text": "用途 堅果 \n專家的一份正式解答 · 專家諮詢（含影片） 100 \nTennis Nut 周邊（即將推出） 150 起 \n和專家聊天不用堅果。 問清楚、補充說明、傳一段影片給他看、他反問你幾句，\n這些都免費；只有你按「追加專業提問」、要一份正式解答時才扣。\n而且 專家婉拒或逾時沒回，堅果會全額退還 。你不會因為等不到答案而損失點數。"
+     "text": "用途 堅果 \n專家的一份正式解答 · 專家諮詢（含影片） 100 \nTennis Nut 周邊 · 貼紙；排汗衫、吊飾開放登記 150 起 \n和專家聊天不用堅果。 問清楚、補充說明、傳一段影片給他看、他反問你幾句，\n這些都免費；只有你按「追加專業提問」、要一份正式解答時才扣。\n而且 專家婉拒或逾時沒回，堅果會全額退還 。你不會因為等不到答案而損失點數。"
     },
     {
      "id": "s3",
@@ -392,8 +392,8 @@
    "blurb": "去過的球場、練過的時數、手上那支拍——每一格都是別的地方順手做完就長出來的。",
    "url": "https://tennisnut.kxon.net/passport",
    "verified": {
-    "build": "2960",
-    "date": "2026-11-28"
+    "build": "2980",
+    "date": "2026-12-01"
    },
    "sections": [
     {
@@ -414,8 +414,8 @@
    "blurb": "把球場加進最愛，是這個 App 裡唯一一個讓陌生人的球局主動找上你的開關。",
    "url": "https://tennisnut.kxon.net/favourites",
    "verified": {
-    "build": "2960",
-    "date": "2026-11-28"
+    "build": "2980",
+    "date": "2026-12-01"
    },
    "sections": [
     {
@@ -431,8 +431,8 @@
    "blurb": "沒有按鈕，你到了球場它自己會亮。地圖上是數字，好友會知道是你；要不要讓附近的球友看到你的名字，由你決定。",
    "url": "https://tennisnut.kxon.net/live-presence",
    "verified": {
-    "build": "2960",
-    "date": "2026-11-28"
+    "build": "2980",
+    "date": "2026-12-01"
    },
    "sections": [
     {
@@ -463,8 +463,8 @@
    "blurb": "陌生人看得到你在哪打過球，好友看得到你這一週打了什麼。七件事會不一樣，但好友不是門票。",
    "url": "https://tennisnut.kxon.net/friends",
    "verified": {
-    "build": "2960",
-    "date": "2026-11-28"
+    "build": "2980",
+    "date": "2026-12-01"
    },
    "sections": [
     {
@@ -495,8 +495,8 @@
    "blurb": "必填只有球場和時長。200 公尺內才給堅果，事後補記一樣留得住時數和征服。",
    "url": "https://tennisnut.kxon.net/practice-log",
    "verified": {
-    "build": "2960",
-    "date": "2026-11-28"
+    "build": "2980",
+    "date": "2026-12-01"
    },
    "sections": [
     {
@@ -532,8 +532,8 @@
    "blurb": "建隊要指定一座主場，那座球場從此列出你們——陌生球友因此找得到你們。",
    "url": "https://tennisnut.kxon.net/teams",
    "verified": {
-    "build": "2960",
-    "date": "2026-11-28"
+    "build": "2980",
+    "date": "2026-12-01"
    },
    "sections": [
     {
@@ -584,8 +584,8 @@
    "blurb": "填完比分勝負自己算。把球友標成搭檔或對手，他確認後這場也會進他的護照；人都在場邊，用沉浸模式當場記、當場確認。",
    "url": "https://tennisnut.kxon.net/match-log",
    "verified": {
-    "build": "2960",
-    "date": "2026-11-28"
+    "build": "2980",
+    "date": "2026-12-01"
    },
    "sections": [
     {
@@ -621,8 +621,8 @@
    "blurb": "從自己的球袋裡選一件，或選兩件來比。所有人都看得到，想追問可以直接留言；三個人說有用就有 10 顆堅果。",
    "url": "https://tennisnut.kxon.net/gear-posts",
    "verified": {
-    "build": "2960",
-    "date": "2026-11-28"
+    "build": "2980",
+    "date": "2026-12-01"
    },
    "sections": [
     {
@@ -668,8 +668,8 @@
    "blurb": "想要的功能、用不順的地方，或只是想說說話——直接到開發者手上，回覆會通知你。",
    "url": "https://tennisnut.kxon.net/dev-chat",
    "verified": {
-    "build": "2960",
-    "date": "2026-11-28"
+    "build": "2980",
+    "date": "2026-12-01"
    },
    "sections": [
     {
