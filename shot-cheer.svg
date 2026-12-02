@@ -4,8 +4,14 @@
   <rect x="154" y="20" width="52" height="5" rx="2.5" fill="#C9C5B8"/>
   <text x="32" y="62" font-size="13" fill="#9BA29B" font-weight="700" text-anchor="start">球友動態</text>
   <text x="328" y="62" font-size="13" fill="#007C72" font-weight="700" text-anchor="end">全部 ›</text>
-  <circle cx="48" cy="98" r="18" fill="#E3EFEC"/>
-  <text x="48" y="104.5" font-size="18" fill="#007C72" font-weight="700" text-anchor="middle">傑</text>
+  <clipPath id="fc4"><circle cx="48" cy="98" r="19"/></clipPath>
+  <circle cx="48" cy="98" r="19" fill="#E9F1E4" stroke="#DCE8D3" stroke-width="1.5"/>
+  <g clip-path="url(#fc4)">
+    <rect x="33.8" y="107.1" width="28.5" height="19.0" rx="8.6" fill="#F0B03F"/>
+    <rect x="45.3" y="100.3" width="5.3" height="8.0" fill="#C99069"/>
+    <ellipse cx="48" cy="96.1" rx="6.5" ry="7.6" fill="#C99069"/>
+    <path d="M41.4 95.7 Q41.2 87.4 48.0 87.4 Q54.8 87.4 54.6 94.6 Q49.9 91.2 41.4 95.7 Z" fill="#2A2522"/>
+  </g>
   <text x="76" y="94" font-size="14" fill="#2B3A33" font-weight="700" text-anchor="start">阿傑</text>
   <text x="112" y="94" font-size="12.5" fill="#6E776F" font-weight="500" text-anchor="start">練習 1h</text>
   <text x="76" y="114" font-size="11.5" fill="#9BA29B" font-weight="500" text-anchor="start">中路網球場 · 昨天</text>
@@ -14,8 +20,15 @@
   <rect x="170" y="128" width="84" height="28" rx="14" fill="#FFFFFF" stroke="#ECEAE2"/>
   <text x="212.0" y="146.5" font-size="12" fill="#6E776F" font-weight="600" text-anchor="middle">💬 留言 1</text>
   <rect x="32" y="172" width="296" height="1" fill="#ECEAE2"/>
-  <circle cx="48" cy="204" r="18" fill="#E3EFEC"/>
-  <text x="48" y="210.5" font-size="18" fill="#007C72" font-weight="700" text-anchor="middle">美</text>
+  <clipPath id="fc5"><circle cx="48" cy="204" r="19"/></clipPath>
+  <circle cx="48" cy="204" r="19" fill="#E9F1E4" stroke="#DCE8D3" stroke-width="1.5"/>
+  <g clip-path="url(#fc5)">
+    <circle cx="56.0" cy="198.7" r="3.8" fill="#2A2522"/>
+    <rect x="33.8" y="213.1" width="28.5" height="19.0" rx="8.6" fill="#BFE163"/>
+    <rect x="45.3" y="206.3" width="5.3" height="8.0" fill="#EDBF9B"/>
+    <ellipse cx="48" cy="202.1" rx="6.5" ry="7.6" fill="#EDBF9B"/>
+    <path d="M41.4 201.7 Q41.2 193.4 48.0 193.4 Q54.8 193.4 54.6 200.6 Q49.9 197.2 41.4 201.7 Z" fill="#2A2522"/>
+  </g>
   <text x="76" y="200" font-size="14" fill="#2B3A33" font-weight="700" text-anchor="start">小美</text>
   <text x="112" y="200" font-size="12.5" fill="#6E776F" font-weight="500" text-anchor="start">練習 1.5h</text>
   <text x="76" y="220" font-size="11.5" fill="#9BA29B" font-weight="500" text-anchor="start">鎮海網球場 · 2 天前</text>
