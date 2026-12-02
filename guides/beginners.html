@@ -1,0 +1,69 @@
+<!-- 只放內容：head、頁首、頁尾一律由 build-updates.mjs 套用同一個殼。 -->
+<!-- 依打法分的入口頁（Kayson 12-03）：新手不確定要不要找教練時，先用註冊送的堅果請專家看。
+     9 月起的諮詢 3 件裡有 2 件是註冊一週內的初學者——用的人就是他們，只是多數人不知道有這條路。 -->
+<style>
+    h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 28px; line-height: 1.4; margin: 8px 0 28px; text-wrap: balance; }
+    .rel-back { display: inline-block; font-size: 14px; color: var(--text-tertiary); margin-bottom: 16px; }
+    .moments { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; }
+    .moments h2 { font-size: 14px; font-weight: 700; color: var(--accent); letter-spacing: .04em; margin: 0 0 4px; }
+    .moments p { color: var(--text-primary); font-size: 16px; line-height: 1.75; margin: 0; }
+    .moments figure { margin: 14px 0 0; }
+    .moments figure img { display: block; width: 100%; max-width: 280px; height: auto; border-radius: 12px; }
+    .how { display: inline-block; margin-top: 8px; font-size: 13.5px; color: var(--text-tertiary); text-decoration: none; }
+    .how:hover { color: var(--accent); }
+    @media (min-width: 720px) {
+      .moments li { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; align-items: start; }
+      .moments figure { margin: 0; }
+    }
+    .guide-foot { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
+                  font-size: 14px; color: var(--text-tertiary); line-height: 1.9; }
+    .guide-foot a { color: var(--accent); text-decoration: none; margin-right: 14px; white-space: nowrap; }
+</style>
+  <article class="container rel">
+    <a class="rel-back" href="/blog">← 最新情報</a>
+    <span class="tag-line">🌰 你平常怎麼打球</span>
+    <h1>剛開始打，還不確定要不要找教練。</h1>
+
+    <ol class="moments">
+      <li>
+        <div>
+          <h2>打球的時候</h2>
+          <p>請球友幫你拍一段十幾秒的影片。</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h2>回家</h2>
+          <p>在 Tennis Nut 選一位專家，附上這段影片。用的是註冊時送的堅果。</p>
+          <a class="how" href="/consultation">怎麼用 → 諮詢</a>
+        </div>
+        <figure><img src="/shot-case-pick.svg" alt="諮詢首頁：兩個類別與瀏覽全部專家" loading="lazy" /></figure>
+      </li>
+      <li>
+        <div>
+          <h2>專家回覆</h2>
+          <p>他會寫下你現在最主要的問題，和接下來可以怎麼練。</p>
+          <a class="how" href="/consultation-flow">怎麼用 → 一則諮詢從頭到尾</a>
+        </div>
+        <figure><img src="/shot-case-rx.svg" alt="結案處方箋：主要問題、教練評語、後續追蹤" loading="lazy" /></figure>
+      </li>
+      <li>
+        <div>
+          <h2>看完</h2>
+          <p>再決定，要不要找教練。</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h2>之後</h2>
+          <p>每次在球場記練習，堅果會再多一些，下次卡住還能再問。</p>
+          <a class="how" href="/nuts">怎麼用 → 堅果</a>
+        </div>
+        <figure><img src="/shot-nuts.svg" alt="我的堅果：餘額與收支明細" loading="lazy" /></figure>
+      </li>
+    </ol>
+
+    <p class="guide-foot">
+      其他打法：<a href="/with-friends">每週跟同一群人打</a><a href="/hit">想找程度差不多的人打</a>
+    </p>
+  </article>

@@ -1004,6 +1004,16 @@
       margin: 0 0 18px;
     }
 
+    /* 你平常怎麼打球？——依打法分的入口（12-03）。一列一種，用他自己會說的話，
+       點進去是那種人一週裡的幾個時刻（guides/with-friends、beginners）。 */
+    .ways { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+    .ways a { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+              padding: 15px 18px; border: 1px solid var(--border); border-radius: 14px;
+              background: var(--surface); color: var(--text-primary); text-decoration: none;
+              font-size: 16px; font-weight: 600; }
+    .ways a:hover, .ways a:focus-visible { border-color: var(--accent); }
+    .ways .go { color: var(--accent); font-size: 20px; line-height: 1; }
+
     /* ── 三大價值 ─────────────────────────────────────────────────
        The old block had four features, each carrying one or two full phone
        screenshots. That is what made the page read as documentation: a
@@ -1782,6 +1792,16 @@
       </div>
     </a>
     <p class="travel-link"><a href="/travel">要出國打球？東京、大阪、首爾、台北⋯旅客訂得到的球場、價格和怎麼訂 →</a></p>
+
+    <!-- ── 你平常怎麼打球？依打法分的入口（12-03）。還沒寫的打法先不列 ── -->
+    <section class="section" id="ways">
+      <h2 class="section-h">你平常怎麼打球？</h2>
+      <ul class="ways">
+        <li><a href="/with-friends"><span>每週跟同一群人打</span><span class="go" aria-hidden="true">›</span></a></li>
+        <li><a href="/beginners"><span>剛開始打，還不確定要不要找教練</span><span class="go" aria-hidden="true">›</span></a></li>
+        <li><a href="#hit"><span>想找程度差不多的人打</span><span class="go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
 
     <!-- ── 直接說：按＋講一句話。播放方式同上面的短片 ── -->
     <section class="section film-wrap">

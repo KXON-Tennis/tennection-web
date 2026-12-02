@@ -1,0 +1,72 @@
+<!-- 只放內容：head、頁首、頁尾一律由 build-updates.mjs 套用同一個殼。 -->
+<!-- 依打法分的入口頁（Kayson 12-03）：不教怎麼用，只放那一種人一週裡的幾個時刻，
+     每個時刻兩行＋一張示意圖，「怎麼用」連回原本的功能頁。每一句都對過 App（1.56.0）。 -->
+<style>
+    h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 28px; line-height: 1.4; margin: 8px 0 28px; text-wrap: balance; }
+    .rel-back { display: inline-block; font-size: 14px; color: var(--text-tertiary); margin-bottom: 16px; }
+    .moments { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; }
+    .moments h2 { font-size: 14px; font-weight: 700; color: var(--accent); letter-spacing: .04em; margin: 0 0 4px; }
+    .moments p { color: var(--text-primary); font-size: 16px; line-height: 1.75; margin: 0; }
+    .moments figure { margin: 14px 0 0; }
+    .moments figure img { display: block; width: 100%; max-width: 280px; height: auto; }
+    .how { display: inline-block; margin-top: 8px; font-size: 13.5px; color: var(--text-tertiary); text-decoration: none; }
+    .how:hover { color: var(--accent); }
+    @media (min-width: 720px) {
+      .moments li { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; align-items: start; }
+      .moments figure { margin: 0; }
+    }
+    .guide-foot { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
+                  font-size: 14px; color: var(--text-tertiary); line-height: 1.9; }
+    .guide-foot a { color: var(--accent); text-decoration: none; margin-right: 14px; white-space: nowrap; }
+</style>
+  <article class="container rel">
+    <a class="rel-back" href="/blog">← 最新情報</a>
+    <span class="tag-line">🌰 你平常怎麼打球</span>
+    <h1>每週三晚上，老地方，老面孔。</h1>
+
+    <ol class="moments">
+      <li>
+        <div>
+          <h2>打完</h2>
+          <p>一個人記一筆，標上一起打的人。他們按 <b class="ui">有，算我一份</b>，這一場也就在他們的紀錄裡。</p>
+          <a class="how" href="/practice-log">怎麼用 → 我的練習</a>
+        </div>
+        <figure><img src="/shot-practice-tagged.svg" alt="好友標記你一起練習：阿傑 記錄了跟你一起練習，按「有，算我一份」就加進你的紀錄" loading="lazy" /></figure>
+      </li>
+      <li>
+        <div>
+          <h2>拍團體照的時候</h2>
+          <p>貼上球隊的貼紙：今天來了幾位、在哪座球場，還有這個月一起打了幾次。</p>
+          <a class="how" href="/teams">怎麼用 → 球隊</a>
+        </div>
+        <figure><img src="/shot-team-sticker.svg" alt="團體照上的球隊貼紙：TEAM 6 PLAYERS、週三夜貓隊・中路網球場、這個月一起打了 9 次" loading="lazy" /></figure>
+      </li>
+      <li>
+        <div>
+          <h2>回家路上</h2>
+          <p>在球隊對話約好下週，順手傳一張比分板的照片，大家按個表情。</p>
+          <a class="how" href="/teams">怎麼用 → 球隊</a>
+        </div>
+        <figure><img src="/shot-team-chat-photo.svg" alt="球隊對話：約下週三七點、比分板照片，訊息下面有表情回應" loading="lazy" /></figure>
+      </li>
+      <li>
+        <div>
+          <h2>隔天</h2>
+          <p>彼此的練習下面，多了 <b class="ui">加油</b> 和一句 <b class="ui">留言</b>。</p>
+          <a class="how" href="/friends">怎麼用 → 加好友之後</a>
+        </div>
+        <figure><img src="/shot-cheer.svg" alt="首頁球友動態：每一筆練習下面有加油和留言" loading="lazy" /></figure>
+      </li>
+      <li>
+        <div>
+          <h2>下次</h2>
+          <p>兩個人一起挑戰對抽 30 顆，標對方確認就過關。</p>
+        </div>
+        <figure><img src="/shot-rally-challenge.svg" alt="對抽挑戰：10、20 顆過了，下一關 30 顆・中級" loading="lazy" /></figure>
+      </li>
+    </ol>
+
+    <p class="guide-foot">
+      其他打法：<a href="/beginners">剛開始打，還不確定要不要找教練</a><a href="/hit">想找程度差不多的人打</a>
+    </p>
+  </article>
