@@ -109,8 +109,8 @@ PRODUCTS = [
       price={'zh':'NT$249<small>預估</small>','en':'NT$249<small>est.</small>'},
       deal={'zh':'用 150 顆堅果折 NT$50，實付 NT$199','en':'150 nuts take NT$50 off: you pay NT$199'},
       imgs=[('keychain_pvc_teal.jpg',{'zh':'青綠','en':'Teal'})],
-      specs={'zh':[('材質','軟膠（PVC），掛在球袋上不刮球拍'),('大小','約 3.7 × 4 cm'),('開做','登記滿 150 個')],
-             'en':[('Material','Soft PVC; hangs on your bag without scratching your racket'),('Size','About 3.7 × 4 cm'),('Made when','150 sign-ups')]}),
+      specs={'zh':[('材質','軟膠（PVC），掛在球袋上不刮球拍'),('大小','約 3.7 × 4 cm'),('開做','登記滿 50 個')],
+             'en':[('Material','Soft PVC; hangs on your bag without scratching your racket'),('Size','About 3.7 × 4 cm'),('Made when','50 sign-ups')]}),
 ]
 
 def product(p, L):
