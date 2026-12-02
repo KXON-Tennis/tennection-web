@@ -4,7 +4,8 @@
   <!--
     Tennis Nut 周邊的公開介紹頁（Kayson 12-01）：貼文、Threads／IG 帶來的人
     先看得到有哪些東西。不賣東西——Shopify 要月費，等真的開賣再接。
-    價格、件數門檻跟 App 同源（merch_items / merch_planned），改了要同步這頁。
+    價格、件數門檻跟 App 同源（merch_items / merch_planned），改了要同步這頁：
+    內容在 tools/build-merch.py（中英同一份資料），改那裡再跑 python3 tools/build-merch.py。
     排汗衫、吊飾的圖是設計圖，一定要標出來。
   -->
   <meta charset="UTF-8" />
@@ -26,21 +27,47 @@
   <link rel="alternate" hreflang="x-default" href="https://tennisnut.kxon.net/merch" />
   <link rel="stylesheet" href="/styles.css" />
   <style>
-    .merch-hero { width: 100%; border-radius: 14px; display: block; margin: 8px 0 6px; }
-    .item { margin: 36px 0 0; }
-    .item h2 { margin-bottom: 4px; }
-    .status { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px;
-              border-radius: 999px; background: #E3F1EF; color: #007C72; margin: 0 0 10px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin: 10px 0 4px; }
-    .grid figure { margin: 0; }
-    .grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: #f3f3f0; display: block; }
-    .grid figcaption { font-size: 13px; color: var(--text-secondary, #777); margin-top: 4px; text-align: center; }
-    .facts { margin: 10px 0 0; padding-left: 1.2em; }
-    .facts li { margin: 4px 0; }
-    .small-note { font-size: 13px; color: var(--text-secondary, #777); margin: 6px 0 0; }
-    .as-badge-wrap { margin: 14px 0 4px; }
+    .merch-lede { font-size: 17px; }
+    .merch-hero { width: 100%; border-radius: 16px; display: block; margin: 14px 0 8px; }
+    .product { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start;
+               padding: 36px 0; border-top: 1px solid #E4E6E0; }
+    .product:first-of-type { margin-top: 28px; }
+    .gallery-main { width: 100%; display: block; border-radius: 14px; background: #EFEFEA; object-fit: cover; }
+    .thumbs { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .thumbs button { padding: 0; border: 2px solid transparent; border-radius: 10px; background: none;
+                     cursor: pointer; width: 60px; height: 60px; overflow: hidden; }
+    .thumbs button[aria-pressed="true"] { border-color: var(--accent); }
+    .thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .render-note { font-size: 12px; color: var(--text-secondary); margin: 8px 0 0; }
+    .p-name { margin: 0 0 8px; font-size: 22px; line-height: 1.3; }
+    .status { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px;
+              border-radius: 999px; background: #E3F1EF; color: #007C72; }
+    .status.live { background: #007C72; color: #fff; }
+    .price { margin: 18px 0 2px; font-size: 30px; font-weight: 800; color: var(--text, #1d2420); letter-spacing: -0.5px; }
+    .price small { font-size: 14px; font-weight: 600; color: var(--text-secondary); margin-left: 4px; }
+    .nut-deal { margin: 0; color: #007C72; font-weight: 600; font-size: 15px; }
+    .specs { margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid #E4E6E0; }
+    .specs li { padding: 9px 0; border-bottom: 1px solid #E4E6E0; font-size: 15px; display: flex; gap: 12px; }
+    .specs li b { flex: 0 0 5.5em; color: var(--text-secondary); font-weight: 600; }
+    .sizes { margin: 12px 0 0; font-size: 14px; }
+    .sizes summary { cursor: pointer; color: #007C72; font-weight: 600; }
+    .sizes table { border-collapse: collapse; margin-top: 8px; width: 100%; }
+    .sizes th, .sizes td { padding: 5px 6px; text-align: center; border-bottom: 1px solid #E4E6E0; }
+    .sizes th { color: var(--text-secondary); font-weight: 600; }
+    .cta { display: inline-block; margin-top: 20px; padding: 11px 22px; border-radius: 999px;
+           background: #007C72; color: #fff !important; font-weight: 700; text-decoration: none; }
+    .cta:hover { background: #00695F; }
+    .how { margin-top: 12px; padding: 24px; border-radius: 16px; background: #F1F5F2; }
+    .how h2 { margin-top: 0; }
+    .how ol { padding-left: 1.3em; margin: 8px 0 0; }
+    .how li { margin: 6px 0; }
+    .as-badge-wrap { margin: 18px 0 0; }
     .as-badge { display: inline-block; margin: 0 8px 8px 0; vertical-align: top; }
-    .as-badge img { display: block; height: 53px; width: auto; }
+    .as-badge img { display: block; height: 50px; width: auto; }
+    @media (max-width: 640px) {
+      .product { grid-template-columns: 1fr; gap: 16px; padding: 28px 0; }
+      .price { font-size: 26px; }
+    }
   </style>
 </head>
 <body>
@@ -58,71 +85,112 @@
 
   <article class="container guide">
     <h1>Tennis Nut 周邊</h1>
-    <p>
-      Tennis Nut 的堅果<b>不能用錢買</b>，只能去球場打球、回報球場資訊賺。
-      這些堅果現在可以換實體的東西，寄到你家。
-    </p>
+    <p class="merch-lede">Tennis Nut 的堅果<b>不能用錢買</b>，只能去球場打球、回報球場資訊賺。現在這些堅果可以換實體的東西，寄到你家。</p>
     <img class="merch-hero" src="/merch/stickers_scene.jpg" alt="Tennis Nut 貼紙貼在球拍與球袋上" />
 
-    <section class="item">
-      <h2>Tennis Nut 貼紙</h2>
-      <span class="status">開放兌換</span>
-      <div class="grid">
-        <figure><img src="/merch/sticker_t_teal.jpg" alt="Tennis Nut 貼紙（綠）" loading="lazy" /><figcaption>綠</figcaption></figure>
-        <figure><img src="/merch/sticker_t_white.jpg" alt="Tennis Nut 貼紙（白）" loading="lazy" /><figcaption>白</figcaption></figure>
+    <section class="product" id="stickers">
+      <div class="gallery">
+        <img class="gallery-main" src="/merch/sticker_t_teal.jpg" alt="Tennis Nut 貼紙：綠" style="aspect-ratio:835 / 900" />
+        <div class="thumbs" role="group" aria-label="顏色">
+          <button type="button" aria-pressed="true" data-src="/merch/sticker_t_teal.jpg" data-alt="Tennis Nut 貼紙：綠" title="綠"><img src="/merch/sticker_t_teal.jpg" alt="綠" loading="lazy" /></button>
+          <button type="button" aria-pressed="false" data-src="/merch/sticker_t_white.jpg" data-alt="Tennis Nut 貼紙：白" title="白"><img src="/merch/sticker_t_white.jpg" alt="白" loading="lazy" /></button>
+        </div>
       </div>
-      <ul class="facts">
-        <li>150 顆打球、回報賺的堅果換一張，兩款各自限量。</li>
-        <li>寄到你家（台灣地址）。註冊禮的堅果不算在內。</li>
-      </ul>
+      <div class="info">
+        <h2 class="p-name">Tennis Nut 貼紙</h2>
+        <span class="status live">開放兌換</span>
+        <p class="price">150 顆堅果<small>一張</small></p>
+        <p class="nut-deal">不用付錢，寄到你家</p>
+        <ul class="specs">
+          <li><b>款式</b><span>綠、白兩款，各自限量</span></li>
+          <li><b>堅果</b><span>打球、回報賺的才算，註冊禮不算</span></li>
+          <li><b>寄送</b><span>台灣地址</span></li>
+        </ul>
+        <a class="cta" href="#app">到 App 兌換</a>
+      </div>
+    </section>
+    <section class="product" id="tee">
+      <div class="gallery">
+        <img class="gallery-main" src="/merch/tee_dryfit_white.jpg" alt="Tennis Nut 涼感排汗衫：白（設計圖）" style="aspect-ratio:3 / 2" />
+        <div class="thumbs" role="group" aria-label="顏色">
+          <button type="button" aria-pressed="true" data-src="/merch/tee_dryfit_white.jpg" data-alt="Tennis Nut 涼感排汗衫：白（設計圖）" title="白"><img src="/merch/tee_dryfit_white.jpg" alt="白" loading="lazy" /></button>
+          <button type="button" aria-pressed="false" data-src="/merch/tee_dryfit_emerald.jpg" data-alt="Tennis Nut 涼感排汗衫：翡翠綠（設計圖）" title="翡翠綠"><img src="/merch/tee_dryfit_emerald.jpg" alt="翡翠綠" loading="lazy" /></button>
+          <button type="button" aria-pressed="false" data-src="/merch/tee_dryfit_dark_green.jpg" data-alt="Tennis Nut 涼感排汗衫：墨綠（設計圖）" title="墨綠"><img src="/merch/tee_dryfit_dark_green.jpg" alt="墨綠" loading="lazy" /></button>
+          <button type="button" aria-pressed="false" data-src="/merch/tee_dryfit_black.jpg" data-alt="Tennis Nut 涼感排汗衫：黑（設計圖）" title="黑"><img src="/merch/tee_dryfit_black.jpg" alt="黑" loading="lazy" /></button>
+        </div>
+        <p class="render-note">設計圖，打樣後會換成實拍。</p>
+      </div>
+      <div class="info">
+        <h2 class="p-name">Tennis Nut 涼感排汗衫</h2>
+        <span class="status">開放登記</span>
+        <p class="price">NT$690<small>預估</small></p>
+        <p class="nut-deal">用 300 顆堅果折 NT$100，實付 NT$590</p>
+        <ul class="specs">
+          <li><b>布料</b><span>涼感排汗布，短袖</span></li>
+          <li><b>版型</b><span>男女共版 XS–5XL</span></li>
+          <li><b>印刷</b><span>左胸小 t 標誌；背領一行 YOUR TENNIS LIFE, CONNECTED.</span></li>
+          <li><b>開做</b><span>每個顏色登記滿 15 件</span></li>
+        </ul>
+        <details class="sizes"><summary>尺寸表（cm）</summary><table>
+          <tr><th>尺寸</th><th>胸寬</th><th>衣長</th></tr>
+          <tr><td>XS</td><td>43</td><td>60</td></tr>
+          <tr><td>S</td><td>46</td><td>64</td></tr>
+          <tr><td>M</td><td>50</td><td>68</td></tr>
+          <tr><td>L</td><td>53</td><td>70</td></tr>
+          <tr><td>XL</td><td>56</td><td>72</td></tr>
+          <tr><td>2XL</td><td>60</td><td>76</td></tr>
+          <tr><td>3XL</td><td>64</td><td>80</td></tr>
+          <tr><td>5XL</td><td>72</td><td>84</td></tr>
+        </table></details>
+        <a class="cta" href="#app">到 App 登記</a>
+      </div>
+    </section>
+    <section class="product" id="keychain">
+      <div class="gallery">
+        <img class="gallery-main" src="/merch/keychain_pvc_teal.jpg" alt="Tennis Nut 軟膠吊飾：青綠（設計圖）" style="aspect-ratio:1 / 1" />
+        <p class="render-note">設計圖，打樣後會換成實拍。</p>
+      </div>
+      <div class="info">
+        <h2 class="p-name">Tennis Nut 軟膠吊飾</h2>
+        <span class="status">開放登記</span>
+        <p class="price">NT$249<small>預估</small></p>
+        <p class="nut-deal">用 150 顆堅果折 NT$50，實付 NT$199</p>
+        <ul class="specs">
+          <li><b>材質</b><span>軟膠（PVC），掛在球袋上不刮球拍</span></li>
+          <li><b>大小</b><span>約 4 × 4.5 cm</span></li>
+          <li><b>開做</b><span>登記滿 150 個</span></li>
+        </ul>
+        <a class="cta" href="#app">到 App 登記</a>
+      </div>
     </section>
 
-    <section class="item">
-      <h2>Tennis Nut 涼感排汗衫</h2>
-      <span class="status">開放登記</span>
-      <div class="grid">
-        <figure><img src="/merch/tee_dryfit_white.jpg" alt="排汗衫（白）設計圖" loading="lazy" /><figcaption>白</figcaption></figure>
-        <figure><img src="/merch/tee_dryfit_emerald.jpg" alt="排汗衫（翡翠綠）設計圖" loading="lazy" /><figcaption>翡翠綠</figcaption></figure>
-        <figure><img src="/merch/tee_dryfit_dark_green.jpg" alt="排汗衫（墨綠）設計圖" loading="lazy" /><figcaption>墨綠</figcaption></figure>
-        <figure><img src="/merch/tee_dryfit_black.jpg" alt="排汗衫（黑）設計圖" loading="lazy" /><figcaption>黑</figcaption></figure>
-      </div>
-      <p class="small-note">設計圖，實物打樣後會換成實拍。</p>
-      <ul class="facts">
-        <li>男女共版，XS–5XL。</li>
-        <li>預估價格 NT$690；用 300 顆打球賺的堅果折 NT$100。</li>
-        <li>每個顏色登記滿 15 件才做。</li>
-      </ul>
+    <section class="how" id="app">
+      <h2>怎麼換、怎麼登記</h2>
+      <ol>
+        <li>打開 App：<b>我的堅果 → 堅果用途 → Tennis Nut 周邊</b>。</li>
+        <li>貼紙直接用堅果換，填地址就寄出。</li>
+        <li>排汗衫、吊飾先登記想要幾件，不用付錢。數量夠了才打樣、開放預購，開賣時通知你，到時候再決定要不要買。</li>
+      </ol>
+      <p class="as-badge-wrap">
+        <a class="as-badge" href="https://apps.apple.com/app/id6761720650" target="_blank" rel="noopener" aria-label="從 App Store 下載 Tennis Nut"><img src="/app-store-badge-en.svg" alt="從 App Store 下載" width="150" height="50" /></a>
+        <a class="as-badge" href="https://play.google.com/store/apps/details?id=com.tns.passport" target="_blank" rel="noopener" aria-label="在 Google Play 下載 Tennis Nut"><img src="/google-play-badge-en.png" alt="在 Google Play 下載" width="168" height="50" /></a>
+      </p>
     </section>
-
-    <section class="item">
-      <h2>Tennis Nut 軟膠吊飾</h2>
-      <span class="status">開放登記</span>
-      <div class="grid">
-        <figure><img src="/merch/keychain_pvc_teal.jpg" alt="軟膠吊飾設計圖" loading="lazy" /><figcaption>青綠</figcaption></figure>
-      </div>
-      <p class="small-note">設計圖，實物打樣後會換成實拍。</p>
-      <ul class="facts">
-        <li>掛在球袋上，不刮球拍。</li>
-        <li>預估價格 NT$249；用 150 顆打球賺的堅果折 NT$50。</li>
-        <li>登記滿 150 個才做。</li>
-      </ul>
-    </section>
-
-    <h2 style="margin-top:40px">怎麼換、怎麼登記</h2>
-    <p>
-      在 App 裡：<b>我的堅果 → 堅果用途 → Tennis Nut 周邊</b>。
-      登記不用付錢，人數夠了才會打樣、開放預購，開賣時通知你，到時候再決定要不要買。
-    </p>
-    <p class="as-badge-wrap">
-      <a class="as-badge" href="https://apps.apple.com/app/id6761720650" target="_blank" rel="noopener" aria-label="從 App Store 下載 Tennis Nut">
-        <img src="/app-store-badge-en.svg" alt="從 App Store 下載" width="159" height="53" />
-      </a>
-      <a class="as-badge" href="https://play.google.com/store/apps/details?id=com.tns.passport" target="_blank" rel="noopener" aria-label="在 Google Play 下載 Tennis Nut"><img src="/google-play-badge-en.png" alt="在 Google Play 下載" width="178" height="53" /></a>
-    </p>
 
     <div class="guide-foot">
       想要別的顏色或品項？<a class="line-inline" href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">在 LINE 🌰</a> 說一聲，或寄信到 <a href="mailto:kaysoncho@gmail.com">kaysoncho@gmail.com</a>。
     </div>
   </article>
+  <script>
+    document.querySelectorAll('.gallery').forEach(function (g) {
+      var main = g.querySelector('.gallery-main');
+      g.querySelectorAll('.thumbs button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          main.src = b.dataset.src; main.alt = b.dataset.alt;
+          g.querySelectorAll('.thumbs button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        });
+      });
+    });
+  </script>
 </body>
 </html>

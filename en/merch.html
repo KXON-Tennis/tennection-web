@@ -4,7 +4,8 @@
   <!--
     Tennis Nut 周邊的公開介紹頁（Kayson 12-01）：貼文、Threads／IG 帶來的人
     先看得到有哪些東西。不賣東西——Shopify 要月費，等真的開賣再接。
-    價格、件數門檻跟 App 同源（merch_items / merch_planned），改了要同步這頁。
+    價格、件數門檻跟 App 同源（merch_items / merch_planned），改了要同步這頁：
+    內容在 tools/build-merch.py（中英同一份資料），改那裡再跑 python3 tools/build-merch.py。
     排汗衫、吊飾的圖是設計圖，一定要標出來。
   -->
   <meta charset="UTF-8" />
@@ -26,21 +27,47 @@
   <link rel="alternate" hreflang="x-default" href="https://tennisnut.kxon.net/merch" />
   <link rel="stylesheet" href="/styles.css" />
   <style>
-    .merch-hero { width: 100%; border-radius: 14px; display: block; margin: 8px 0 6px; }
-    .item { margin: 36px 0 0; }
-    .item h2 { margin-bottom: 4px; }
-    .status { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px;
-              border-radius: 999px; background: #E3F1EF; color: #007C72; margin: 0 0 10px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin: 10px 0 4px; }
-    .grid figure { margin: 0; }
-    .grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: #f3f3f0; display: block; }
-    .grid figcaption { font-size: 13px; color: var(--text-secondary, #777); margin-top: 4px; text-align: center; }
-    .facts { margin: 10px 0 0; padding-left: 1.2em; }
-    .facts li { margin: 4px 0; }
-    .small-note { font-size: 13px; color: var(--text-secondary, #777); margin: 6px 0 0; }
-    .as-badge-wrap { margin: 14px 0 4px; }
+    .merch-lede { font-size: 17px; }
+    .merch-hero { width: 100%; border-radius: 16px; display: block; margin: 14px 0 8px; }
+    .product { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start;
+               padding: 36px 0; border-top: 1px solid #E4E6E0; }
+    .product:first-of-type { margin-top: 28px; }
+    .gallery-main { width: 100%; display: block; border-radius: 14px; background: #EFEFEA; object-fit: cover; }
+    .thumbs { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .thumbs button { padding: 0; border: 2px solid transparent; border-radius: 10px; background: none;
+                     cursor: pointer; width: 60px; height: 60px; overflow: hidden; }
+    .thumbs button[aria-pressed="true"] { border-color: var(--accent); }
+    .thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .render-note { font-size: 12px; color: var(--text-secondary); margin: 8px 0 0; }
+    .p-name { margin: 0 0 8px; font-size: 22px; line-height: 1.3; }
+    .status { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px;
+              border-radius: 999px; background: #E3F1EF; color: #007C72; }
+    .status.live { background: #007C72; color: #fff; }
+    .price { margin: 18px 0 2px; font-size: 30px; font-weight: 800; color: var(--text, #1d2420); letter-spacing: -0.5px; }
+    .price small { font-size: 14px; font-weight: 600; color: var(--text-secondary); margin-left: 4px; }
+    .nut-deal { margin: 0; color: #007C72; font-weight: 600; font-size: 15px; }
+    .specs { margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid #E4E6E0; }
+    .specs li { padding: 9px 0; border-bottom: 1px solid #E4E6E0; font-size: 15px; display: flex; gap: 12px; }
+    .specs li b { flex: 0 0 5.5em; color: var(--text-secondary); font-weight: 600; }
+    .sizes { margin: 12px 0 0; font-size: 14px; }
+    .sizes summary { cursor: pointer; color: #007C72; font-weight: 600; }
+    .sizes table { border-collapse: collapse; margin-top: 8px; width: 100%; }
+    .sizes th, .sizes td { padding: 5px 6px; text-align: center; border-bottom: 1px solid #E4E6E0; }
+    .sizes th { color: var(--text-secondary); font-weight: 600; }
+    .cta { display: inline-block; margin-top: 20px; padding: 11px 22px; border-radius: 999px;
+           background: #007C72; color: #fff !important; font-weight: 700; text-decoration: none; }
+    .cta:hover { background: #00695F; }
+    .how { margin-top: 12px; padding: 24px; border-radius: 16px; background: #F1F5F2; }
+    .how h2 { margin-top: 0; }
+    .how ol { padding-left: 1.3em; margin: 8px 0 0; }
+    .how li { margin: 6px 0; }
+    .as-badge-wrap { margin: 18px 0 0; }
     .as-badge { display: inline-block; margin: 0 8px 8px 0; vertical-align: top; }
-    .as-badge img { display: block; height: 53px; width: auto; }
+    .as-badge img { display: block; height: 50px; width: auto; }
+    @media (max-width: 640px) {
+      .product { grid-template-columns: 1fr; gap: 16px; padding: 28px 0; }
+      .price { font-size: 26px; }
+    }
   </style>
 </head>
 <body>
@@ -58,71 +85,112 @@
 
   <article class="container guide">
     <h1>Tennis Nut merch</h1>
-    <p>
-      Nuts in Tennis Nut <b>can't be bought</b>. You earn them by playing and reporting courts,
-      and now they get you real things, mailed to you.
-    </p>
+    <p class="merch-lede">Nuts in Tennis Nut <b>can't be bought</b>. You earn them by playing and reporting courts, and now they get you real things, mailed to you.</p>
     <img class="merch-hero" src="/merch/stickers_scene.jpg" alt="Tennis Nut stickers on a racket and bag" />
 
-    <section class="item">
-      <h2>Tennis Nut stickers</h2>
-      <span class="status">Available now</span>
-      <div class="grid">
-        <figure><img src="/merch/sticker_t_teal.jpg" alt="Tennis Nut sticker (green)" loading="lazy" /><figcaption>Green</figcaption></figure>
-        <figure><img src="/merch/sticker_t_white.jpg" alt="Tennis Nut sticker (white)" loading="lazy" /><figcaption>White</figcaption></figure>
+    <section class="product" id="stickers">
+      <div class="gallery">
+        <img class="gallery-main" src="/merch/sticker_t_teal.jpg" alt="Tennis Nut stickers – Green" style="aspect-ratio:835 / 900" />
+        <div class="thumbs" role="group" aria-label="Colour">
+          <button type="button" aria-pressed="true" data-src="/merch/sticker_t_teal.jpg" data-alt="Tennis Nut stickers – Green" title="Green"><img src="/merch/sticker_t_teal.jpg" alt="Green" loading="lazy" /></button>
+          <button type="button" aria-pressed="false" data-src="/merch/sticker_t_white.jpg" data-alt="Tennis Nut stickers – White" title="White"><img src="/merch/sticker_t_white.jpg" alt="White" loading="lazy" /></button>
+        </div>
       </div>
-      <ul class="facts">
-        <li>150 nuts earned by playing and reporting per sticker; each design is limited.</li>
-        <li>Mailed to you (Taiwan addresses). The welcome bonus doesn't count.</li>
-      </ul>
+      <div class="info">
+        <h2 class="p-name">Tennis Nut stickers</h2>
+        <span class="status live">Available now</span>
+        <p class="price">150 nuts<small>each</small></p>
+        <p class="nut-deal">No money needed. Mailed to you.</p>
+        <ul class="specs">
+          <li><b>Designs</b><span>Green and white, each limited</span></li>
+          <li><b>Nuts</b><span>Only nuts earned by playing and reporting; not the welcome bonus</span></li>
+          <li><b>Shipping</b><span>Taiwan addresses</span></li>
+        </ul>
+        <a class="cta" href="#app">Trade in the app</a>
+      </div>
+    </section>
+    <section class="product" id="tee">
+      <div class="gallery">
+        <img class="gallery-main" src="/merch/tee_dryfit_white.jpg" alt="Tennis Nut dry-fit tee – White (design)" style="aspect-ratio:3 / 2" />
+        <div class="thumbs" role="group" aria-label="Colour">
+          <button type="button" aria-pressed="true" data-src="/merch/tee_dryfit_white.jpg" data-alt="Tennis Nut dry-fit tee – White (design)" title="White"><img src="/merch/tee_dryfit_white.jpg" alt="White" loading="lazy" /></button>
+          <button type="button" aria-pressed="false" data-src="/merch/tee_dryfit_emerald.jpg" data-alt="Tennis Nut dry-fit tee – Emerald (design)" title="Emerald"><img src="/merch/tee_dryfit_emerald.jpg" alt="Emerald" loading="lazy" /></button>
+          <button type="button" aria-pressed="false" data-src="/merch/tee_dryfit_dark_green.jpg" data-alt="Tennis Nut dry-fit tee – Dark green (design)" title="Dark green"><img src="/merch/tee_dryfit_dark_green.jpg" alt="Dark green" loading="lazy" /></button>
+          <button type="button" aria-pressed="false" data-src="/merch/tee_dryfit_black.jpg" data-alt="Tennis Nut dry-fit tee – Black (design)" title="Black"><img src="/merch/tee_dryfit_black.jpg" alt="Black" loading="lazy" /></button>
+        </div>
+        <p class="render-note">Design renders. We'll swap in photos once samples are made.</p>
+      </div>
+      <div class="info">
+        <h2 class="p-name">Tennis Nut dry-fit tee</h2>
+        <span class="status">Open for sign-ups</span>
+        <p class="price">NT$690<small>est.</small></p>
+        <p class="nut-deal">300 nuts take NT$100 off: you pay NT$590</p>
+        <ul class="specs">
+          <li><b>Fabric</b><span>Cooling dry-fit, short sleeve</span></li>
+          <li><b>Fit</b><span>Unisex, XS–5XL</span></li>
+          <li><b>Print</b><span>Small t logo on the left chest; YOUR TENNIS LIFE, CONNECTED. across the back collar</span></li>
+          <li><b>Made when</b><span>A colour reaches 15 sign-ups</span></li>
+        </ul>
+        <details class="sizes"><summary>Size chart (cm)</summary><table>
+          <tr><th>Size</th><th>Chest width</th><th>Length</th></tr>
+          <tr><td>XS</td><td>43</td><td>60</td></tr>
+          <tr><td>S</td><td>46</td><td>64</td></tr>
+          <tr><td>M</td><td>50</td><td>68</td></tr>
+          <tr><td>L</td><td>53</td><td>70</td></tr>
+          <tr><td>XL</td><td>56</td><td>72</td></tr>
+          <tr><td>2XL</td><td>60</td><td>76</td></tr>
+          <tr><td>3XL</td><td>64</td><td>80</td></tr>
+          <tr><td>5XL</td><td>72</td><td>84</td></tr>
+        </table></details>
+        <a class="cta" href="#app">Sign up in the app</a>
+      </div>
+    </section>
+    <section class="product" id="keychain">
+      <div class="gallery">
+        <img class="gallery-main" src="/merch/keychain_pvc_teal.jpg" alt="Tennis Nut soft keychain – Teal (design)" style="aspect-ratio:1 / 1" />
+        <p class="render-note">Design renders. We'll swap in photos once samples are made.</p>
+      </div>
+      <div class="info">
+        <h2 class="p-name">Tennis Nut soft keychain</h2>
+        <span class="status">Open for sign-ups</span>
+        <p class="price">NT$249<small>est.</small></p>
+        <p class="nut-deal">150 nuts take NT$50 off: you pay NT$199</p>
+        <ul class="specs">
+          <li><b>Material</b><span>Soft PVC; hangs on your bag without scratching your racket</span></li>
+          <li><b>Size</b><span>About 4 × 4.5 cm</span></li>
+          <li><b>Made when</b><span>150 sign-ups</span></li>
+        </ul>
+        <a class="cta" href="#app">Sign up in the app</a>
+      </div>
     </section>
 
-    <section class="item">
-      <h2>Tennis Nut dry-fit tee</h2>
-      <span class="status">Open for sign-ups</span>
-      <div class="grid">
-        <figure><img src="/merch/tee_dryfit_white.jpg" alt="Tee (white), design" loading="lazy" /><figcaption>White</figcaption></figure>
-        <figure><img src="/merch/tee_dryfit_emerald.jpg" alt="Tee (emerald), design" loading="lazy" /><figcaption>Emerald</figcaption></figure>
-        <figure><img src="/merch/tee_dryfit_dark_green.jpg" alt="Tee (dark green), design" loading="lazy" /><figcaption>Dark green</figcaption></figure>
-        <figure><img src="/merch/tee_dryfit_black.jpg" alt="Tee (black), design" loading="lazy" /><figcaption>Black</figcaption></figure>
-      </div>
-      <p class="small-note">Design renders. We'll replace them with photos once samples are made.</p>
-      <ul class="facts">
-        <li>Unisex, XS–5XL.</li>
-        <li>Estimated NT$690; 300 nuts earned by playing take NT$100 off.</li>
-        <li>Each colour is made once it reaches 15 sign-ups.</li>
-      </ul>
+    <section class="how" id="app">
+      <h2>How to trade or sign up</h2>
+      <ol>
+        <li>Open the app: <b>My nuts → What nuts are for → Tennis Nut merch</b>.</li>
+        <li>Stickers: trade nuts, add your address, and we mail it.</li>
+        <li>Tee and keychain: sign up for how many you want. It's free. Once enough people sign up we make samples and open pre-orders, let you know, and you decide then.</li>
+      </ol>
+      <p class="as-badge-wrap">
+        <a class="as-badge" href="https://apps.apple.com/app/id6761720650" target="_blank" rel="noopener" aria-label="Download Tennis Nut on the App Store"><img src="/app-store-badge-en.svg" alt="Download on the App Store" width="150" height="50" /></a>
+        <a class="as-badge" href="https://play.google.com/store/apps/details?id=com.tns.passport" target="_blank" rel="noopener" aria-label="Get Tennis Nut on Google Play"><img src="/google-play-badge-en.png" alt="Get it on Google Play" width="168" height="50" /></a>
+      </p>
     </section>
-
-    <section class="item">
-      <h2>Tennis Nut soft keychain</h2>
-      <span class="status">Open for sign-ups</span>
-      <div class="grid">
-        <figure><img src="/merch/keychain_pvc_teal.jpg" alt="Soft keychain, design" loading="lazy" /><figcaption>Teal</figcaption></figure>
-      </div>
-      <p class="small-note">Design renders. We'll replace them with photos once samples are made.</p>
-      <ul class="facts">
-        <li>Hangs on your bag without scratching your racket.</li>
-        <li>Estimated NT$249; 150 nuts earned by playing take NT$50 off.</li>
-        <li>Made once it reaches 150 sign-ups.</li>
-      </ul>
-    </section>
-
-    <h2 style="margin-top:40px">How to trade or sign up</h2>
-    <p>
-      In the app: <b>My nuts → What nuts are for → Tennis Nut merch</b>.
-      Signing up is free. Once enough people sign up we make samples and open pre-orders, and let you know; you decide then whether to buy.
-    </p>
-    <p class="as-badge-wrap">
-      <a class="as-badge" href="https://apps.apple.com/app/id6761720650" target="_blank" rel="noopener" aria-label="Download Tennis Nut on the App Store">
-        <img src="/app-store-badge-en.svg" alt="Download on the App Store" width="159" height="53" />
-      </a>
-      <a class="as-badge" href="https://play.google.com/store/apps/details?id=com.tns.passport" target="_blank" rel="noopener" aria-label="Get Tennis Nut on Google Play"><img src="/google-play-badge-en.png" alt="Get it on Google Play" width="178" height="53" /></a>
-    </p>
 
     <div class="guide-foot">
       Want another colour or item? Tell us <a class="line-inline" href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">on LINE 🌰</a> or email <a href="mailto:kaysoncho@gmail.com">kaysoncho@gmail.com</a>.
     </div>
   </article>
+  <script>
+    document.querySelectorAll('.gallery').forEach(function (g) {
+      var main = g.querySelector('.gallery-main');
+      g.querySelectorAll('.thumbs button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          main.src = b.dataset.src; main.alt = b.dataset.alt;
+          g.querySelectorAll('.thumbs button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        });
+      });
+    });
+  </script>
 </body>
 </html>
