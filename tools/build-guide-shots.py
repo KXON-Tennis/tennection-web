@@ -169,12 +169,29 @@ def person(x, foot, h, skin, top, hair="short", sleeve="short",
         elif pose == "raise":     # 拍子舉高：手臂舉過頭
             el = (sx + side * h * 0.085, ys - h * 0.07)
             hd = (sx + side * h * 0.06, ys - h * 0.21)
+        elif pose == "hug":       # 抱拍：左手握腰前的握把，右手扶胸前的拍框
+            if side < 0:
+                el = (sh_x - h * 0.13, ys + h * 0.27)
+                hd = (sh_x - h * 0.004, ys + h * 0.40)
+            else:
+                el = (sh_x + h * 0.14, ys + h * 0.23)
+                hd = (sh_x + h * 0.012, ys + h * 0.21)
         else:
             el = (sx + side * h * 0.022, ys + h * 0.17)
             hd = (sx + side * h * 0.012, ys + h * 0.33)
         hands[side] = (pose, hd)
         arm_paths.append((side, (sx, sy), el, hd))
+    hug_arms = ""
     for side, sp, el, hd in arm_paths:
+        if hands[side][0] == "hug":
+            a = _limb([sp, el], h * 0.05, tp if sleeve == "long" else sk)
+            a += _limb([el, hd], h * 0.044, tp if sleeve == "long" else sk)
+            if sleeve == "short":
+                mx, my = sp[0] + (el[0] - sp[0]) * 0.45, sp[1] + (el[1] - sp[1]) * 0.45
+                a += _limb([sp, (mx, my)], h * 0.066, tp)
+            a += f'  <ellipse cx="{hd[0]:.1f}" cy="{hd[1] + h*0.008:.1f}" rx="{h*0.021:.1f}" ry="{h*0.025:.1f}" fill="{sk}"/>\n'
+            hug_arms += a
+            continue
         o += _limb([sp, el], h * 0.05, tp if sleeve == "long" else sk)
         o += _limb([el, hd], h * 0.044, tp if sleeve == "long" else sk)
         if sleeve == "short":  # 短袖蓋住上臂上半段
@@ -187,6 +204,11 @@ def person(x, foot, h, skin, top, hair="short", sleeve="short",
     o += (f'  <path d="M{sh_x - sw:.1f} {ys + h*0.035:.1f} Q{sh_x - sw:.1f} {ys:.1f} {sh_x - sw + h*0.04:.1f} {ys - h*0.004:.1f} '
           f'L{sh_x + sw - h*0.04:.1f} {ys - h*0.004:.1f} Q{sh_x + sw:.1f} {ys:.1f} {sh_x + sw:.1f} {ys + h*0.035:.1f} '
           f'L{hip_x + h*0.098:.1f} {hip_y - h*0.005:.1f} Q{hip_x:.1f} {hip_y + h*0.013:.1f} {hip_x - h*0.098:.1f} {hip_y - h*0.005:.1f} Z" fill="{tp}"/>\n')
+    # 抱拍：拍子立在身體前面，拍頭停在胸前、下巴以下；手臂在拍子前面
+    if hug_arms:
+        gx, gy = hands[-1][1]
+        o += racket(gx, gy + h * 0.008, h * 0.38, -8)
+        o += hug_arms
     # 叉腰的手在上衣前面
     for side, (pose, hd) in hands.items():
         if pose == "hip":
@@ -212,7 +234,7 @@ def person(x, foot, h, skin, top, hair="short", sleeve="short",
         if pose == "racket":
             _RACKETS.append(racket(hd[0], hd[1] + h * 0.008, h * 0.38, side * racket_angle, sk))
         elif pose == "raise":
-            _RACKETS.append(racket(hd[0], hd[1] + h * 0.008, h * 0.38, side * 6, sk))
+            _RACKETS.append(racket(hd[0], hd[1] + h * 0.008, h * 0.38, -side * 22, sk))
     return o
 
 
@@ -250,7 +272,7 @@ b = '''  <defs>
   <path d="M60 344 L120 250 M300 344 L240 250 M24 300 L336 300" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2" fill="none"/>
 '''
 b += person(86, 304, 120, 'tan', 'amber', arms=('racket', 'relaxed'), weight=1)
-b += person(134, 300, 128, 'dark', 'lavender', 'curly', arms=('relaxed', 'hip'), weight=-1)
+b += person(134, 300, 128, 'dark', 'lavender', 'curly', arms=('hug', 'hug'), weight=-1)
 b += person(182, 306, 116, 'light', 'lime', 'ponytail', 'long', arms=('relaxed', 'racket'), weight=-1, racket_angle=10)
 b += person(232, 300, 130, 'light', 'coral', arms=('relaxed', 'hip'), weight=1)
 b += person(280, 304, 120, 'tan', 'teal', arms=('relaxed', 'raise'), weight=-1)
