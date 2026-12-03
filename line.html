@@ -183,6 +183,29 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
     .guide-foot { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border);
                   font-size: 14px; color: var(--text-tertiary); }
 
+    /* 兩種用法各一大段（12-03 Kayson：文章長，看不出是兩種服務）：每段一條色帶開頭，
+       整段左邊一條同色的線，讀到哪都知道自己在哪一種用法裡。 */
+    .part { margin: 44px 0 0; }
+    .part-head { display: flex; gap: 14px; align-items: center; border-radius: 16px;
+                 padding: 18px 20px; color: #fff; scroll-margin-top: 80px; }
+    .part.solo .part-head { background: #007C72; }
+    .part.group .part-head { background: #1F2D27; }
+    .part-n { flex: none; width: 44px; height: 44px; border-radius: 50%; display: flex;
+              align-items: center; justify-content: center; font: 800 22px "Sora", -apple-system, sans-serif; }
+    .part.solo .part-n { background: #fff; color: #007C72; }
+    .part.group .part-n { background: #C8E64A; color: #1F2D27; }
+    .part-k { font-size: 13px; font-weight: 700; opacity: .85; }
+    .part.group .part-k { color: #C8E64A; opacity: 1; }
+    .part-head h2 { color: #fff; font-size: 22px; margin: 2px 0 2px; }
+    .part-head p { color: rgba(255,255,255,.85); margin: 0; font-size: 14.5px; line-height: 1.6; }
+    .part-body { border-left: 3px solid; padding: 4px 0 4px 18px; margin: 14px 0 0 21px; }
+    .part.solo .part-body { border-color: #007C72; }
+    .part.group .part-body { border-color: #1F2D27; }
+    @media (max-width: 560px) {
+      .part-body { margin-left: 4px; padding-left: 12px; }
+      .part-head h2 { font-size: 20px; }
+    }
+
     /* ── LINE 畫面示意（12-03 Kayson：這頁要附圖）────────────────────────
        跟 /guides/hit 一樣用 CSS 畫、不出圖檔：卡片上的字就是 line-webhook 回的字
        （group.ts roster()/rosterCard()/teamFlex()、ask.ts courtCard()），改文案時
@@ -250,21 +273,30 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
 
     <div class="modes">
       <a class="mode" href="#solo">
-        <span class="k">給自己用</span>
+        <span class="k">用法一・給自己用</span>
         <h3>你的網球助理</h3>
         <p>最常用的幾件事在 LINE 裡就做得到：球場現在能不能打、被約和約球對話、排空檔找人打球、你的網球護照。</p>
         <span class="go">加好友就能用 ↓</span>
       </a>
       <a class="mode" href="#group">
-        <span class="k">給球友群組用</span>
+        <span class="k">用法二・給球友群組用</span>
         <h3>群組的球隊經理</h3>
         <p>把 Tennis Nut 拉進球友群組：揪球幫你數人頭、秀大家的球員證、把群組登錄成球隊。</p>
         <span class="go">三步拉進群組 ↓</span>
       </a>
     </div>
 
-    <h2 id="solo">給自己用：你的網球助理</h2>
-    <p>一對一跟 Tennis Nut 聊，只有你看得到。最常用的幾件事在 LINE 裡就做得到；想記得更完整，用 App，同一個帳號、同一本護照。</p>
+    <section class="part solo">
+    <div class="part-head" id="solo">
+      <span class="part-n">1</span>
+      <div>
+        <span class="part-k">用法一・給自己用</span>
+        <h2 id="s1">你的網球助理</h2>
+        <p>加 Tennis Nut 好友，一對一聊，只有你看得到。</p>
+      </div>
+    </div>
+    <div class="part-body">
+    <p>最常用的幾件事在 LINE 裡就做得到；想記得更完整，用 App，同一個帳號、同一本護照。</p>
     <h3 class="sub">加 Tennis Nut 好友</h3>
     <p>
       在 LINE 搜尋 ID <b>@tennisnut</b>，或直接
@@ -370,8 +402,20 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
       下載後選「使用 LINE 繼續」，就是同一個帳號、同一本護照，在 LINE 留下的都在。
     </p>
 
-    <h2 id="group">給球友群組用：群組的球隊經理</h2>
-    <p>拉進群組，大家一起用：揪球、接龍、秀護照，整群都看得到、都能參加。Tennis Nut 只在被 @ 或有人打 +1 時回話，不會自己洗版。</p>
+    </div>
+    </section>
+
+    <section class="part group">
+    <div class="part-head" id="group">
+      <span class="part-n">2</span>
+      <div>
+        <span class="part-k">用法二・給球友群組用</span>
+        <h2 id="s2">群組的球隊經理</h2>
+        <p>拉進球友群組：揪球、接龍、名冊、球隊，整群一起用。</p>
+      </div>
+    </div>
+    <div class="part-body">
+    <p>整群都看得到、都能參加。Tennis Nut 只在被 @ 或有人打 +1 時回話，不會自己洗版。</p>
     <h3 class="sub">三步拉進群組</h3>
     <ol class="steps">
       <li>
@@ -492,7 +536,7 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
       想收到「有人約你」「有人跟你時間重疊」的通知，要先加 Tennis Nut 好友——LINE 只讓官方帳號傳訊息給加了好友的人。
     </div>
 
-    <h2 id="rollcall">群組：接龍怎麼用</h2>
+    <h2 id="rollcall">接龍怎麼用</h2>
     <p>群組裡的報名、+1，Tennis Nut 幫你數人頭、排候補、算場地費。中間穿插其他聊天沒關係，名單不會失效。</p>
 
     <h3 class="sub">開一張</h3>
@@ -545,7 +589,7 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
       </p>
     </div>
 
-    <h2 id="s4">群組：登錄成球隊</h2>
+    <h2 id="team">登錄成球隊</h2>
     <p>
       常一起打球的群組，就是一支球隊。在群組說「<b>@Tennis Nut 建立球隊</b>」，按它給你的按鈕，
       在地圖上選你們的主場、取隊名，可以附一張大合照當隊照。人不用在球場上。
@@ -589,6 +633,8 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
         <figcaption>登錄好就在群組貼出成立證書（有隊照會放在最上面）。隊友按「加入球隊」就加入了。</figcaption>
       </figure>
     </div>
+    </div>
+    </section>
 
     <h2 id="s5">兩種用法、跟 App，都是同一個帳號</h2>
     <p>
