@@ -166,6 +166,9 @@ def person(x, foot, h, skin, top, hair="short", sleeve="short",
         elif pose == "racket":
             el = (sx + side * h * 0.03, ys + h * 0.17)
             hd = (sx + side * h * 0.045, ys + h * 0.31)
+        elif pose == "raise":     # 拍子舉高：手臂舉過頭
+            el = (sx + side * h * 0.085, ys - h * 0.07)
+            hd = (sx + side * h * 0.06, ys - h * 0.21)
         else:
             el = (sx + side * h * 0.022, ys + h * 0.17)
             hd = (sx + side * h * 0.012, ys + h * 0.33)
@@ -204,11 +207,22 @@ def person(x, foot, h, skin, top, hair="short", sleeve="short",
               f'Q{head_x + hrx*1.05:.1f} {hy - hry*1.18:.1f} {head_x + hrx*1.02:.1f} {hy:.1f} Q{head_x + hrx*0.3:.1f} {hy - hry*0.62:.1f} '
               f'{head_x - hrx*1.02:.1f} {hy + hry*0.1:.1f} Z" fill="{HAIR}"/>\n')
 
-    # 球拍（手疊在握把上）
+    # 球拍（手疊在握把上）：先收著，整群人畫完再由 rackets_on_top() 疊上去
     for side, (pose, hd) in hands.items():
         if pose == "racket":
-            o += racket(hd[0], hd[1] + h * 0.008, h * 0.38, side * racket_angle, sk)
+            _RACKETS.append(racket(hd[0], hd[1] + h * 0.008, h * 0.38, side * racket_angle, sk))
+        elif pose == "raise":
+            _RACKETS.append(racket(hd[0], hd[1] + h * 0.008, h * 0.38, side * 6, sk))
     return o
+
+
+_RACKETS = []
+
+
+def rackets_on_top():
+    out = "".join(_RACKETS)
+    _RACKETS.clear()
+    return out
 
 shots = {}
 
@@ -238,8 +252,9 @@ b = '''  <defs>
 b += person(86, 304, 120, 'tan', 'amber', arms=('racket', 'relaxed'), weight=1)
 b += person(134, 300, 128, 'dark', 'lavender', 'curly', arms=('relaxed', 'hip'), weight=-1)
 b += person(182, 306, 116, 'light', 'lime', 'ponytail', 'long', arms=('relaxed', 'racket'), weight=-1, racket_angle=10)
-b += person(232, 300, 130, 'light', 'coral', arms=('hip', 'relaxed'), weight=1)
-b += person(280, 304, 120, 'tan', 'teal', arms=('relaxed', 'racket'), weight=-1)
+b += person(232, 300, 130, 'light', 'coral', arms=('relaxed', 'hip'), weight=1)
+b += person(280, 304, 120, 'tan', 'teal', arms=('relaxed', 'raise'), weight=-1)
+b += rackets_on_top()
 b += '''  <rect x="48" y="62" width="200" height="104" rx="14" fill="#FFFFFF" fill-opacity=".92"/>
 '''
 b += text(64, 84, "TEAM", 10, ACC, 800)
