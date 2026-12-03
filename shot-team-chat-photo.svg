@@ -4,9 +4,9 @@
   <rect x="154" y="20" width="52" height="5" rx="2.5" fill="#C9C5B8"/>
   <text x="180" y="62" font-size="15" fill="#2B3A33" font-weight="800" text-anchor="middle">週三夜貓隊</text>
   <rect x="8" y="76" width="344" height="1" fill="#ECEAE2"/>
-  <clipPath id="fc5"><circle cx="40" cy="106" r="15"/></clipPath>
+  <clipPath id="fc6"><circle cx="40" cy="106" r="15"/></clipPath>
   <circle cx="40" cy="106" r="15" fill="#E9F1E4" stroke="#DCE8D3" stroke-width="1.5"/>
-  <g clip-path="url(#fc5)">
+  <g clip-path="url(#fc6)">
     <circle cx="46.3" cy="101.8" r="3.0" fill="#2A2522"/>
     <rect x="28.8" y="113.2" width="22.5" height="15.0" rx="6.8" fill="#BFE163"/>
     <rect x="37.9" y="107.8" width="4.2" height="6.3" fill="#EDBF9B"/>
@@ -20,9 +20,9 @@
   <text x="91" y="149" font-size="11" fill="#6E776F" font-weight="600" text-anchor="middle">👍 3</text>
   <rect x="210" y="168" width="126" height="34" rx="14" fill="#D5E7E3"/>
   <text x="273" y="190" font-size="13" fill="#2B3A33" font-weight="500" text-anchor="middle">可以，我來訂場</text>
-  <clipPath id="fc6"><circle cx="40" cy="230" r="15"/></clipPath>
+  <clipPath id="fc7"><circle cx="40" cy="230" r="15"/></clipPath>
   <circle cx="40" cy="230" r="15" fill="#E9F1E4" stroke="#DCE8D3" stroke-width="1.5"/>
-  <g clip-path="url(#fc6)">
+  <g clip-path="url(#fc7)">
     <rect x="28.8" y="237.2" width="22.5" height="15.0" rx="6.8" fill="#B07FE0"/>
     <rect x="37.9" y="231.8" width="4.2" height="6.3" fill="#8C5A3C"/>
     <ellipse cx="40" cy="228.5" rx="5.1" ry="6.0" fill="#8C5A3C"/>
