@@ -182,6 +182,63 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
     .mode .go { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--accent); }
     .guide-foot { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border);
                   font-size: 14px; color: var(--text-tertiary); }
+
+    /* ── LINE 畫面示意（12-03 Kayson：這頁要附圖）────────────────────────
+       跟 /guides/hit 一樣用 CSS 畫、不出圖檔：卡片上的字就是 line-webhook 回的字
+       （group.ts roster()/rosterCard()/teamFlex()、ask.ts courtCard()），改文案時
+       一起對。名字一律用假名，球場用真的。 */
+    .shots { display: flex; flex-wrap: wrap; gap: 18px; margin: 16px 0 6px; }
+    .shot { flex: 0 0 auto; margin: 0; }
+    .shot figcaption { max-width: 270px; text-align: center; }
+    .phone { width: 270px; max-width: 100%; border-radius: 26px; padding: 9px; background: #2A332D;
+             box-shadow: 0 8px 24px rgba(27,81,56,.10); }
+    .lchat { border-radius: 18px; overflow: hidden; background: #A9BCD3; font-size: 11.5px;
+             line-height: 1.55; color: #1E1E1E; }
+    .lbar { background: #F7F8FA; padding: 9px 12px; font-size: 12px; font-weight: 700;
+            display: flex; align-items: center; gap: 8px; color: #222; }
+    .lbar .bk { color: #555; font-weight: 400; }
+    .lbody { padding: 10px 9px 12px; display: flex; flex-direction: column; gap: 9px; }
+    .m { display: flex; gap: 6px; align-items: flex-start; }
+    .m .av { width: 26px; height: 26px; border-radius: 50%; flex: none; display: flex;
+             align-items: center; justify-content: center; font-size: 11px; font-weight: 700;
+             color: #fff; overflow: hidden; }
+    .m .av img { width: 100%; height: 100%; object-fit: cover; }
+    .m .who { font-size: 9.5px; color: #4A5566; margin: 0 0 2px 2px; }
+    .m .bb { background: #fff; border-radius: 4px 14px 14px 14px; padding: 6px 9px;
+             white-space: pre-line; max-width: 200px; }
+    .m.me { justify-content: flex-end; }
+    .m.me .bb { background: #9DE26C; border-radius: 14px 4px 14px 14px; }
+    .m .at { color: #2266CC; }
+    .fx { width: 206px; background: #fff; border-radius: 14px; overflow: hidden; }
+    .fx-h { background: #007C72; color: #fff; padding: 7px 11px; display: flex; align-items: center;
+            gap: 6px; font-size: 11px; font-weight: 700; }
+    .fx-h img { width: 16px; height: 16px; border-radius: 4px; }
+    .fx-h .k { margin-left: auto; color: #CCE5E3; font-size: 10px; }
+    .fx-b { padding: 10px 12px 6px; }
+    .fx-t { font-size: 15px; font-weight: 800; color: #1F2D27; line-height: 1.35; }
+    .fx-s { font-size: 10.5px; color: #6E776F; }
+    .fx-g { font-size: 10.5px; color: #007C72; font-weight: 700; }
+    .fx-pill { display: inline-block; background: #4FA8FF; color: #fff; font-size: 9px; font-weight: 700;
+               border-radius: 9px; padding: 1px 7px; margin: 0 3px; }
+    .fx-panel { background: #F4F3EE; border-radius: 10px; padding: 8px 10px; margin: 8px 0 6px; }
+    .fx-panel .v { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: #1F2D27; }
+    .fx-panel .d { width: 9px; height: 9px; border-radius: 50%; background: #3F9E4A; flex: none; }
+    .fx-kv { display: flex; justify-content: space-between; font-size: 10.5px; color: #6E776F; padding: 3px 0; }
+    .fx-kv b { color: #1F2D27; font-weight: 400; }
+    .fx-f { padding: 4px 12px 10px; display: flex; flex-direction: column; gap: 4px; }
+    .fx-btn { background: #007C72; color: #fff; text-align: center; border-radius: 8px; padding: 6px;
+              font-size: 11px; font-weight: 700; }
+    .fx-btn.sec { background: #EEF0EE; color: #1F2D27; }
+    .fx-btn.link { background: none; color: #007C72; }
+    .fx-cr { text-align: center; font-size: 9px; color: #A6A69E; margin-top: 2px; }
+    .faces { display: flex; gap: 3px; margin: 7px 0 5px; }
+    .faces span { width: 24px; height: 24px; border-radius: 50%; background: #DCEDEA; color: #007C72;
+                  font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .faces span.more { background: #F1F0EA; color: #6E776F; font-size: 9px; }
+    .fx-hr { border-top: 1px solid #ECEAE2; margin: 8px 0; }
+    .qr { display: flex; gap: 5px; flex-wrap: wrap; padding: 8px 9px 11px; background: #F7F8FA; }
+    .qr span { border: 1px solid #C9D3DD; background: #fff; border-radius: 14px; padding: 3px 10px;
+               font-size: 10.5px; font-weight: 700; color: #2B3A33; }
 </style>
 <article class="container rel">
     <a class="rel-back" href="/blog">← 最新情報</a>
@@ -228,6 +285,38 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
         場況是在現場的球友回報的；你到了球場，按「我在現場，回報現況」，大家都看得到。
         名字對到好幾座（例如「華中」），它會先問你是哪一座，不會猜。只說「這裡能打嗎」，傳個位置給它，回最近的那一座。
       </p>
+      <div class="shots">
+        <figure class="shot">
+          <div class="phone"><div class="lchat">
+            <div class="lbar"><span class="bk">‹</span>Tennis Nut</div>
+            <div class="lbody">
+              <div class="m me"><div class="bb">華中橋下網球場現在能打嗎</div></div>
+              <div class="m">
+                <div class="av"><img src="/app-icon.png" alt="" /></div>
+                <div class="fx">
+                  <div class="fx-h"><img src="/app-icon.png" alt="" />Tennis Nut<span class="k">球場</span></div>
+                  <div class="fx-b">
+                    <div class="fx-t">華中橋下網球場</div>
+                    <div class="fx-s">台北市<span class="fx-pill">硬地</span>2 面・室外・有燈</div>
+                    <div class="fx-panel">
+                      <div class="fx-s">現在能打嗎</div>
+                      <div class="v"><span class="d"></span>場地正常</div>
+                      <div class="fx-s">12 分鐘前回報</div>
+                    </div>
+                    <div class="fx-kv">今天<b>6 人次打卡</b></div>
+                  </div>
+                  <div class="fx-f">
+                    <div class="fx-btn">我在現場，回報現況</div>
+                    <div class="fx-btn link">♡ 加入最愛</div>
+                    <div class="fx-cr">場況由在場的球友回報 · Tennis Nut</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+          <figcaption>一對一問球場：只有你看得到。到了現場，按「我在現場，回報現況」讓大家知道。</figcaption>
+        </figure>
+      </div>
     </div>
     <div class="card">
       <h3>有人約你、約球對話</h3>
@@ -305,6 +394,44 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
       <h3>揪球，人數它來數</h3>
       <p>「@Tennis Nut 週六早上七點大佳 三缺一」開一張名單，大家照常打 +1、-1，滿了自動排候補；打「統計」看名單。
         怎麼開、怎麼報名、怎麼結束，看下面「<a href="#rollcall">接龍怎麼用</a>」。</p>
+      <div class="shots">
+        <figure class="shot">
+          <div class="phone"><div class="lchat">
+            <div class="lbar"><span class="bk">‹</span>週六晨打團（6）</div>
+            <div class="lbody">
+              <div class="m">
+                <div class="av" style="background:#D98B6A">安</div>
+                <div><div class="who">小安</div><div class="bb"><span class="at">@Tennis Nut</span> 週六早上七點大佳 三缺一</div></div>
+              </div>
+              <div class="m">
+                <div class="av"><img src="/app-icon.png" alt="" /></div>
+                <div><div class="who">Tennis Nut</div><div class="bb">🎾 12/6（六）07:00・大佳河濱公園網球場
+✅ 3 人　還缺 1 位
+
+1. 小安（3 人）
+
+打 +1 報名、-1 取消</div></div>
+              </div>
+              <div class="m">
+                <div class="av" style="background:#6A8FB8">德</div>
+                <div><div class="who">阿德</div><div class="bb">+1</div></div>
+              </div>
+              <div class="m">
+                <div class="av"><img src="/app-icon.png" alt="" /></div>
+                <div><div class="who">Tennis Nut</div><div class="bb">🎾 12/6（六）07:00・大佳河濱公園網球場
+✅ 4 人　人齊了 🎉
+
+1. 小安（3 人）
+2. 阿德 ← 剛加入
+
+打 +1 報名、-1 取消</div></div>
+              </div>
+            </div>
+            <div class="qr"><span>+1</span><span>+2 帶朋友</span><span>-1</span><span>統計</span></div>
+          </div></div>
+          <figcaption>開一場、大家 +1，人齊了它會說。名單下面的按鈕按了就等於自己打 +1。</figcaption>
+        </figure>
+      </div>
     </div>
     <div class="card">
       <h3>查球場</h3>
@@ -321,6 +448,37 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
         按「打開名冊」看全部人，點一位看他的護照。只有自己貼過護照、說了「@Tennis Nut 加入名冊」或問過「大家的護照」的人會出現；
         不想出現就說「@Tennis Nut 退出名冊」。
       </p>
+      <div class="shots">
+        <figure class="shot">
+          <div class="phone"><div class="lchat">
+            <div class="lbar"><span class="bk">‹</span>週六晨打團（9）</div>
+            <div class="lbody">
+              <div class="m">
+                <div class="av" style="background:#9A7BB5">玲</div>
+                <div><div class="who">美玲</div><div class="bb"><span class="at">@Tennis Nut</span> 大家的護照</div></div>
+              </div>
+              <div class="m">
+                <div class="av"><img src="/app-icon.png" alt="" /></div>
+                <div class="fx">
+                  <div class="fx-h"><img src="/app-icon.png" alt="" />Tennis Nut<span class="k">名冊</span></div>
+                  <div class="fx-b">
+                    <div class="fx-t">週六晨打團的名冊</div>
+                    <div class="fx-g">9 位球友</div>
+                    <div class="faces"><span>安</span><span>德</span><span>玲</span><span>豪</span><span>J</span><span>凱</span><span>文</span><span class="more">+2</span></div>
+                    <div class="fx-s">小安、阿德、美玲、志豪、Jason、阿凱…</div>
+                    <div class="fx-s" style="font-size:9px;color:#8A8A8A;margin-top:4px">不想出現：說「@Tennis Nut 退出名冊」。</div>
+                  </div>
+                  <div class="fx-f">
+                    <div class="fx-btn">打開名冊</div>
+                    <div class="fx-btn sec">加入名冊</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+          <figcaption>「打開名冊」看全部人，點一位看他的護照：程度、持拍、主場、去過幾座球場。</figcaption>
+        </figure>
+      </div>
     </div>
     <div class="card">
       <h3>球隊時間軸、球隊足跡</h3>
@@ -397,6 +555,40 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
       隊友按「加入球隊」就加入了。球隊會出現在 Tennis Nut 的地圖上你們的主場，也看得到全台其他球隊
       （「@Tennis Nut 全台球隊」）。之後在群組揪的球，就是球隊的約球。
     </p>
+    <div class="shots">
+      <figure class="shot">
+        <div class="phone"><div class="lchat">
+          <div class="lbar"><span class="bk">‹</span>週六晨打團（9）</div>
+          <div class="lbody">
+            <div class="m">
+              <div class="av" style="background:#D98B6A">安</div>
+              <div><div class="who">小安</div><div class="bb"><span class="at">@Tennis Nut</span> 球隊成立了</div></div>
+            </div>
+            <div class="m">
+              <div class="av"><img src="/app-icon.png" alt="" /></div>
+              <div class="fx">
+                <div class="fx-h"><img src="/app-icon.png" alt="" />Tennis Nut<span class="k">球隊</span></div>
+                <div class="fx-b">
+                  <div class="fx-g" style="font-size:9px">TENNIS NUT 球隊</div>
+                  <div class="fx-t" style="font-size:17px">週六晨打團</div>
+                  <div class="fx-s" style="color:#2B3A33">主場：大佳河濱公園網球場</div>
+                  <div class="fx-s">2026-12-06 成立｜全台第 12 支球隊</div>
+                  <div class="fx-hr"></div>
+                  <div class="fx-s" style="color:#2B3A33;font-weight:700">隊員 5 位</div>
+                  <div class="faces"><span>安</span><span>德</span><span>玲</span><span>豪</span><span>J</span></div>
+                  <div class="fx-s">小安、阿德、美玲、志豪、Jason</div>
+                </div>
+                <div class="fx-f">
+                  <div class="fx-btn">加入球隊</div>
+                  <div class="fx-btn link">看全台球隊</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption>登錄好就在群組貼出成立證書（有隊照會放在最上面）。隊友按「加入球隊」就加入了。</figcaption>
+      </figure>
+    </div>
 
     <h2 id="s5">兩種用法、跟 App，都是同一個帳號</h2>
     <p>
