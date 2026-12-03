@@ -184,11 +184,12 @@ def person(x, foot, h, skin, top, hair="short", sleeve="short",
     hug_arms = ""
     for side, sp, el, hd in arm_paths:
         if hands[side][0] == "hug":
-            a = _limb([sp, el], h * 0.05, tp if sleeve == "long" else sk)
-            a += _limb([el, hd], h * 0.044, tp if sleeve == "long" else sk)
+            # 上臂和袖子在身體兩側、拍子後面；只有前臂和手抱在拍子前面
+            o += _limb([sp, el], h * 0.05, tp if sleeve == "long" else sk)
             if sleeve == "short":
                 mx, my = sp[0] + (el[0] - sp[0]) * 0.45, sp[1] + (el[1] - sp[1]) * 0.45
-                a += _limb([sp, (mx, my)], h * 0.066, tp)
+                o += _limb([sp, (mx, my)], h * 0.066, tp)
+            a = _limb([el, hd], h * 0.044, tp if sleeve == "long" else sk)
             a += f'  <ellipse cx="{hd[0]:.1f}" cy="{hd[1] + h*0.008:.1f}" rx="{h*0.021:.1f}" ry="{h*0.025:.1f}" fill="{sk}"/>\n'
             hug_arms += a
             continue
