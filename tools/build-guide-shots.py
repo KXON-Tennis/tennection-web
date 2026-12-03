@@ -90,60 +90,124 @@ def racket(hx, hy, L, angle, skin=None):
     return o
 
 
-def person(x, foot, h, skin, top, hair="short", sleeve="short", racket_side=0, racket_angle=16):
-    """正面站著的全身人物，照官網短片的人：修長、不畫臉、扁平。foot＝鞋底 y，h＝身高。"""
+def _limb(points, width, color):
+    """一段手臂或腿：圓頭、圓角的粗折線（關節可以彎）。"""
+    d = "M" + " L".join(f"{px:.1f} {py:.1f}" for px, py in points)
+    return (f'  <path d="{d}" stroke="{color}" stroke-width="{width:.1f}" fill="none" '
+            f'stroke-linecap="round" stroke-linejoin="round"/>\n')
+
+
+def _shoe(ax, foot, h, side):
+    """球鞋：腳跟在腳踝下，腳尖朝外（正面看兩腳微微外八），圓頭，底下一條鞋底。"""
+    heel, toe = ax - side * h * 0.02, ax + side * h * 0.065
+    top = foot - h * 0.04
+    o = (f'  <path d="M{heel:.1f} {foot:.1f} L{heel:.1f} {top + h*0.008:.1f} '
+         f'Q{heel:.1f} {top:.1f} {ax:.1f} {top:.1f} '
+         f'Q{toe - side*h*0.012:.1f} {top + h*0.008:.1f} {toe:.1f} {foot - h*0.014:.1f} '
+         f'Q{toe + side*h*0.004:.1f} {foot:.1f} {toe - side*h*0.01:.1f} {foot:.1f} Z" fill="#F2F5F0"/>\n')
+    lo, hi = min(heel, toe), max(heel, toe)
+    o += f'  <rect x="{lo:.1f}" y="{foot - h*0.009:.1f}" width="{hi - lo:.1f}" height="{h*0.009:.1f}" rx="{h*0.004:.1f}" fill="#C3CEC6"/>\n'
+    return o
+
+
+def person(x, foot, h, skin, top, hair="short", sleeve="short",
+           arms=("relaxed", "relaxed"), weight=1, racket_angle=14):
+    """正面站著的人，照官網短片：修長、不畫臉、扁平；拍團體照那種放鬆的站法。
+
+    weight：重心在哪隻腳（-1 左、1 右）。那隻腳直、在髖下面；另一隻往外跨、膝蓋微彎，
+    髖往重心那邊偏一點。arms：(左, 右)，各是 relaxed（自然垂下微彎）、hip（叉腰）、
+    racket（拿拍，拍頭朝上往外斜）。
+    """
     sk, tp = SKIN[skin], TOP[top]
     navy = "#2E3B52"
+    lean = weight * h * 0.018
+    hip_x, hip_y = x + lean, foot - h * 0.47
+    sh_x, ys = x + lean * 0.25, foot - h * 0.80
     hry, hrx = h * 0.072, h * 0.06
-    hy = foot - h + hry
-    ys = foot - h * 0.80  # 肩
-    yw = foot - h * 0.49  # 腰
-    yk = foot - h * 0.37  # 短褲下緣
-    hand_y = foot - h * 0.43
-    o = f'  <ellipse cx="{x}" cy="{foot + 1.5:.1f}" rx="{h * 0.17:.1f}" ry="{h * 0.028:.1f}" fill="#000" fill-opacity=".13"/>\n'
-    # 腿（往下略收）與鞋
+    head_x, hy = sh_x - lean * 0.3, foot - h + hry
+    o = f'  <ellipse cx="{x}" cy="{foot + 1.5:.1f}" rx="{h*0.19:.1f}" ry="{h*0.028:.1f}" fill="#000" fill-opacity=".13"/>\n'
+
+    # 腿：重心腳直、在髖下；另一隻往外、膝蓋微彎
+    legs = []
     for side in (-1, 1):
-        lx = x + side * h * 0.045
-        o += (f'  <path d="M{lx - h * 0.03:.1f} {yk - 2:.1f} L{lx + h * 0.03:.1f} {yk - 2:.1f} '
-              f'L{lx + h * 0.02:.1f} {foot - h * 0.03:.1f} L{lx - h * 0.02:.1f} {foot - h * 0.03:.1f} Z" fill="{sk}"/>\n')
-        toe = lx + side * h * 0.035
-        o += (f'  <path d="M{lx - h * 0.03:.1f} {foot:.1f} Q{lx - h * 0.03:.1f} {foot - h * 0.04:.1f} {lx:.1f} {foot - h * 0.04:.1f} '
-              f'Q{toe + h * 0.02:.1f} {foot - h * 0.035:.1f} {toe + h * 0.02:.1f} {foot:.1f} Z" fill="#E6EDE3"/>\n')
-    # 手臂（短袖時下面露出膚色）、手
-    for side in (-1, 1):
-        ax0, ax1 = x + side * h * 0.112, x + side * h * 0.128
-        arm = tp if sleeve == "long" else sk
-        o += (f'  <path d="M{ax0 - h * 0.026:.1f} {ys + h * 0.02:.1f} L{ax0 + h * 0.026:.1f} {ys + h * 0.02:.1f} '
-              f'L{ax1 + h * 0.018:.1f} {hand_y:.1f} L{ax1 - h * 0.018:.1f} {hand_y:.1f} Z" fill="{arm}"/>\n')
-        o += f'  <ellipse cx="{ax1:.1f}" cy="{hand_y + h * 0.012:.1f}" rx="{h * 0.021:.1f}" ry="{h * 0.026:.1f}" fill="{sk}"/>\n'
-    # 短褲
-    o += (f'  <path d="M{x - h * 0.095:.1f} {yw - 2:.1f} L{x + h * 0.095:.1f} {yw - 2:.1f} L{x + h * 0.105:.1f} {yk:.1f} '
-          f'L{x + h * 0.008:.1f} {yk:.1f} L{x:.1f} {yk - h * 0.035:.1f} L{x - h * 0.008:.1f} {yk:.1f} L{x - h * 0.105:.1f} {yk:.1f} Z" fill="{navy}"/>\n')
-    # 上衣：圓肩、往下微收；短袖時肩上帶一小截袖子
+        jx = hip_x + side * h * 0.048
+        if side == weight:
+            ax, kx = jx + side * h * 0.004, jx + side * h * 0.002
+        else:
+            ax, kx = jx + side * h * 0.075, jx + side * h * 0.05
+        ky = foot - h * 0.23
+        legs.append((side, jx, kx, ky, ax))
+        o += _limb([(jx, hip_y + h*0.04), (kx, ky)], h * 0.068, sk)
+        o += _limb([(kx, ky), (ax, foot - h * 0.035)], h * 0.056, sk)
+    for side, jx, kx, ky, ax in legs:
+        o += _shoe(ax, foot, h, side)
+
+    # 短褲（跟著兩條大腿張開）
+    lt = [l for l in legs if l[0] == -1][0]
+    rt = [l for l in legs if l[0] == 1][0]
+    hem = foot - h * 0.35
+    def at(leg, y):   # 大腿在 y 這個高度的 x
+        _, jx, kx, ky, _ = leg
+        t = (y - (hip_y + h*0.04)) / (ky - (hip_y + h*0.04))
+        return jx + (kx - jx) * t
+    o += (f'  <path d="M{hip_x - h*0.098:.1f} {hip_y - h*0.02:.1f} L{hip_x + h*0.098:.1f} {hip_y - h*0.02:.1f} '
+          f'L{at(rt, hem) + h*0.046:.1f} {hem:.1f} L{at(rt, hem) - h*0.03:.1f} {hem:.1f} '
+          f'L{hip_x:.1f} {hip_y + h*0.075:.1f} '
+          f'L{at(lt, hem) + h*0.03:.1f} {hem:.1f} L{at(lt, hem) - h*0.046:.1f} {hem:.1f} Z" fill="{navy}"/>\n')
+
+    # 手臂：肩 → 肘 → 手
+    hands = {}
+    arm_paths = []
+    for side, pose in zip((-1, 1), arms):
+        sx, sy = sh_x + side * h * 0.105, ys + h * 0.035
+        if pose == "hip":
+            el = (sx + side * h * 0.10, ys + h * 0.17)
+            hd = (hip_x + side * h * 0.10, hip_y - h * 0.015)
+        elif pose == "racket":
+            el = (sx + side * h * 0.03, ys + h * 0.17)
+            hd = (sx + side * h * 0.045, ys + h * 0.31)
+        else:
+            el = (sx + side * h * 0.022, ys + h * 0.17)
+            hd = (sx + side * h * 0.012, ys + h * 0.33)
+        hands[side] = (pose, hd)
+        arm_paths.append((side, (sx, sy), el, hd))
+    for side, sp, el, hd in arm_paths:
+        o += _limb([sp, el], h * 0.05, tp if sleeve == "long" else sk)
+        o += _limb([el, hd], h * 0.044, tp if sleeve == "long" else sk)
+        if sleeve == "short":  # 短袖蓋住上臂上半段
+            mx, my = sp[0] + (el[0] - sp[0]) * 0.45, sp[1] + (el[1] - sp[1]) * 0.45
+            o += _limb([sp, (mx, my)], h * 0.066, tp)
+        o += f'  <ellipse cx="{hd[0]:.1f}" cy="{hd[1] + h*0.008:.1f}" rx="{h*0.021:.1f}" ry="{h*0.025:.1f}" fill="{sk}"/>\n'
+
+    # 上衣：圓肩，下擺跟著髖偏一點
     sw = h * 0.118
-    o += (f'  <path d="M{x - sw:.1f} {ys + h * 0.035:.1f} Q{x - sw:.1f} {ys:.1f} {x - sw + h * 0.04:.1f} {ys - h * 0.004:.1f} '
-          f'L{x + sw - h * 0.04:.1f} {ys - h * 0.004:.1f} Q{x + sw:.1f} {ys:.1f} {x + sw:.1f} {ys + h * 0.035:.1f} '
-          f'L{x + h * 0.098:.1f} {yw + h * 0.012:.1f} Q{x:.1f} {yw + h * 0.03:.1f} {x - h * 0.098:.1f} {yw + h * 0.012:.1f} Z" fill="{tp}"/>\n')
-    if sleeve == "short":
-        for side in (-1, 1):
-            o += (f'  <path d="M{x + side * (sw - h * 0.01):.1f} {ys + h * 0.005:.1f} Q{x + side * (sw + h * 0.03):.1f} {ys + h * 0.03:.1f} '
-                  f'{x + side * (sw + h * 0.028):.1f} {ys + h * 0.1:.1f} L{x + side * (sw - h * 0.022):.1f} {ys + h * 0.1:.1f} Z" fill="{tp}"/>\n')
-    # 頸、頭髮（後）、頭、頭髮（前）
-    o += f'  <rect x="{x - h * 0.018:.1f}" y="{hy + hry * 0.8:.1f}" width="{h * 0.036:.1f}" height="{h * 0.05:.1f}" fill="{sk}"/>\n'
+    o += (f'  <path d="M{sh_x - sw:.1f} {ys + h*0.035:.1f} Q{sh_x - sw:.1f} {ys:.1f} {sh_x - sw + h*0.04:.1f} {ys - h*0.004:.1f} '
+          f'L{sh_x + sw - h*0.04:.1f} {ys - h*0.004:.1f} Q{sh_x + sw:.1f} {ys:.1f} {sh_x + sw:.1f} {ys + h*0.035:.1f} '
+          f'L{hip_x + h*0.098:.1f} {hip_y - h*0.005:.1f} Q{hip_x:.1f} {hip_y + h*0.013:.1f} {hip_x - h*0.098:.1f} {hip_y - h*0.005:.1f} Z" fill="{tp}"/>\n')
+    # 叉腰的手在上衣前面
+    for side, (pose, hd) in hands.items():
+        if pose == "hip":
+            o += f'  <ellipse cx="{hd[0]:.1f}" cy="{hd[1] + h*0.008:.1f}" rx="{h*0.021:.1f}" ry="{h*0.025:.1f}" fill="{sk}"/>\n'
+
+    # 頸、頭髮（後）、頭、頭髮（前）——頭稍微往重心反方向
+    o += f'  <rect x="{head_x - h*0.018:.1f}" y="{hy + hry*0.8:.1f}" width="{h*0.036:.1f}" height="{h*0.05:.1f}" fill="{sk}"/>\n'
     if hair == "ponytail":
-        o += (f'  <path d="M{x + hrx * 0.7:.1f} {hy - hry * 0.5:.1f} Q{x + hrx * 1.9:.1f} {hy - hry * 0.4:.1f} '
-              f'{x + hrx * 1.6:.1f} {hy + hry * 0.9:.1f} Q{x + hrx * 1.25:.1f} {hy + hry * 0.3:.1f} {x + hrx * 0.6:.1f} {hy:.1f} Z" fill="{HAIR}"/>\n')
-        o += f'  <circle cx="{x + hrx * 1.0:.1f}" cy="{hy - hry * 0.48:.1f}" r="{hrx * 0.22:.1f}" fill="{TOP["teal"]}"/>\n'
-    o += f'  <ellipse cx="{x}" cy="{hy:.1f}" rx="{hrx:.1f}" ry="{hry:.1f}" fill="{sk}"/>\n'
+        o += (f'  <path d="M{head_x + hrx*0.7:.1f} {hy - hry*0.5:.1f} Q{head_x + hrx*1.9:.1f} {hy - hry*0.4:.1f} '
+              f'{head_x + hrx*1.6:.1f} {hy + hry*0.9:.1f} Q{head_x + hrx*1.25:.1f} {hy + hry*0.3:.1f} {head_x + hrx*0.6:.1f} {hy:.1f} Z" fill="{HAIR}"/>\n')
+        o += f'  <circle cx="{head_x + hrx*1.0:.1f}" cy="{hy - hry*0.48:.1f}" r="{hrx*0.22:.1f}" fill="{TOP["teal"]}"/>\n'
+    o += f'  <ellipse cx="{head_x:.1f}" cy="{hy:.1f}" rx="{hrx:.1f}" ry="{hry:.1f}" fill="{sk}"/>\n'
     if hair == "curly":
         for dx, dy in ((-0.75, -0.5), (-0.35, -0.95), (0.15, -1.0), (0.6, -0.7), (-0.95, 0.0), (0.92, -0.1), (0.0, -0.75)):
-            o += f'  <circle cx="{x + hrx * dx:.1f}" cy="{hy + hry * dy:.1f}" r="{hrx * 0.45:.1f}" fill="{HAIR}"/>\n'
+            o += f'  <circle cx="{head_x + hrx*dx:.1f}" cy="{hy + hry*dy:.1f}" r="{hrx*0.45:.1f}" fill="{HAIR}"/>\n'
     else:
-        o += (f'  <path d="M{x - hrx * 1.02:.1f} {hy + hry * 0.1:.1f} Q{x - hrx * 1.05:.1f} {hy - hry * 1.18:.1f} {x:.1f} {hy - hry * 1.12:.1f} '
-              f'Q{x + hrx * 1.05:.1f} {hy - hry * 1.18:.1f} {x + hrx * 1.02:.1f} {hy:.1f} Q{x + hrx * 0.3:.1f} {hy - hry * 0.62:.1f} '
-              f'{x - hrx * 1.02:.1f} {hy + hry * 0.1:.1f} Z" fill="{HAIR}"/>\n')
-    if racket_side:
-        o += racket(x + racket_side * h * 0.128, hand_y + h * 0.012, h * 0.38, racket_side * racket_angle, sk)
+        o += (f'  <path d="M{head_x - hrx*1.02:.1f} {hy + hry*0.1:.1f} Q{head_x - hrx*1.05:.1f} {hy - hry*1.18:.1f} {head_x:.1f} {hy - hry*1.12:.1f} '
+              f'Q{head_x + hrx*1.05:.1f} {hy - hry*1.18:.1f} {head_x + hrx*1.02:.1f} {hy:.1f} Q{head_x + hrx*0.3:.1f} {hy - hry*0.62:.1f} '
+              f'{head_x - hrx*1.02:.1f} {hy + hry*0.1:.1f} Z" fill="{HAIR}"/>\n')
+
+    # 球拍（手疊在握把上）
+    for side, (pose, hd) in hands.items():
+        if pose == "racket":
+            o += racket(hd[0], hd[1] + h * 0.008, h * 0.38, side * racket_angle, sk)
     return o
 
 shots = {}
@@ -171,11 +235,11 @@ b = '''  <defs>
   <path d="M24 250 L336 250 L336 328 Q336 344 320 344 L40 344 Q24 344 24 328 Z" fill="#3F7D5C"/>
   <path d="M60 344 L120 250 M300 344 L240 250 M24 300 L336 300" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2" fill="none"/>
 '''
-b += person(86, 304, 120, 'tan', 'amber', racket_side=-1)
-b += person(134, 300, 128, 'dark', 'lavender', 'curly')
-b += person(182, 306, 116, 'light', 'lime', 'ponytail', 'long', racket_side=1, racket_angle=12)
-b += person(232, 300, 130, 'light', 'coral')
-b += person(280, 304, 120, 'tan', 'teal', racket_side=1)
+b += person(86, 304, 120, 'tan', 'amber', arms=('racket', 'relaxed'), weight=1)
+b += person(134, 300, 128, 'dark', 'lavender', 'curly', arms=('relaxed', 'hip'), weight=-1)
+b += person(182, 306, 116, 'light', 'lime', 'ponytail', 'long', arms=('relaxed', 'racket'), weight=-1, racket_angle=10)
+b += person(232, 300, 130, 'light', 'coral', arms=('hip', 'relaxed'), weight=1)
+b += person(280, 304, 120, 'tan', 'teal', arms=('relaxed', 'racket'), weight=-1)
 b += '''  <rect x="48" y="62" width="200" height="104" rx="14" fill="#FFFFFF" fill-opacity=".92"/>
 '''
 b += text(64, 84, "TEAM", 10, ACC, 800)
