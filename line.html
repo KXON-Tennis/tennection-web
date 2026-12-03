@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>在 LINE 用 Tennis Nut · Tennis Nut</title>
-  <meta name="description" content="兩種用法、不用裝 App：給自己用——加 Tennis Nut 好友查球場、記這一場、排空檔、看護照；給球友群組用——拉進群組揪球數 +1、秀大家的護照、把群組登錄成球隊。" />
+  <meta name="description" content="兩種用法、不用裝 App：給自己用——加 Tennis Nut 好友查球場、記這一場、排空檔、看護照；給球友群組用——拉進群組查球場、秀大家的護照、把群組登錄成球隊。" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="在 LINE 用 Tennis Nut · Tennis Nut" />
-  <meta property="og:description" content="兩種用法、不用裝 App：給自己用——加 Tennis Nut 好友查球場、記這一場、排空檔、看護照；給球友群組用——拉進群組揪球數 +1、秀大家的護照、把群組登錄成球隊。" />
+  <meta property="og:description" content="兩種用法、不用裝 App：給自己用——加 Tennis Nut 好友查球場、記這一場、排空檔、看護照；給球友群組用——拉進群組查球場、秀大家的護照、把群組登錄成球隊。" />
   <meta property="og:url" content="https://tennisnut.kxon.net/line" />
   <meta property="og:image" content="https://tennisnut.kxon.net/app-features.png" />
   <meta property="og:image:width" content="1200" />
@@ -128,7 +128,6 @@
     </nav>
   </header>
 
-<!-- 只放內容：head、頁首、頁尾一律由 build-updates.mjs 套用同一個殼。 -->
 <style>
 h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-height: 1.3; margin: 8px 0 12px; }
     .rel-back { display: inline-block; font-size: 14px; color: var(--text-tertiary); margin-bottom: 16px; }
@@ -281,7 +280,7 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
       <a class="mode" href="#group">
         <span class="k">用法二・給球友群組用</span>
         <h3>群組的球隊經理</h3>
-        <p>把 Tennis Nut 拉進球友群組：揪球幫你數人頭、秀大家的球員證、把群組登錄成球隊。</p>
+        <p>把 Tennis Nut 拉進球友群組：查球場、秀大家的球員證、把群組登錄成球隊。</p>
         <span class="go">三步拉進群組 ↓</span>
       </a>
     </div>
@@ -411,11 +410,11 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
       <div>
         <span class="part-k">用法二・給球友群組用</span>
         <h2 id="s2">群組的球隊經理</h2>
-        <p>拉進球友群組：揪球、接龍、名冊、球隊，整群一起用。</p>
+        <p>拉進球友群組：查球場、名冊、球隊，整群一起用。</p>
       </div>
     </div>
     <div class="part-body">
-    <p>整群都看得到、都能參加。Tennis Nut 只在被 @ 或有人打 +1 時回話，不會自己洗版。</p>
+    <p>整群都看得到。Tennis Nut 只在被 @ 時回話，不會自己洗版。</p>
     <h3 class="sub">三步拉進群組</h3>
     <ol class="steps">
       <li>
@@ -429,55 +428,12 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
       </li>
       <li>
         <b>在群組裡 @Tennis Nut 說一句話</b>
-        <span>Tennis Nut 只回應 @ 它的訊息和 +1、-1，其他聊天它不處理。</span>
+        <span>Tennis Nut 只回應 @ 它的訊息，其他聊天它不處理。</span>
       </li>
     </ol>
     <p class="path">一個群組只能放一個官方帳號：群組裡已經有別的機器人，Tennis Nut 就放不進來。</p>
     <h3 class="sub">群組裡能做什麼</h3>
-    <div class="card">
-      <h3>揪球，人數它來數</h3>
-      <p>「@Tennis Nut 週六早上七點大佳 三缺一」開一張名單，大家照常打 +1、-1，滿了自動排候補；打「統計」看名單。
-        怎麼開、怎麼報名、怎麼結束，看下面「<a href="#rollcall">接龍怎麼用</a>」。</p>
-      <div class="shots">
-        <figure class="shot">
-          <div class="phone"><div class="lchat">
-            <div class="lbar"><span class="bk">‹</span>週六晨打團（6）</div>
-            <div class="lbody">
-              <div class="m">
-                <div class="av" style="background:#D98B6A">安</div>
-                <div><div class="who">小安</div><div class="bb"><span class="at">@Tennis Nut</span> 週六早上七點大佳 三缺一</div></div>
-              </div>
-              <div class="m">
-                <div class="av"><img src="/app-icon.png" alt="" /></div>
-                <div><div class="who">Tennis Nut</div><div class="bb">🎾 12/6（六）07:00・大佳河濱公園網球場
-✅ 3 人　還缺 1 位
-
-1. 小安（3 人）
-
-打 +1 報名、-1 取消</div></div>
-              </div>
-              <div class="m">
-                <div class="av" style="background:#6A8FB8">德</div>
-                <div><div class="who">阿德</div><div class="bb">+1</div></div>
-              </div>
-              <div class="m">
-                <div class="av"><img src="/app-icon.png" alt="" /></div>
-                <div><div class="who">Tennis Nut</div><div class="bb">🎾 12/6（六）07:00・大佳河濱公園網球場
-✅ 4 人　人齊了 🎉
-
-1. 小安（3 人）
-2. 阿德 ← 剛加入
-
-打 +1 報名、-1 取消</div></div>
-              </div>
-            </div>
-            <div class="qr"><span>+1</span><span>+2 帶朋友</span><span>-1</span><span>統計</span></div>
-          </div></div>
-          <figcaption>開一場、大家 +1，人齊了它會說。名單下面的按鈕按了就等於自己打 +1。</figcaption>
-        </figure>
-      </div>
-    </div>
-    <div class="card">
+        <div class="card">
       <h3>查球場</h3>
       <p>「@Tennis Nut 中路現在能打嗎」，整群一起看。</p>
     </div>
@@ -526,7 +482,7 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
     </div>
     <div class="card">
       <h3>球隊時間軸、球隊足跡</h3>
-      <p>在群組揪的球，開打之後自動記進時間軸：哪一天、哪座球場、誰報名。出去比賽或自己辦的活動，照片長按 →「回覆」說
+      <p>登錄成球隊、隊友加入，會自動記進時間軸。出去比賽或自己辦的活動，照片長按 →「回覆」說
         「<b>@Tennis Nut 收進相簿</b>」，就收進那一天。一次好幾張：說「@Tennis Nut 收照片」，接下來 10 分鐘你傳的都收；
         或打開時間軸按「＋ 加照片」，從手機一次選好幾張，舊照片也能補。比賽成績說「@Tennis Nut 記一筆：11/23 校友盃 拿亞軍」。
         「@Tennis Nut 球隊時間軸」打開來回味，「球隊足跡」把去過的球場照時間一座一座播放出來。
@@ -536,59 +492,7 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
       想收到「有人約你」「有人跟你時間重疊」的通知，要先加 Tennis Nut 好友——LINE 只讓官方帳號傳訊息給加了好友的人。
     </div>
 
-    <h2 id="rollcall">接龍怎麼用</h2>
-    <p>群組裡的報名、+1，Tennis Nut 幫你數人頭、排候補、算場地費。中間穿插其他聊天沒關係，名單不會失效。</p>
-
-    <h3 class="sub">開一張</h3>
-    <div class="card">
-      <h3>約球（真的一場球）</h3>
-      <p>「@Tennis Nut 週六早上七點大佳 三缺一」——講時間、球場、人數。「三缺一」是名額 4、你自己算 3；
-        也可以說「限 8 人」。群組登錄成球隊之後，這一場也會出現在隊友的 App 裡。</p>
-    </div>
-    <div class="card">
-      <h3>一般接龍（團練、聚餐、團購…）</h3>
-      <p>「@Tennis Nut 接龍 週日團練」。有品項和價錢的，照平常講話的方式說就好，例如
-        「@Tennis Nut 幫大家訂週六便當，雞腿飯一個 120、排骨飯 110，素的 100」。名單上會列出它看到的品項和價錢，
-        不對的話開的人說「@Tennis Nut 取消」再開一次。大家報名時寫要哪一個：「+1 雞腿飯」。</p>
-    </div>
-    <div class="card">
-      <h3>傳菜單照片就能開</h3>
-      <p>把菜單、價目表或團服尺寸表的照片傳到群組，<b>長按那張照片 → 回覆</b>，說「@Tennis Nut 照這張接龍」，
-        它會讀照片上的品項和價錢開好接龍。它只讀你回覆的那一張，群組裡其他照片不會看。照片要傳了不久就回覆，太久 LINE 就拿不到了。</p>
-    </div>
-
-    <h3 class="sub">報名、取消</h3>
-    <div class="card">
-      <p>
-        打 <b>+1</b> 報名、<b>-1</b> 取消；幫朋友一起報就打 <b>+2</b>。有選項的寫在後面：「+1 M」「+2 L」。
-        不用 @Tennis Nut，直接打就好。名額滿了自動排候補，有人 -1 就依序補上。
-      </p>
-      <p class="path">
-        同時開著好幾張：長按那張名單 → <b>回覆</b> 再打 +1，或打「+1 #12」（#後面是名單上的編號）。
-        沒講清楚的話，Tennis Nut 會問你是哪一張。
-      </p>
-    </div>
-
-    <h3 class="sub">看名單</h3>
-    <div class="card">
-      <p>打「<b>統計</b>」或「<b>名單</b>」（不用 @），最新的名單會重新貼到最下面。
-        名單下面的快速按鈕在有人傳新訊息後會消失，這是 LINE 的設計；直接打 +1 一樣有效，或打「統計」叫回來。</p>
-    </div>
-
-    <h3 class="sub">場地費</h3>
-    <div class="card">
-      <p>「@Tennis Nut 場地費 800」，依名單上的人數平分，統計裡會寫每人多少。</p>
-    </div>
-
-    <h3 class="sub">結束</h3>
-    <div class="card">
-      <p>
-        「<b>@Tennis Nut 截止</b>」（或「結單」）：不再收報名，名單留著，「統計」照樣看得到——誰都可以按。<br>
-        「<b>@Tennis Nut 取消</b>」：整張取消；約球那種連那一場也一起取消，報名的人會收到通知——只有開接龍的人能取消。<br>
-        不用管也會自己結束：約球在開打時、一般接龍在 7 天後。滿了不會自動截止，之後的人排候補。
-      </p>
-    </div>
-
+    
     <h2 id="team">登錄成球隊</h2>
     <p>
       常一起打球的群組，就是一支球隊。在群組說「<b>@Tennis Nut 建立球隊</b>」，按它給你的按鈕，
@@ -597,7 +501,7 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
     <p>
       登錄好，Tennis Nut 會在群組貼出成立證書：球隊名、主場、成立日期、是全台第幾支球隊。
       隊友按「加入球隊」就加入了。球隊會出現在 Tennis Nut 的地圖上你們的主場，也看得到全台其他球隊
-      （「@Tennis Nut 全台球隊」）。之後在群組揪的球，就是球隊的約球。
+      （「@Tennis Nut 全台球隊」）。
     </p>
     <div class="shots">
       <figure class="shot">
@@ -636,9 +540,9 @@ h1 { font-family: "Sora", -apple-system, sans-serif; font-size: 30px; line-heigh
     </div>
     </section>
 
-    <h2 id="s5">兩種用法、跟 App，都是同一個帳號</h2>
+    <h2 id="s4">兩種用法、跟 App，都是同一個帳號</h2>
     <p>
-      一對一、群組裡留下的紀錄、護照、球隊，跟 App 是同一份。在群組揪球的人加了 Tennis Nut 好友，就收得到「人齊了」「有人約你」的通知。之後想用 App，下載後選「使用 LINE 繼續」，就是同一本護照。
+      一對一、群組裡留下的紀錄、護照、球隊，跟 App 是同一份。加了 Tennis Nut 好友，就收得到「有人約你」的通知。之後想用 App，下載後選「使用 LINE 繼續」，就是同一本護照。
       已經用 Google、Apple 或 Email 註冊過 App 的人，到 App 的「設定 → 帳號 → 連結 LINE」，兩邊的紀錄就合在一起。
     </p>
 

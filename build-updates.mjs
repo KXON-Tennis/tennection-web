@@ -374,6 +374,9 @@ const anchorSections = (html) => {
     return /\sid=/.test(attrs) ? m : `<h2 id="s${n}"${attrs}>`;
   });
 };
+// guides/*.html 裡的註解不出貨：註解起來的段落（例如還沒測完、先藏起來的功能，
+// 搜 HIDE-ROLLCALL）不會出現在頁面原始碼，也不進「直接說」的索引。
+const noComments = (html) => html.replace(/<!--[\s\S]*?-->\n?/g, '');
 const plain = (html) =>
   html
     .replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ')
@@ -392,7 +395,7 @@ const guideIndex = [];
 (guides ?? []).forEach((g) => {
   const slug = g.href.replace(/^\//, '');
   const fragment = anchorSections(
-    readFileSync(join(ROOT, 'guides', `${slug}.html`), 'utf8')
+    noComments(readFileSync(join(ROOT, 'guides', `${slug}.html`), 'utf8'))
   );
   const sections = [];
   const re = /<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2[\s>]|$)/g;
@@ -430,7 +433,7 @@ const guideIndex = [];
   const slug = g.href.replace(/^\//, '');
   const t = L[g.lang];
   if (!t) throw new Error(`guidesUnlisted ${g.href}: 沒有 ${g.lang} 這個語系`);
-  const fragment = anchorSections(readFileSync(join(ROOT, 'guides', `${slug}.html`), 'utf8'));
+  const fragment = anchorSections(noComments(readFileSync(join(ROOT, 'guides', `${slug}.html`), 'utf8')));
   mkdirSync(dirname(join(ROOT, `${slug}.html`)), { recursive: true });
   writeFileSync(
     join(ROOT, `${slug}.html`),
