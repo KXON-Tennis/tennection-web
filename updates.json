@@ -7,6 +7,93 @@
   ],
   "releases": [
     {
+      "build": 3000,
+      "version": "1.56.0",
+      "date": "2026-12-03",
+      "title": "第 1.56 版更新：聊天、加油、自訂 ID，還有 Apple Watch",
+      "summary": "首頁多了聊天入口，私訊、球隊、約球對話可以傳照片、按表情回應；好友的練習可以加油、留言；可以設定自己的 @ID。也可以在 Apple Watch 上計時、記練習了。",
+      "image": "/shot-3000-watch.jpg",
+      "highlights": [
+        {
+          "emoji": "💬",
+          "title": "聊天集中到首頁",
+          "body": "首頁右上角多了聊天圖示，私訊、球隊、約球對話在同一個列表，有未讀一眼就看到。\n\n長按訊息可以按表情回應，也能直接送堅果給最近一起打球的人。輸入框左邊的相機可以傳照片，球場、比分板、斷掉的線都能拍。聊天訊息不再塞進鈴鐺。"
+        },
+        {
+          "emoji": "👏",
+          "title": "好友的練習，可以加油、留言",
+          "body": "首頁球友動態裡，好友的練習和比賽下面有「加油」和「留言」，對方會收到通知。"
+        },
+        {
+          "emoji": "🆔",
+          "title": "自訂 @ID",
+          "body": "護照右上的鉛筆，名字下面可以設定自己的 @ID。球友輸入 @ID 就能加你好友，原本的球員 ID 照樣能用。\n\n關掉「可以用球員 ID 找到我」的人，用球員 ID 或 @ID 都找不到。"
+        },
+        {
+          "emoji": "🎾",
+          "title": "斷線當下就記",
+          "body": "打到一半斷線，在計時卡按「換拍」→「這支斷線了」，接著選下一支；穿線頁也能記。那支拍會標成「斷線，待穿線」，並帶出附近能穿線的店。"
+        },
+        {
+          "emoji": "⌚",
+          "title": "Apple Watch",
+          "body": "在手錶上開始練球計時，打完確認就記好了；計時中可以換拍、記斷線。首頁的麥克風按一下，說一句話就能記練習，錄音時看得到秒數。\n\niPhone 登入 Tennis Nut 後，手錶就會連上。",
+          "shot": {
+            "src": "/shot-3000-watch.jpg",
+            "alt": "Apple Watch 上的 Tennis Nut：首頁的開始練球、回報球場狀況與麥克風；計時中；斷線了，換哪一支；已記錄 青年公園網球場 1:05:00",
+            "caption": "模擬器畫面。"
+          }
+        }
+      ],
+      "fixes": [
+        "約球開打後，對話裡多了「下次再約」，球場和對象都帶好，直接約下一次",
+        "最近 14 天一起打過球的人，可以在「我的堅果」或約球對話裡送堅果謝謝他",
+        "練習計時開始時，先選這次用哪一支拍",
+        "球場卡片上看得到，這週還有幾位球友也來這裡打球",
+        "沈浸模式在家打開，也看得到附近哪裡有約球、有人想打",
+        "修正從聊天返回時，App 會整個跳出"
+      ],
+      "en": {
+        "title": "v1.56 · Chat, cheers, your own @ID — and Apple Watch",
+        "summary": "A chat button on Home puts DMs, team and hit chats in one list, with photos and reactions. Cheer and comment on friends' sessions, and set your own @ID. Tennis Nut now runs on Apple Watch too.",
+        "highlights": [
+          {
+            "emoji": "💬",
+            "title": "All your chats on Home",
+            "body": "A new chat button at the top right of Home lists DMs, team chats and hit chats together, with unread counts.\n\nLong-press a message to react or give nuts to someone you played with recently. The camera button next to the message box sends photos — the court, the scoreboard, the string that just snapped. Chat messages no longer fill up the bell."
+          },
+          {
+            "emoji": "👏",
+            "title": "Cheer and comment on friends' sessions",
+            "body": "In Friends' activity on Home, each friend's practice or match has Cheer and Comment. They get a notification."
+          },
+          {
+            "emoji": "🆔",
+            "title": "Your own @ID",
+            "body": "Tap the pencil on your passport and set an @ID under your name. Friends can add you by typing it; your player ID still works.\n\nIf \"Findable by player ID\" is off, nobody can find you by either."
+          },
+          {
+            "emoji": "🎾",
+            "title": "Log a broken string when it happens",
+            "body": "String snapped mid-session? On the timer, tap Swap racket → This one broke a string, then pick the next racket. You can also log it from the strings page. The racket is marked for restringing and shows nearby stringing shops."
+          },
+          {
+            "emoji": "⌚",
+            "title": "Apple Watch",
+            "body": "Start a practice timer on your watch and confirm when you're done. Swap rackets or log a broken string mid-session. Tap the mic on the watch home screen to log a practice by voice, with a countdown while it records.\n\nSign in to Tennis Nut on your iPhone and the watch connects."
+          }
+        ],
+        "fixes": [
+          "Once a hit starts, its chat has Play again: book the next one with the court and players filled in",
+          "Give nuts to someone you played with in the last 14 days, from My nuts or a hit chat",
+          "The practice timer asks which racket you're using when you start",
+          "Court cards show how many players also played there this week",
+          "Immersive mode at home shows hits and players looking to play nearby",
+          "Fixed the app closing when you go back from a chat"
+        ]
+      }
+    },
+    {
       "build": 2980,
       "version": "1.54.0",
       "date": "2026-12-01",
