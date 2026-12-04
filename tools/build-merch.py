@@ -93,7 +93,7 @@ STYLE = """  <style>
 T = {
  'zh': dict(
   h1='Tennis Nut 周邊',
-  lede='Tennis Nut 的堅果<b>不能用錢買</b>，只能去球場打球、回報球場資訊賺。現在這些堅果可以換實體的東西，寄到你家。',
+  lede='Tennis Nut 的堅果，能在球場打球、回報球場資訊獲得，除了用於專家諮詢。現在這些堅果可以換實體的東西，寄到你家。',
   hero_alt='Tennis Nut 貼紙貼在球拍與球袋上',
   live='開放兌換', signup='開放登記', funding='募資籌備中', count='已有 {n} 人登記', tbd='售價打樣後公布', nuts_ok='可用堅果折抵', close='關閉',
   render='設計圖，打樣後會換成實拍。',
@@ -111,7 +111,7 @@ T = {
  ),
  'en': dict(
   h1='Tennis Nut merch',
-  lede='Nuts in Tennis Nut <b>can\'t be bought</b>. You earn them by playing and reporting courts, and now they get you real things, mailed to you.',
+  lede='You earn nuts in Tennis Nut by playing at courts and reporting court info, and they already go toward expert consultations. Now they also get you real things, mailed to you.',
   hero_alt='Tennis Nut stickers on a racket and bag',
   live='Available now', signup='Open for sign-ups', funding='Crowdfunding in prep', count='{n} signed up so far', tbd='Price after sampling', nuts_ok='Nuts can take money off', close='Close',
   render='Design renders. We\'ll swap in photos once samples are made.',
