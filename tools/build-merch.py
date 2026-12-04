@@ -44,9 +44,43 @@ STYLE = """  <style>
     .as-badge-wrap { margin: 18px 0 0; }
     .as-badge { display: inline-block; margin: 0 8px 8px 0; vertical-align: top; }
     .as-badge img { display: block; height: 50px; width: auto; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 28px 0 36px; }
+    .card { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: #fff;
+            border: 1px solid #E4E6E0; border-radius: 14px; overflow: hidden;
+            transition: box-shadow .15s, transform .15s; }
+    .card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.08); transform: translateY(-2px); }
+    .card:focus-visible { outline: 3px solid #007C72; outline-offset: 2px; }
+    .c-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; margin: 0 !important;
+             border-radius: 0; background: #EFEFEA; }
+    .c-img.contain { object-fit: contain; background: #fff; padding: 10px; box-sizing: border-box; }
+    .c-body { padding: 12px 14px 16px; }
+    .guide .card .c-name { margin: 0 0 8px; padding: 0; border: none; font-size: 16px; line-height: 1.35; }
+    .c-price { margin: 10px 0 0; font-size: 18px; font-weight: 800; color: var(--text, #1d2420); }
+    .c-price small { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-left: 3px; }
+    .c-price.tbd { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+    .c-deal { margin: 2px 0 0; font-size: 12.5px; font-weight: 600; color: #007C72; }
+    dialog.pd { width: min(940px, calc(100% - 32px)); max-height: calc(100% - 48px); border: none;
+                border-radius: 18px; padding: 0 28px 28px; background: var(--bg, #FAFAF7); }
+    dialog.pd:focus, dialog.pd:focus-visible { outline: none; }
+    dialog.pd::backdrop { background: rgba(20, 30, 25, .5); }
+    .pd .product { border-top: none; margin: 0; padding: 8px 0 0; }
+    .pd-bar { position: sticky; top: 0; display: flex; justify-content: flex-end; padding: 14px 0 0;
+              margin-right: -14px; z-index: 1; pointer-events: none; }
+    .pd-close { pointer-events: auto; width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer;
+                background: #E9EEEA; color: #1d2420; font-size: 22px; line-height: 38px; }
+    .pd-close:hover { background: #DCE4DE; }
+    body.pd-open { overflow: hidden; }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .c-body { padding: 10px 12px 14px; }
+      .guide .card .c-name { font-size: 15px; }
+    }
     @media (max-width: 640px) {
       .product { grid-template-columns: 1fr; gap: 16px; padding: 28px 0; }
       .price { font-size: 26px; }
+      dialog.pd { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0;
+                  border-radius: 0; padding: 0 18px 28px; }
+      .pd-bar { margin-right: -6px; }
     }
   </style>"""
 
@@ -55,7 +89,7 @@ T = {
   h1='Tennis Nut 周邊',
   lede='Tennis Nut 的堅果<b>不能用錢買</b>，只能去球場打球、回報球場資訊賺。現在這些堅果可以換實體的東西，寄到你家。',
   hero_alt='Tennis Nut 貼紙貼在球拍與球袋上',
-  live='開放兌換', signup='開放登記', funding='募資籌備中',
+  live='開放兌換', signup='開放登記', funding='募資籌備中', tbd='售價打樣後公布', nuts_ok='可用堅果折抵', close='關閉',
   render='設計圖，打樣後會換成實拍。',
   cta_live='到 App 兌換', cta_signup='到 App 登記', cta_funding='在 LINE 留下支持',
   sizes='尺寸表（cm）', size='尺寸', chest='胸寬', length='衣長',
@@ -73,7 +107,7 @@ T = {
   h1='Tennis Nut merch',
   lede='Nuts in Tennis Nut <b>can\'t be bought</b>. You earn them by playing and reporting courts, and now they get you real things, mailed to you.',
   hero_alt='Tennis Nut stickers on a racket and bag',
-  live='Available now', signup='Open for sign-ups', funding='Crowdfunding in prep',
+  live='Available now', signup='Open for sign-ups', funding='Crowdfunding in prep', tbd='Price after sampling', nuts_ok='Nuts can take money off', close='Close',
   render='Design renders. We\'ll swap in photos once samples are made.',
   cta_live='Trade in the app', cta_signup='Sign up in the app', cta_funding='Show your support on LINE',
   sizes='Size chart (cm)', size='Size', chest='Chest width', length='Length',
@@ -92,7 +126,7 @@ T = {
 SIZES = [('XS',43,60),('S',46,64),('M',50,68),('L',53,70),('XL',56,72),('2XL',60,76),('3XL',64,80),('5XL',72,84)]
 
 PRODUCTS = [
- dict(id='stickers', live=True, ratio='835 / 900', render=False,
+ dict(id='stickers', live=True, card_contain=True, ratio='835 / 900', render=False,
       name={'zh':'Tennis Nut 貼紙','en':'Tennis Nut stickers'},
       price={'zh':'150 顆堅果<small>一張</small>','en':'150 nuts<small>each</small>'},
       deal={'zh':'不用付錢，寄到你家','en':'No money needed. Mailed to you.'},
@@ -126,7 +160,7 @@ PRODUCTS = [
       imgs=[('jacket_white_green_matte.jpg',{'zh':'正面與背面','en':'Front and back'})],
       specs={'zh':[('設計','立領、全開拉鍊、雙側口袋'),('布料','規劃中：霧面、具彈性的機能布'),('版型','開發男女版型'),('售價','打樣確認後公布')],
              'en':[('Design','Stand collar, full zip, two side pockets'),('Fabric','Planned: matte, stretchy performance fabric'),('Fit','Men\'s and women\'s fits in development'),('Price','Announced after sampling')]}),
- dict(id='acorn', live=False, funding=True, ratio='1 / 1', render=True,
+ dict(id='acorn', live=False, funding=True, card_pos='22% 85%', ratio='1 / 1', render=True,
       name={'zh':'Tennis Nut 網球橡果娃娃吊飾','en':'Tennis Nut acorn tennis-ball plush charm'},
       desc={'zh':['把喜歡網球的日常，變成可以帶著走的小夥伴。Nutty 戴著橡果帽、頂著小葉子，以坐姿毛絨玩偶呈現，搭配掛扣與透明娃包，能掛在球袋或日常包包上。',
                   '目前規劃製作約 11～12 公分的短毛絨吊飾，使用柔軟絨料與高回彈填充，網球上的白色縫線則以立體刺繡呈現。募資將支持樣品開發與後續製作，尺寸、材質與細節會依打樣結果確認後更新。',
@@ -143,7 +177,7 @@ def product(p, L):
     t = T[L]
     first, cap0 = p['imgs'][0]
     suffix = '' if not p['render'] else ('（設計圖）' if L == 'zh' else ' (design)')
-    out = [f'    <section class="product" id="{p["id"]}">', '      <div class="gallery">',
+    out = [f'    <div class="product">', '      <div class="gallery">',
            f'        <img class="gallery-main" src="/merch/{first}" alt="{p["name"][L]}{"：" if L=="zh" else " – "}{cap0[L]}{suffix}" style="aspect-ratio:{p["ratio"]}" />']
     if len(p['imgs']) > 1:
         out.append(f'        <div class="thumbs" role="group" aria-label="{t["color"]}">')
@@ -154,7 +188,7 @@ def product(p, L):
         out.append(f'        <p class="render-note">{t["render"]}</p>')
     out += ['      </div>', '      <div class="info">',
             f'        <h2 class="p-name">{p["name"][L]}</h2>',
-            f'        <span class="status{" live" if p["live"] else ""}">{t["live"] if p["live"] else t["funding"] if p.get("funding") else t["signup"]}</span>']
+            f'        <span class="status{" live" if p["live"] else ""}">{status_label(p, t)}</span>']
     if p.get('price'):
         out.append(f'        <p class="price">{p["price"][L]}</p>')
     if p.get('deal'):
@@ -175,8 +209,37 @@ def product(p, L):
         out.append(f'        <a class="cta" href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">{t["cta_funding"]}</a>')
     else:
         out.append(f'        <a class="cta" href="#app">{t["cta_live"] if p["live"] else t["cta_signup"]}</a>')
-    out += ['      </div>', '    </section>']
+    out += ['      </div>', '    </div>']
     return '\n'.join(out)
+
+def status_label(p, t):
+    return t['live'] if p['live'] else t['funding'] if p.get('funding') else t['signup']
+
+def card(p, L):
+    t = T[L]
+    f = p['imgs'][0][0]
+    if p.get('price'):
+        price = f'<p class="c-price">{p["price"][L]}</p>'
+        deal = '' if p['live'] else f'<p class="c-deal">{t["nuts_ok"]}</p>'
+    else:
+        price, deal = f'<p class="c-price tbd">{t["tbd"]}</p>', ''
+    pos = f' style="object-position:{p["card_pos"]}"' if p.get('card_pos') else ''
+    fit = ' contain' if p.get('card_contain') else ''
+    return (f'      <a class="card" href="#{p["id"]}" data-open="{p["id"]}">\n'
+            f'        <img class="c-img{fit}" src="/merch/{f}" alt="" loading="lazy"{pos} />\n'
+            f'        <div class="c-body">\n'
+            f'          <h2 class="c-name">{p["name"][L]}</h2>\n'
+            f'          <span class="status{" live" if p["live"] else ""}">{status_label(p, t)}</span>\n'
+            f'          {price}{deal}\n'
+            f'        </div>\n'
+            f'      </a>')
+
+def dialog(p, L):
+    t = T[L]
+    return (f'    <dialog class="pd" id="{p["id"]}" aria-label="{p["name"][L]}">\n'
+            f'      <div class="pd-bar"><button type="button" class="pd-close" aria-label="{t["close"]}">×</button></div>\n'
+            f'{product(p, L)}\n'
+            f'    </dialog>')
 
 def article(L):
     t = T[L]
@@ -186,7 +249,10 @@ def article(L):
     <p class="merch-lede">{t["lede"]}</p>
     <img class="merch-hero" src="/merch/stickers_scene.jpg" alt="{t["hero_alt"]}" />
 
-{chr(10).join(product(p, L) for p in PRODUCTS)}
+    <div class="grid">
+{chr(10).join(card(p, L) for p in PRODUCTS)}
+    </div>
+{chr(10).join(dialog(p, L) for p in PRODUCTS)}
 
     <section class="how" id="app">
       <h2>{t["how_h"]}</h2>
@@ -204,6 +270,33 @@ def article(L):
     </div>
   </article>
   <script>
+    (function () {{
+      function dlg(id) {{ var d = id && document.getElementById(id); return d && d.tagName === 'DIALOG' ? d : null; }}
+      function open(id) {{
+        var d = dlg(id); if (!d || d.open) return;
+        d.showModal(); document.body.classList.add('pd-open'); d.scrollTop = 0;
+        history.replaceState(null, '', '#' + id);
+      }}
+      document.querySelectorAll('dialog.pd').forEach(function (d) {{
+        d.addEventListener('close', function () {{
+          document.body.classList.remove('pd-open');
+          if (location.hash === '#' + d.id) history.replaceState(null, '', location.pathname + location.search);
+        }});
+        d.addEventListener('click', function (e) {{ if (e.target === d) d.close(); }});
+        d.querySelector('.pd-close').addEventListener('click', function () {{ d.close(); }});
+        d.querySelectorAll('a[href="#app"]').forEach(function (a) {{
+          a.addEventListener('click', function (e) {{
+            e.preventDefault(); d.close();
+            document.getElementById('app').scrollIntoView({{ behavior: 'smooth' }});
+          }});
+        }});
+      }});
+      document.querySelectorAll('[data-open]').forEach(function (c) {{
+        c.addEventListener('click', function (e) {{ e.preventDefault(); open(c.dataset.open); }});
+      }});
+      window.addEventListener('hashchange', function () {{ open(location.hash.slice(1)); }});
+      open(location.hash.slice(1));
+    }})();
     document.querySelectorAll('.gallery').forEach(function (g) {{
       var main = g.querySelector('.gallery-main');
       g.querySelectorAll('.thumbs button').forEach(function (b) {{
