@@ -24,6 +24,7 @@ def localise(src, dst, mapping):
     for p in ('/install', '/privacy', '/terms'):
         s = s.replace(f'href="{p}"', f'href="/en{p}"')
     s = s.replace('href="/"', 'href="/en"')
+    s = s.replace('<a href="/merch">周邊</a>', '<a href="/en/merch">Merch</a>')
     s = re.sub(r'\s*<a href="/blog"[^>]*>Blog</a>·?', '', s)
     zh = '/' + os.path.basename(src).replace('.html', '').replace('index', '')
     zh = zh.rstrip('/') or '/'

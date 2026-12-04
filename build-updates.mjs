@@ -217,6 +217,7 @@ const header = (t) => `  <header class="site-header">
     <nav>
       <a href="${t.navCourts?.href ?? (t.lang === 'en' ? '/courts-map?lang=en' : '/courts/tw')}">${t.navCourts?.label ?? (t.lang === 'en' ? 'Courts' : '球場')}</a>
       <a href="${t.navTravel?.href ?? (t.lang === 'en' ? '/travel?lang=en' : '/travel')}">${t.navTravel?.label ?? (t.lang === 'en' ? 'Tennis travel' : '出國打球')}</a>
+      <a href="${t.navMerch?.href ?? (t.lang === 'en' ? '/en/merch' : t.lang === 'ja' ? '/en/merch' : '/merch')}">${t.navMerch?.label ?? (t.lang === 'en' ? 'Merch' : t.lang === 'ja' ? 'グッズ' : '周邊')}</a>
       <a href="${t.blog}" class="active">${t.nav.blog}</a>
       <a href="${t.nav.otherHref}">${t.nav.other}</a>
     </nav>

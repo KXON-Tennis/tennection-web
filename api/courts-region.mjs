@@ -92,6 +92,7 @@ function shell({ title, desc, canonical, crumbs, body }) {
     <nav>
       <a href="/install">下載</a>
       <a href="/courts-map">球場地圖</a>
+      <a href="/merch">周邊</a>
       <a href="/blog">Blog</a>
     </nav>
   </header>
