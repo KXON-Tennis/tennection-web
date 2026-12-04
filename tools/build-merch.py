@@ -101,7 +101,7 @@ T = {
   how=['打開 App：<b>我的堅果 → 堅果用途 → Tennis Nut 周邊</b>。',
        '貼紙直接用堅果換，填地址就寄出。',
        '排汗衫、吊飾先登記想要幾件，不用付錢。數量夠了才打樣、開放預購，開賣時通知你，到時候再決定要不要買。',
-       '外套、橡果娃娃吊飾還在募資準備：在 <a href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">LINE</a> 跟 Tennis Nut 說「我想要外套」或「我想要娃娃吊飾」就登記好了，不用付錢；人數夠了才打樣，開放時通知你。'],
+       '外套、橡果娃娃吊飾、毛帽還在募資準備。外套和娃娃吊飾在 <a href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">LINE</a> 跟 Tennis Nut 說「我想要外套」或「我想要娃娃吊飾」就登記好了，不用付錢；人數夠了才打樣，開放時通知你。'],
   as_aria='從 App Store 下載 Tennis Nut', as_alt='從 App Store 下載',
   gp_aria='在 Google Play 下載 Tennis Nut', gp_alt='在 Google Play 下載',
   foot='想要別的顏色或品項？<a class="line-inline" href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">在 LINE 🌰</a> 說一聲，或寄信到 <a href="mailto:kaysoncho@gmail.com">kaysoncho@gmail.com</a>。',
@@ -119,7 +119,7 @@ T = {
   how=['Open the app: <b>My nuts → What nuts are for → Tennis Nut merch</b>.',
        'Stickers: trade nuts, add your address, and we mail it.',
        'Tee and keychain: sign up for how many you want. It\'s free. Once enough people sign up we make samples and open pre-orders, let you know, and you decide then.',
-       'Jacket and acorn plush charm: crowdfunding is still being prepared. Message Tennis Nut on <a href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">LINE</a> to sign up (it\'s free). We make samples once enough people sign up and let you know when it opens.'],
+       'Jacket, acorn plush charm and beanie: crowdfunding is still being prepared. For the jacket and plush charm, message Tennis Nut on <a href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">LINE</a> to sign up (it\'s free). We make samples once enough people sign up and let you know when it opens.'],
   as_aria='Download Tennis Nut on the App Store', as_alt='Download on the App Store',
   gp_aria='Get Tennis Nut on Google Play', gp_alt='Get it on Google Play',
   foot='Want another colour or item? Tell us <a class="line-inline" href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">on LINE 🌰</a> or email <a href="mailto:kaysoncho@gmail.com">kaysoncho@gmail.com</a>.',
@@ -174,6 +174,18 @@ PRODUCTS = [
       imgs=[('plush_acorn.jpg',{'zh':'透明娃包與掛扣','en':'Clear case and clip'})],
       specs={'zh':[('大小','約 11～12 cm'),('材質','規劃中：短毛絨、高回彈填充、立體刺繡縫線'),('配件','掛扣、透明娃包'),('售價','打樣確認後公布')],
              'en':[('Size','About 11–12 cm'),('Materials','Planned: short-pile plush, high-rebound filling, raised embroidered seam'),('Comes with','Clip and clear carry case'),('Price','Announced after sampling')]}),
+ dict(id='beanie', live=False, funding=True, ratio='2 / 1', render=True, card_contain=True, card_bg='#DCD3CC',
+      cta={'zh':'在 LINE 跟我們說','en':'Tell us on LINE'},
+      name={'zh':'Tennis Nut 經典針織毛帽','en':'Tennis Nut classic knit beanie'},
+      desc={'zh':['從球場到日常，都能輕鬆搭配。毛帽採用羅紋針織與反摺帽沿，正面中央以刺繡呈現 Tennis Nut 標誌，保留簡潔俐落的運動風格。',
+                  '首波規劃推出黑色與淺米白色，兩色皆為成人中性款。帽型以日常佩戴舒適、方便搭配為方向，實際材質、帽圍與帽深將於樣品確認後更新。',
+                  '戴上 Tennis Nut，把網球融入每天的穿搭。'],
+            'en':['Easy to wear from the court to everyday. A ribbed knit with a fold-over cuff and the Tennis Nut mark embroidered on the front keeps it clean and sporty.',
+                  'The first run is planned in black and light cream, both unisex adult sizes. The fit is aimed at everyday comfort; materials, circumference and depth will be updated once the sample is confirmed.',
+                  'Wear Tennis Nut and bring tennis into what you wear every day.']},
+      imgs=[('beanie_knit.jpg',{'zh':'黑、淺米白','en':'Black, light cream'})],
+      specs={'zh':[('設計','羅紋針織、反摺帽沿、正面刺繡 t 標誌'),('顏色','黑、淺米白'),('尺寸','成人中性款；帽圍、帽深打樣後公布'),('售價','打樣確認後公布')],
+             'en':[('Design','Ribbed knit, fold-over cuff, embroidered t mark on the front'),('Colours','Black, light cream'),('Size','Unisex adult; circumference and depth after sampling'),('Price','Announced after sampling')]}),
 ]
 
 def product(p, L):
@@ -210,7 +222,8 @@ def product(p, L):
         out.append('        </table></details>')
     if p.get('funding'):
         href = 'https://line.me/R/oaMessage/@tennisnut/?' + quote(p['line_msg']) if p.get('line_msg') else 'https://line.me/R/ti/p/@tennisnut'
-        out.append(f'        <a class="cta" href="{href}" target="_blank" rel="noopener">{t["cta_funding"]}</a>')
+        label = p['cta'][L] if p.get('cta') else t['cta_funding']
+        out.append(f'        <a class="cta" href="{href}" target="_blank" rel="noopener">{label}</a>')
     else:
         out.append(f'        <a class="cta" href="#app">{t["cta_live"] if p["live"] else t["cta_signup"]}</a>')
     out += ['      </div>', '    </div>']
@@ -231,6 +244,8 @@ def card(p, L):
     else:
         price, deal = f'<p class="c-price tbd">{t["tbd"]}</p>', ''
     pos = f' style="object-position:{p["card_pos"]}"' if p.get('card_pos') else ''
+    if p.get('card_bg'):
+        pos = f' style="background:{p["card_bg"]};padding:0"'
     fit = ' contain' if p.get('card_contain') else ''
     return (f'      <a class="card" href="#{p["id"]}" data-open="{p["id"]}">\n'
             f'        <img class="c-img{fit}" src="/merch/{f}" alt="" loading="lazy"{pos} />\n'
