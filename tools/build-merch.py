@@ -58,6 +58,8 @@ STYLE = """  <style>
     .c-price { margin: 10px 0 0; font-size: 18px; font-weight: 800; color: var(--text, #1d2420); }
     .c-price small { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-left: 3px; }
     .c-price.tbd { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+    .c-count { margin: 6px 0 0; font-size: 12.5px; color: var(--text-secondary); }
+    .p-count { display: inline-block; margin: 0 0 0 10px; font-size: 13px; color: var(--text-secondary); vertical-align: middle; }
     .c-deal { margin: 2px 0 0; font-size: 12.5px; font-weight: 600; color: #007C72; }
     dialog.pd { width: min(940px, calc(100% - 32px)); max-height: calc(100% - 48px); border: none;
                 border-radius: 18px; padding: 0 28px 28px; background: var(--bg, #FAFAF7); }
@@ -89,7 +91,7 @@ T = {
   h1='Tennis Nut 周邊',
   lede='Tennis Nut 的堅果<b>不能用錢買</b>，只能去球場打球、回報球場資訊賺。現在這些堅果可以換實體的東西，寄到你家。',
   hero_alt='Tennis Nut 貼紙貼在球拍與球袋上',
-  live='開放兌換', signup='開放登記', funding='募資籌備中', tbd='售價打樣後公布', nuts_ok='可用堅果折抵', close='關閉',
+  live='開放兌換', signup='開放登記', funding='募資籌備中', count='已有 {n} 人登記', tbd='售價打樣後公布', nuts_ok='可用堅果折抵', close='關閉',
   render='設計圖，打樣後會換成實拍。',
   cta_live='到 App 兌換', cta_signup='到 App 登記', cta_funding='在 LINE 留下支持',
   sizes='尺寸表（cm）', size='尺寸', chest='胸寬', length='衣長',
@@ -107,7 +109,7 @@ T = {
   h1='Tennis Nut merch',
   lede='Nuts in Tennis Nut <b>can\'t be bought</b>. You earn them by playing and reporting courts, and now they get you real things, mailed to you.',
   hero_alt='Tennis Nut stickers on a racket and bag',
-  live='Available now', signup='Open for sign-ups', funding='Crowdfunding in prep', tbd='Price after sampling', nuts_ok='Nuts can take money off', close='Close',
+  live='Available now', signup='Open for sign-ups', funding='Crowdfunding in prep', count='{n} signed up so far', tbd='Price after sampling', nuts_ok='Nuts can take money off', close='Close',
   render='Design renders. We\'ll swap in photos once samples are made.',
   cta_live='Trade in the app', cta_signup='Sign up in the app', cta_funding='Show your support on LINE',
   sizes='Size chart (cm)', size='Size', chest='Chest width', length='Length',
@@ -133,7 +135,7 @@ PRODUCTS = [
       imgs=[('sticker_t_teal.jpg',{'zh':'綠','en':'Green'}),('sticker_t_white.jpg',{'zh':'白','en':'White'})],
       specs={'zh':[('款式','綠、白兩款，各自限量'),('堅果','打球、回報賺的才算，註冊禮不算'),('寄送','台灣地址')],
              'en':[('Designs','Green and white, each limited'),('Nuts','Only nuts earned by playing and reporting; not the welcome bonus'),('Shipping','Taiwan addresses')]}),
- dict(id='tee', live=False, ratio='3 / 2', render=True,
+ dict(id='tee', planned='tee_dryfit', live=False, ratio='3 / 2', render=True,
       name={'zh':'Tennis Nut 涼感排汗衫','en':'Tennis Nut dry-fit tee'},
       price={'zh':'NT$690<small>預估</small>','en':'NT$690<small>est.</small>'},
       deal={'zh':'用 300 顆堅果折 NT$100，實付 NT$590','en':'300 nuts take NT$100 off: you pay NT$590'},
@@ -142,7 +144,7 @@ PRODUCTS = [
       specs={'zh':[('布料','涼感排汗布，短袖'),('版型','男女共版 XS–5XL'),('印刷','左胸小 t 標誌；背領一行 YOUR TENNIS LIFE, CONNECTED.'),('開做','每個顏色登記滿 15 件')],
              'en':[('Fabric','Cooling dry-fit, short sleeve'),('Fit','Unisex, XS–5XL'),('Print','Small t logo on the left chest; YOUR TENNIS LIFE, CONNECTED. across the back collar'),('Made when','A colour reaches 15 sign-ups')]},
       sizes=True),
- dict(id='keychain', live=False, ratio='1 / 1', render=True,
+ dict(id='keychain', planned='keychain_pvc', live=False, ratio='1 / 1', render=True,
       name={'zh':'Tennis Nut 軟膠吊飾','en':'Tennis Nut soft keychain'},
       price={'zh':'NT$249<small>預估</small>','en':'NT$249<small>est.</small>'},
       deal={'zh':'用 150 顆堅果折 NT$50，實付 NT$199；最多 300 顆折 NT$100，實付 NT$149','en':'150 nuts take NT$50 off (you pay NT$199); up to 300 nuts take NT$100 off (you pay NT$149)'},
@@ -188,7 +190,7 @@ def product(p, L):
         out.append(f'        <p class="render-note">{t["render"]}</p>')
     out += ['      </div>', '      <div class="info">',
             f'        <h2 class="p-name">{p["name"][L]}</h2>',
-            f'        <span class="status{" live" if p["live"] else ""}">{status_label(p, t)}</span>']
+            f'        <span class="status{" live" if p["live"] else ""}">{status_label(p, t)}</span>{count_el(p, "p-count")}']
     if p.get('price'):
         out.append(f'        <p class="price">{p["price"][L]}</p>')
     if p.get('deal'):
@@ -212,6 +214,9 @@ def product(p, L):
     out += ['      </div>', '    </div>']
     return '\n'.join(out)
 
+def count_el(p, cls):
+    return f'<p class="{cls}" data-count="{p["planned"]}" hidden></p>' if p.get('planned') else ''
+
 def status_label(p, t):
     return t['live'] if p['live'] else t['funding'] if p.get('funding') else t['signup']
 
@@ -230,7 +235,7 @@ def card(p, L):
             f'        <div class="c-body">\n'
             f'          <h2 class="c-name">{p["name"][L]}</h2>\n'
             f'          <span class="status{" live" if p["live"] else ""}">{status_label(p, t)}</span>\n'
-            f'          {price}{deal}\n'
+            f'          {price}{deal}{count_el(p, "c-count")}\n'
             f'        </div>\n'
             f'      </a>')
 
@@ -270,6 +275,7 @@ def article(L):
     </div>
   </article>
   <script>
+    var ANON = 'sb_publishable_-M3m33CyJIROw7mP2x0Sxg_pPErO_oc', COUNT = '{t["count"]}';
     (function () {{
       function dlg(id) {{ var d = id && document.getElementById(id); return d && d.tagName === 'DIALOG' ? d : null; }}
       function open(id) {{
@@ -296,6 +302,18 @@ def article(L):
       }});
       window.addEventListener('hashchange', function () {{ open(location.hash.slice(1)); }});
       open(location.hash.slice(1));
+      // 登記人數：讀不到（還沒開權限、離線）就不顯示，0 人也不顯示。
+      fetch('https://dwjwisgbpnrxtcvpbkec.supabase.co/rest/v1/rpc/merch_interest_counts', {{
+        method: 'POST', body: '{{}}',
+        headers: {{ apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' }}
+      }}).then(function (r) {{ return r.ok ? r.json() : []; }}).then(function (rows) {{
+        rows.forEach(function (row) {{
+          if (!row.people) return;
+          document.querySelectorAll('[data-count="' + row.item_id + '"]').forEach(function (el) {{
+            el.textContent = COUNT.replace('{{n}}', row.people); el.hidden = false;
+          }});
+        }});
+      }}).catch(function () {{}});
     }})();
     document.querySelectorAll('.gallery').forEach(function (g) {{
       var main = g.querySelector('.gallery-main');

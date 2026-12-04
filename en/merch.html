@@ -80,6 +80,8 @@
     .c-price { margin: 10px 0 0; font-size: 18px; font-weight: 800; color: var(--text, #1d2420); }
     .c-price small { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-left: 3px; }
     .c-price.tbd { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+    .c-count { margin: 6px 0 0; font-size: 12.5px; color: var(--text-secondary); }
+    .p-count { display: inline-block; margin: 0 0 0 10px; font-size: 13px; color: var(--text-secondary); vertical-align: middle; }
     .c-deal { margin: 2px 0 0; font-size: 12.5px; font-weight: 600; color: #007C72; }
     dialog.pd { width: min(940px, calc(100% - 32px)); max-height: calc(100% - 48px); border: none;
                 border-radius: 18px; padding: 0 28px 28px; background: var(--bg, #FAFAF7); }
@@ -138,7 +140,7 @@
         <div class="c-body">
           <h2 class="c-name">Tennis Nut dry-fit tee</h2>
           <span class="status">Open for sign-ups</span>
-          <p class="c-price">NT$690<small>est.</small></p><p class="c-deal">Nuts can take money off</p>
+          <p class="c-price">NT$690<small>est.</small></p><p class="c-deal">Nuts can take money off</p><p class="c-count" data-count="tee_dryfit" hidden></p>
         </div>
       </a>
       <a class="card" href="#keychain" data-open="keychain">
@@ -146,7 +148,7 @@
         <div class="c-body">
           <h2 class="c-name">Tennis Nut soft keychain</h2>
           <span class="status">Open for sign-ups</span>
-          <p class="c-price">NT$249<small>est.</small></p><p class="c-deal">Nuts can take money off</p>
+          <p class="c-price">NT$249<small>est.</small></p><p class="c-deal">Nuts can take money off</p><p class="c-count" data-count="keychain_pvc" hidden></p>
         </div>
       </a>
       <a class="card" href="#jacket" data-open="jacket">
@@ -205,7 +207,7 @@
       </div>
       <div class="info">
         <h2 class="p-name">Tennis Nut dry-fit tee</h2>
-        <span class="status">Open for sign-ups</span>
+        <span class="status">Open for sign-ups</span><p class="p-count" data-count="tee_dryfit" hidden></p>
         <p class="price">NT$690<small>est.</small></p>
         <p class="nut-deal">300 nuts take NT$100 off: you pay NT$590</p>
         <ul class="specs">
@@ -238,7 +240,7 @@
       </div>
       <div class="info">
         <h2 class="p-name">Tennis Nut soft keychain</h2>
-        <span class="status">Open for sign-ups</span>
+        <span class="status">Open for sign-ups</span><p class="p-count" data-count="keychain_pvc" hidden></p>
         <p class="price">NT$249<small>est.</small></p>
         <p class="nut-deal">150 nuts take NT$50 off (you pay NT$199); up to 300 nuts take NT$100 off (you pay NT$149)</p>
         <ul class="specs">
@@ -316,6 +318,7 @@
     </div>
   </article>
   <script>
+    var ANON = 'sb_publishable_-M3m33CyJIROw7mP2x0Sxg_pPErO_oc', COUNT = '{n} signed up so far';
     (function () {
       function dlg(id) { var d = id && document.getElementById(id); return d && d.tagName === 'DIALOG' ? d : null; }
       function open(id) {
@@ -342,6 +345,18 @@
       });
       window.addEventListener('hashchange', function () { open(location.hash.slice(1)); });
       open(location.hash.slice(1));
+      // 登記人數：讀不到（還沒開權限、離線）就不顯示，0 人也不顯示。
+      fetch('https://dwjwisgbpnrxtcvpbkec.supabase.co/rest/v1/rpc/merch_interest_counts', {
+        method: 'POST', body: '{}',
+        headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' }
+      }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+        rows.forEach(function (row) {
+          if (!row.people) return;
+          document.querySelectorAll('[data-count="' + row.item_id + '"]').forEach(function (el) {
+            el.textContent = COUNT.replace('{n}', row.people); el.hidden = false;
+          });
+        });
+      }).catch(function () {});
     })();
     document.querySelectorAll('.gallery').forEach(function (g) {
       var main = g.querySelector('.gallery-main');
