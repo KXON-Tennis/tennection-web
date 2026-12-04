@@ -1,6 +1,7 @@
 """Rewrite the <style> and <article> of tennection-web merch.html / en/merch.html
 from one data set so both languages stay in step."""
 import re, sys, html
+from urllib.parse import quote
 
 WEB = '/Users/kaysoncho/dev/tennection-web'
 
@@ -93,14 +94,14 @@ T = {
   hero_alt='Tennis Nut 貼紙貼在球拍與球袋上',
   live='開放兌換', signup='開放登記', funding='募資籌備中', count='已有 {n} 人登記', tbd='售價打樣後公布', nuts_ok='可用堅果折抵', close='關閉',
   render='設計圖，打樣後會換成實拍。',
-  cta_live='到 App 兌換', cta_signup='到 App 登記', cta_funding='在 LINE 留下支持',
+  cta_live='到 App 兌換', cta_signup='到 App 登記', cta_funding='到 LINE 登記',
   sizes='尺寸表（cm）', size='尺寸', chest='胸寬', length='衣長',
   color='顏色',
   how_h='怎麼換、怎麼登記',
   how=['打開 App：<b>我的堅果 → 堅果用途 → Tennis Nut 周邊</b>。',
        '貼紙直接用堅果換，填地址就寄出。',
        '排汗衫、吊飾先登記想要幾件，不用付錢。數量夠了才打樣、開放預購，開賣時通知你，到時候再決定要不要買。',
-       '外套、橡果娃娃吊飾還在募資準備，喜歡的話<a href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">在 LINE</a> 說一聲，開放時通知你。'],
+       '外套、橡果娃娃吊飾還在募資準備：在 <a href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">LINE</a> 跟 Tennis Nut 說「我想要外套」或「我想要娃娃吊飾」就登記好了，不用付錢；人數夠了才打樣，開放時通知你。'],
   as_aria='從 App Store 下載 Tennis Nut', as_alt='從 App Store 下載',
   gp_aria='在 Google Play 下載 Tennis Nut', gp_alt='在 Google Play 下載',
   foot='想要別的顏色或品項？<a class="line-inline" href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">在 LINE 🌰</a> 說一聲，或寄信到 <a href="mailto:kaysoncho@gmail.com">kaysoncho@gmail.com</a>。',
@@ -111,14 +112,14 @@ T = {
   hero_alt='Tennis Nut stickers on a racket and bag',
   live='Available now', signup='Open for sign-ups', funding='Crowdfunding in prep', count='{n} signed up so far', tbd='Price after sampling', nuts_ok='Nuts can take money off', close='Close',
   render='Design renders. We\'ll swap in photos once samples are made.',
-  cta_live='Trade in the app', cta_signup='Sign up in the app', cta_funding='Show your support on LINE',
+  cta_live='Trade in the app', cta_signup='Sign up in the app', cta_funding='Sign up on LINE',
   sizes='Size chart (cm)', size='Size', chest='Chest width', length='Length',
   color='Colour',
   how_h='How to trade or sign up',
   how=['Open the app: <b>My nuts → What nuts are for → Tennis Nut merch</b>.',
        'Stickers: trade nuts, add your address, and we mail it.',
        'Tee and keychain: sign up for how many you want. It\'s free. Once enough people sign up we make samples and open pre-orders, let you know, and you decide then.',
-       'Jacket and acorn plush charm: crowdfunding is still being prepared. If you like them, <a href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">tell us on LINE</a> and we\'ll let you know when it opens.'],
+       'Jacket and acorn plush charm: crowdfunding is still being prepared. Message Tennis Nut on <a href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">LINE</a> to sign up (it\'s free). We make samples once enough people sign up and let you know when it opens.'],
   as_aria='Download Tennis Nut on the App Store', as_alt='Download on the App Store',
   gp_aria='Get Tennis Nut on Google Play', gp_alt='Get it on Google Play',
   foot='Want another colour or item? Tell us <a class="line-inline" href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">on LINE 🌰</a> or email <a href="mailto:kaysoncho@gmail.com">kaysoncho@gmail.com</a>.',
@@ -151,7 +152,7 @@ PRODUCTS = [
       imgs=[('keychain_pvc_teal.jpg',{'zh':'青綠','en':'Teal'})],
       specs={'zh':[('材質','軟膠（PVC），掛在球袋上不刮球拍'),('大小','約 3.7 × 4 cm'),('開做','登記滿 50 個')],
              'en':[('Material','Soft PVC; hangs on your bag without scratching your racket'),('Size','About 3.7 × 4 cm'),('Made when','50 sign-ups')]}),
- dict(id='jacket', planned='jacket_tennis', live=False, funding=True, ratio='3 / 2', render=True,
+ dict(id='jacket', planned='jacket_tennis', line_msg='我想要外套', live=False, funding=True, ratio='3 / 2', render=True,
       name={'zh':'Tennis Nut 白綠拼色網球機能外套','en':'Tennis Nut white & green tennis jacket'},
       desc={'zh':['從球場出發，為每一次練球與移動設計。外套採用白色上身搭配深綠拼接，搭配立領、全開拉鍊與雙側口袋，呈現俐落的網球運動風格，也融入 Tennis Nut 的品牌識別。',
                   '目前規劃以霧面、具彈性的機能布料製作，並開發適合男女穿著的版型。這次募資將支持樣衣開發與後續製作；實際布料、尺寸、售價與生產安排，將在打樣確認後更新。',
@@ -162,7 +163,7 @@ PRODUCTS = [
       imgs=[('jacket_white_green_matte.jpg',{'zh':'正面與背面','en':'Front and back'})],
       specs={'zh':[('設計','立領、全開拉鍊、雙側口袋'),('布料','規劃中：霧面、具彈性的機能布'),('版型','開發男女版型'),('售價','打樣確認後公布')],
              'en':[('Design','Stand collar, full zip, two side pockets'),('Fabric','Planned: matte, stretchy performance fabric'),('Fit','Men\'s and women\'s fits in development'),('Price','Announced after sampling')]}),
- dict(id='acorn', planned='plush_acorn', live=False, funding=True, card_pos='22% 85%', ratio='1 / 1', render=True,
+ dict(id='acorn', planned='plush_acorn', line_msg='我想要娃娃吊飾', live=False, funding=True, card_pos='22% 85%', ratio='1 / 1', render=True,
       name={'zh':'Tennis Nut 網球橡果娃娃吊飾','en':'Tennis Nut acorn tennis-ball plush charm'},
       desc={'zh':['把喜歡網球的日常，變成可以帶著走的小夥伴。Nutty 戴著橡果帽、頂著小葉子，以坐姿毛絨玩偶呈現，搭配掛扣與透明娃包，能掛在球袋或日常包包上。',
                   '目前規劃製作約 11～12 公分的短毛絨吊飾，使用柔軟絨料與高回彈填充，網球上的白色縫線則以立體刺繡呈現。募資將支持樣品開發與後續製作，尺寸、材質與細節會依打樣結果確認後更新。',
@@ -208,7 +209,8 @@ def product(p, L):
             out.append(f'          <tr><td>{s}</td><td>{c}</td><td>{l}</td></tr>')
         out.append('        </table></details>')
     if p.get('funding'):
-        out.append(f'        <a class="cta" href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">{t["cta_funding"]}</a>')
+        href = 'https://line.me/R/oaMessage/@tennisnut/?' + quote(p['line_msg']) if p.get('line_msg') else 'https://line.me/R/ti/p/@tennisnut'
+        out.append(f'        <a class="cta" href="{href}" target="_blank" rel="noopener">{t["cta_funding"]}</a>')
     else:
         out.append(f'        <a class="cta" href="#app">{t["cta_live"] if p["live"] else t["cta_signup"]}</a>')
     out += ['      </div>', '    </div>']
