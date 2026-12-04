@@ -63,9 +63,12 @@
     .how h2 { margin-top: 0; }
     .how ol { padding-left: 1.3em; margin: 8px 0 0; }
     .how li { margin: 6px 0; }
-    .as-badge-wrap { margin: 18px 0 0; }
-    .as-badge { display: inline-block; margin: 0 8px 8px 0; vertical-align: top; }
-    .as-badge img { display: block; height: 50px; width: auto; }
+    /* 兩個商店徽章並排（Kayson 12-05）：窄螢幕一起等比縮小，不換行。
+       flex-basis 用各自的原寬，縮的比例相同，高度維持一致。 */
+    .as-badge-wrap { margin: 18px 0 0; display: flex; gap: 8px; flex-wrap: nowrap; align-items: flex-start; }
+    .as-badge { display: block; flex: 0 1 150px; min-width: 0; }
+    .as-badge + .as-badge { flex-basis: 168px; }
+    .as-badge img { display: block; width: 100%; height: auto; }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 28px 0 36px; }
     .card { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: #fff;
             border: 1px solid #E4E6E0; border-radius: 14px; overflow: hidden;
