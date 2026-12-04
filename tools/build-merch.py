@@ -24,6 +24,7 @@ STYLE = """  <style>
     .price { margin: 18px 0 2px; font-size: 30px; font-weight: 800; color: var(--text, #1d2420); letter-spacing: -0.5px; }
     .price small { font-size: 14px; font-weight: 600; color: var(--text-secondary); margin-left: 4px; }
     .nut-deal { margin: 0; color: #007C72; font-weight: 600; font-size: 15px; }
+    .p-desc { margin: 14px 0 0; font-size: 15px; line-height: 1.7; }
     .specs { margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid #E4E6E0; }
     .specs li { padding: 9px 0; border-bottom: 1px solid #E4E6E0; font-size: 15px; display: flex; gap: 12px; }
     .specs li b { flex: 0 0 5.5em; color: var(--text-secondary); font-weight: 600; }
@@ -53,15 +54,16 @@ T = {
   h1='Tennis Nut 周邊',
   lede='Tennis Nut 的堅果<b>不能用錢買</b>，只能去球場打球、回報球場資訊賺。現在這些堅果可以換實體的東西，寄到你家。',
   hero_alt='Tennis Nut 貼紙貼在球拍與球袋上',
-  live='開放兌換', signup='開放登記',
+  live='開放兌換', signup='開放登記', funding='募資籌備中',
   render='設計圖，打樣後會換成實拍。',
-  cta_live='到 App 兌換', cta_signup='到 App 登記',
+  cta_live='到 App 兌換', cta_signup='到 App 登記', cta_funding='在 LINE 留下支持',
   sizes='尺寸表（cm）', size='尺寸', chest='胸寬', length='衣長',
   color='顏色',
   how_h='怎麼換、怎麼登記',
   how=['打開 App：<b>我的堅果 → 堅果用途 → Tennis Nut 周邊</b>。',
        '貼紙直接用堅果換，填地址就寄出。',
-       '排汗衫、吊飾先登記想要幾件，不用付錢。數量夠了才打樣、開放預購，開賣時通知你，到時候再決定要不要買。'],
+       '排汗衫、吊飾先登記想要幾件，不用付錢。數量夠了才打樣、開放預購，開賣時通知你，到時候再決定要不要買。',
+       '外套、橡果娃娃吊飾還在募資準備，喜歡的話<a href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">在 LINE</a> 說一聲，開放時通知你。'],
   as_aria='從 App Store 下載 Tennis Nut', as_alt='從 App Store 下載',
   gp_aria='在 Google Play 下載 Tennis Nut', gp_alt='在 Google Play 下載',
   foot='想要別的顏色或品項？<a class="line-inline" href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">在 LINE 🌰</a> 說一聲，或寄信到 <a href="mailto:kaysoncho@gmail.com">kaysoncho@gmail.com</a>。',
@@ -70,15 +72,16 @@ T = {
   h1='Tennis Nut merch',
   lede='Nuts in Tennis Nut <b>can\'t be bought</b>. You earn them by playing and reporting courts, and now they get you real things, mailed to you.',
   hero_alt='Tennis Nut stickers on a racket and bag',
-  live='Available now', signup='Open for sign-ups',
+  live='Available now', signup='Open for sign-ups', funding='Crowdfunding in prep',
   render='Design renders. We\'ll swap in photos once samples are made.',
-  cta_live='Trade in the app', cta_signup='Sign up in the app',
+  cta_live='Trade in the app', cta_signup='Sign up in the app', cta_funding='Show your support on LINE',
   sizes='Size chart (cm)', size='Size', chest='Chest width', length='Length',
   color='Colour',
   how_h='How to trade or sign up',
   how=['Open the app: <b>My nuts → What nuts are for → Tennis Nut merch</b>.',
        'Stickers: trade nuts, add your address, and we mail it.',
-       'Tee and keychain: sign up for how many you want. It\'s free. Once enough people sign up we make samples and open pre-orders, let you know, and you decide then.'],
+       'Tee and keychain: sign up for how many you want. It\'s free. Once enough people sign up we make samples and open pre-orders, let you know, and you decide then.',
+       'Jacket and acorn plush charm: crowdfunding is still being prepared. If you like them, <a href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">tell us on LINE</a> and we\'ll let you know when it opens.'],
   as_aria='Download Tennis Nut on the App Store', as_alt='Download on the App Store',
   gp_aria='Get Tennis Nut on Google Play', gp_alt='Get it on Google Play',
   foot='Want another colour or item? Tell us <a class="line-inline" href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">on LINE 🌰</a> or email <a href="mailto:kaysoncho@gmail.com">kaysoncho@gmail.com</a>.',
@@ -111,6 +114,28 @@ PRODUCTS = [
       imgs=[('keychain_pvc_teal.jpg',{'zh':'青綠','en':'Teal'})],
       specs={'zh':[('材質','軟膠（PVC），掛在球袋上不刮球拍'),('大小','約 3.7 × 4 cm'),('開做','登記滿 50 個')],
              'en':[('Material','Soft PVC; hangs on your bag without scratching your racket'),('Size','About 3.7 × 4 cm'),('Made when','50 sign-ups')]}),
+ dict(id='jacket', live=False, funding=True, ratio='3 / 2', render=True,
+      name={'zh':'Tennis Nut 白綠拼色網球機能外套','en':'Tennis Nut white & green tennis jacket'},
+      desc={'zh':['從球場出發，為每一次練球與移動設計。外套採用白色上身搭配深綠拼接，搭配立領、全開拉鍊與雙側口袋，呈現俐落的網球運動風格，也融入 Tennis Nut 的品牌識別。',
+                  '目前規劃以霧面、具彈性的機能布料製作，並開發適合男女穿著的版型。這次募資將支持樣衣開發與後續製作；實際布料、尺寸、售價與生產安排，將在打樣確認後更新。',
+                  '喜歡這個設計嗎？歡迎留下支持，和我們一起把它從構想帶到球場。'],
+            'en':['Made for the court and everything around it. A white upper with a deep green panel, stand collar, full-length zip and two side pockets give it a clean tennis look, with the Tennis Nut mark built in.',
+                  'We plan to use a matte, stretchy performance fabric and develop fits for both men and women. Crowdfunding will fund the sample and production; fabric, sizes, price and timing will be updated once the sample is confirmed.',
+                  'Like the design? Show your support and help us take it from idea to court.']},
+      imgs=[('jacket_white_green.jpg',{'zh':'正面與背面','en':'Front and back'})],
+      specs={'zh':[('設計','立領、全開拉鍊、雙側口袋'),('布料','規劃中：霧面、具彈性的機能布'),('版型','開發男女版型'),('售價','打樣確認後公布')],
+             'en':[('Design','Stand collar, full zip, two side pockets'),('Fabric','Planned: matte, stretchy performance fabric'),('Fit','Men\'s and women\'s fits in development'),('Price','Announced after sampling')]}),
+ dict(id='acorn', live=False, funding=True, ratio='1 / 1', render=True,
+      name={'zh':'Tennis Nut 網球橡果娃娃吊飾','en':'Tennis Nut acorn tennis-ball plush charm'},
+      desc={'zh':['把喜歡網球的日常，變成可以帶著走的小夥伴。Nutty 戴著橡果帽、頂著小葉子，以坐姿毛絨玩偶呈現，搭配掛扣與透明娃包，能掛在球袋或日常包包上。',
+                  '目前規劃製作約 11～12 公分的短毛絨吊飾，使用柔軟絨料與高回彈填充，網球上的白色縫線則以立體刺繡呈現。募資將支持樣品開發與後續製作，尺寸、材質與細節會依打樣結果確認後更新。',
+                  '讓 Nutty 陪你去球場，也陪你過日常。'],
+            'en':['A little companion for your tennis days. Nutty, in an acorn cap with a tiny leaf, sits as a soft plush in a clear carry case with a clip, ready to hang on your tennis bag or everyday bag.',
+                  'We plan an 11–12 cm short-pile plush charm with soft fabric and high-rebound filling, and raised embroidery for the white seam on the ball. Crowdfunding will fund the sample and production; size, materials and details will be confirmed after sampling.',
+                  'Let Nutty come to the court with you, and everywhere else.']},
+      imgs=[('plush_acorn.jpg',{'zh':'透明娃包與掛扣','en':'Clear case and clip'})],
+      specs={'zh':[('大小','約 11～12 cm'),('材質','規劃中：短毛絨、高回彈填充、立體刺繡縫線'),('配件','掛扣、透明娃包'),('售價','打樣確認後公布')],
+             'en':[('Size','About 11–12 cm'),('Materials','Planned: short-pile plush, high-rebound filling, raised embroidered seam'),('Comes with','Clip and clear carry case'),('Price','Announced after sampling')]}),
 ]
 
 def product(p, L):
@@ -128,10 +153,14 @@ def product(p, L):
         out.append(f'        <p class="render-note">{t["render"]}</p>')
     out += ['      </div>', '      <div class="info">',
             f'        <h2 class="p-name">{p["name"][L]}</h2>',
-            f'        <span class="status{" live" if p["live"] else ""}">{t["live"] if p["live"] else t["signup"]}</span>',
-            f'        <p class="price">{p["price"][L]}</p>',
-            f'        <p class="nut-deal">{p["deal"][L]}</p>',
-            '        <ul class="specs">']
+            f'        <span class="status{" live" if p["live"] else ""}">{t["live"] if p["live"] else t["funding"] if p.get("funding") else t["signup"]}</span>']
+    if p.get('price'):
+        out.append(f'        <p class="price">{p["price"][L]}</p>')
+    if p.get('deal'):
+        out.append(f'        <p class="nut-deal">{p["deal"][L]}</p>')
+    for para in p.get('desc', {}).get(L, []):
+        out.append(f'        <p class="p-desc">{para}</p>')
+    out.append('        <ul class="specs">')
     for k, v in p['specs'][L]:
         out.append(f'          <li><b>{k}</b><span>{v}</span></li>')
     out.append('        </ul>')
@@ -141,7 +170,10 @@ def product(p, L):
         for s, c, l in SIZES:
             out.append(f'          <tr><td>{s}</td><td>{c}</td><td>{l}</td></tr>')
         out.append('        </table></details>')
-    out.append(f'        <a class="cta" href="#app">{t["cta_live"] if p["live"] else t["cta_signup"]}</a>')
+    if p.get('funding'):
+        out.append(f'        <a class="cta" href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">{t["cta_funding"]}</a>')
+    else:
+        out.append(f'        <a class="cta" href="#app">{t["cta_live"] if p["live"] else t["cta_signup"]}</a>')
     out += ['      </div>', '    </section>']
     return '\n'.join(out)
 
