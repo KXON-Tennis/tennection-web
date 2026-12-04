@@ -6,7 +6,8 @@ WEB = '/Users/kaysoncho/dev/tennection-web'
 
 STYLE = """  <style>
     .merch-lede { font-size: 17px; }
-    .merch-hero { width: 100%; border-radius: 16px; display: block; margin: 14px 0 8px; }
+    .merch-hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 52%;
+                  border-radius: 16px; display: block; margin: 14px 0 8px; }
     .product { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start;
                padding: 36px 0; border-top: 1px solid #E4E6E0; }
     .product:first-of-type { margin-top: 28px; }
@@ -122,7 +123,7 @@ PRODUCTS = [
             'en':['Made for the court and everything around it. A white upper with a deep green panel, stand collar, full-length zip and two side pockets give it a clean tennis look, with the Tennis Nut mark built in.',
                   'We plan to use a matte, stretchy performance fabric and develop fits for both men and women. Crowdfunding will fund the sample and production; fabric, sizes, price and timing will be updated once the sample is confirmed.',
                   'Like the design? Show your support and help us take it from idea to court.']},
-      imgs=[('jacket_white_green.jpg',{'zh':'正面與背面','en':'Front and back'})],
+      imgs=[('jacket_white_green_matte.jpg',{'zh':'正面與背面','en':'Front and back'})],
       specs={'zh':[('設計','立領、全開拉鍊、雙側口袋'),('布料','規劃中：霧面、具彈性的機能布'),('版型','開發男女版型'),('售價','打樣確認後公布')],
              'en':[('Design','Stand collar, full zip, two side pockets'),('Fabric','Planned: matte, stretchy performance fabric'),('Fit','Men\'s and women\'s fits in development'),('Price','Announced after sampling')]}),
  dict(id='acorn', live=False, funding=True, ratio='1 / 1', render=True,
