@@ -11,7 +11,8 @@
 import {
   APP_STORE_ID, APP_STORE_URL, PLAY_STORE_URL, ACCESS, CLOSURE_KINDS, COND, HIT_FORMATS,
   SURFACES, VENUE_KINDS, condEntries, courtUrl, distanceM, escapeHtml as h,
-  isIndexable, isPlaceholderName, LOCAL_LANG, rest, rpcOr, statusFresh, translateCourtText,
+  isIndexable, isPlaceholderName, LOCAL_LANG, MAPBOX_TOKEN, rest, rpcOr, statusFresh,
+  translateCourtText,
 } from "./_lib/courts.mjs";
 
 const COURT_FIELDS = [
@@ -113,7 +114,7 @@ function describe(c) {
   return `${c.name}：${bits.join("，")}。即時場況與封閉期間由在現場的球友回報。`;
 }
 
-function page({ c, now, closures, hits, parking, live, nearby, players, tr = {} }) {
+function page({ c, now, closures, hits, live, nearby, players, tr = {} }) {
   const url = courtUrl(c.id);
   const indexable = isIndexable(c);
   const kind = kindLabel(c);
@@ -194,12 +195,6 @@ function page({ c, now, closures, hits, parking, live, nearby, players, tr = {} 
   if (site) contact.push(`<a href="${h(site)}" target="_blank" rel="noopener nofollow">官網</a>`);
   if (booking) contact.push(`<a href="${h(booking)}" target="_blank" rel="noopener nofollow">線上預約</a>`);
 
-  const parkHtml = parking.length
-    ? `<section><h2>附近停車</h2><ul class="plain">` + parking.map((p) =>
-        `<li>${h(p.name || "停車場")} · 步行約 ${Math.max(1, Math.round(p.distance_m / 80))} 分鐘</li>`
-      ).join("") + `</ul></section>`
-    : "";
-
   const nearbyHtml = nearby.length
     ? `<section><h2>附近的球場</h2><ul class="nearby">` + nearby.map((n) => {
         const meta = [VENUE_KINDS[n.venue_kind] || SURFACES[n.surface_code], n.court_count ? `${n.court_count} 面` : null,
@@ -210,6 +205,13 @@ function page({ c, now, closures, hits, parking, live, nearby, players, tr = {} 
     : "";
 
   const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}`;
+
+  // 衛星空拍（跟 App 球場卡看到的一樣，12-05 Kayson）：一眼看出幾面、在公園哪一角、
+  // 旁邊是什麼。權杖綁網域，只有從本站送出的請求（瀏覽器帶 Referer）才放行，
+  // 所以不能拿來當 og:image——LINE／FB 的爬蟲不帶 Referer，會拿到 403。
+  const ll = `${(+c.lng).toFixed(5)},${(+c.lat).toFixed(5)}`;
+  const satUrl = `https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/static/` +
+    `pin-l+007c72(${ll})/${ll},17,0/680x340@2x?access_token=${MAPBOX_TOKEN}`;
 
   return `<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -264,7 +266,7 @@ function page({ c, now, closures, hits, parking, live, nearby, players, tr = {} 
     .tr-note { margin: 4px 0 0; color: var(--text-tertiary); font-size: 12px; text-align: right; }
     .verified { color: var(--accent-d); font-size: 14px; margin: 12px 0 0; }
     .players { color: var(--accent-d); font-weight: 600; margin: -6px 0 14px; }
-    .closures, .hits, .plain, .nearby { list-style: none; margin: 0; padding: 0; }
+    .closures, .hits, .nearby { list-style: none; margin: 0; padding: 0; }
     .closures li + li, .hits li + li, .nearby li + li { border-top: 1px solid var(--border);
                                                         margin-top: 10px; padding-top: 10px; }
     .cl-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
@@ -275,7 +277,9 @@ function page({ c, now, closures, hits, parking, live, nearby, players, tr = {} 
     .hits .dt { font-weight: 600; }
     .hits .meta { color: var(--text-secondary); }
     .hits .n { margin-left: auto; color: var(--text-tertiary); }
-    .plain li { color: var(--text-secondary); margin: 4px 0; }
+    .sat { display: block; margin: 14px 0 0; border-radius: 14px; overflow: hidden;
+           border: 1px solid var(--border); aspect-ratio: 2 / 1; background: var(--tint); }
+    .sat img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .nearby li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
     .nearby span { color: var(--text-tertiary); font-size: 14px; }
     .app { background: var(--tint) !important; border-color: var(--accent-soft) !important; }
@@ -313,6 +317,11 @@ function page({ c, now, closures, hits, parking, live, nearby, players, tr = {} 
       ${contact.join("\n      ")}
     </div>
 
+    <a class="sat" href="/courts-map?court=${c.id}" aria-label="在球場地圖上看${h(c.name)}">
+      <img src="${satUrl}" alt="${h(c.name)}的衛星空拍" width="680" height="340"
+           loading="lazy" referrerpolicy="strict-origin-when-cross-origin" />
+    </a>
+
     <section>
       <h2>現在的場況</h2>
       ${liveHtml}
@@ -333,8 +342,6 @@ function page({ c, now, closures, hits, parking, live, nearby, players, tr = {} 
       ${factsHtml}
       ${verify}
     </section>
-
-    ${parkHtml}
 
     <section class="app">
       <h2>在這裡打卡，看見更多球友與即時場況</h2>
@@ -403,10 +410,9 @@ export default async function handler(req, res) {
   const box = 0.03; // 約 3 公里見方
   const needsTr = LOCAL_LANG[c.country] && LOCAL_LANG[c.country] !== "zh" &&
     (c.hours_text || c.pricing_note || c.opening_notes);
-  const [closures, hits, parking, live, around, footprints, tr] = await Promise.all([
+  const [closures, hits, live, around, footprints, tr] = await Promise.all([
     rpcOr("court_closures_for", { p_court_ids: [id] }, []),
     rpcOr("public_hits_at_court", { p_court_id: id }, []),
-    rest(`court_parking?court_id=eq.${id}&select=name,distance_m&order=rank&limit=3`).catch(() => []),
     rpcOr("court_live_activity", { p_court_id: id }, []),
     rest(`courts_with_status?select=id,name,venue_kind,surface_code,court_count,lat,lng` +
          `&lat=gte.${c.lat - box}&lat=lte.${c.lat + box}` +
@@ -425,7 +431,6 @@ export default async function handler(req, res) {
     c, now: Date.now(), tr: tr && typeof tr === "object" && !tr.error ? tr : {},
     closures: Array.isArray(closures) ? closures : [],
     hits: Array.isArray(hits) ? hits : [],
-    parking: Array.isArray(parking) ? parking : [],
     live: Array.isArray(live) ? live[0] : null,
     nearby,
     players: Array.isArray(footprints) ? (footprints[0]?.total ?? 0) : 0,

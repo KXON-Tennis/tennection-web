@@ -6,6 +6,8 @@
 export const SUPABASE_URL = "https://dwjwisgbpnrxtcvpbkec.supabase.co";
 export const ANON = "sb_publishable_-M3m33CyJIROw7mP2x0Sxg_pPErO_oc";
 export const SITE = "https://tennisnut.kxon.net";
+// 網頁專用的 Mapbox 公開權杖，綁 tennisnut.kxon.net（courts-map.html 用同一把）。
+export const MAPBOX_TOKEN = "pk.eyJ1Ijoia2hjaG8iLCJhIjoiY21xa3M0Y2Q0MDBxMjJ5c2VxeXN2NmQ4eSJ9.nQx2xebi6xQ0zz_JBLYw9Q";
 export const APP_STORE_ID = "6761720650";
 // App Store 行銷活動連結：pt 是帳號的供應商代碼，ct 是來源名稱。從這裡下載的
 // 人會在 App Store Connect「分析 → 宣傳活動」以 court-page 列出。
