@@ -239,7 +239,9 @@ function page({ c, now, closures, hits, live, nearby, players, photos = [], tr =
   <meta property="og:title" content="${h(c.name)} · Tennis Nut" />
   <meta property="og:description" content="${h(desc)}" />
   <meta property="og:url" content="${url}" />
-  <meta property="og:image" content="https://tennisnut.kxon.net/share-court.jpg" />
+  <meta property="og:image" content="${url}/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

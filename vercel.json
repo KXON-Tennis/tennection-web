@@ -68,6 +68,10 @@
       "destination": "/api/courts-region?city=:city"
     },
     {
+      "source": "/courts/:id/og.jpg",
+      "destination": "/api/court-og?id=:id"
+    },
+    {
       "source": "/courts/:id",
       "destination": "/api/court?id=:id"
     },
