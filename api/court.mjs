@@ -114,7 +114,7 @@ function describe(c) {
   return `${c.name}：${bits.join("，")}。即時場況與封閉期間由在現場的球友回報。`;
 }
 
-function page({ c, now, closures, hits, live, nearby, players, tr = {} }) {
+function page({ c, now, closures, hits, live, nearby, players, photos = [], tr = {} }) {
   const url = courtUrl(c.id);
   const indexable = isIndexable(c);
   const kind = kindLabel(c);
@@ -136,13 +136,13 @@ function page({ c, now, closures, hits, live, nearby, players, tr = {} }) {
       `<p class="when">${h(ago(c.last_reported_at, now))}更新</p>`;
   } else {
     statusHtml = `<p class="quiet">目前沒有即時場況。</p>` +
-      `<p class="nudge">人在場上嗎？在 Tennis Nut 回報現在的狀況（可使用、客滿、溼滑），` +
+      `<p class="nudge">人在場上嗎？打開 <a href="/install">Tennis Nut App</a> 回報現在的狀況（可使用、客滿、溼滑），` +
       `下一個要來的人就知道。</p>`;
   }
   // 在 LINE 問 Tennis Nut 這座球場（11-28：LINE 是不裝 App 也能用的另一條路）。台灣的球場才放
   // ——LINE 在台灣人人都有；連結打開跟 Nutty 的一對一、先填好這一句（沒加好友 LINE 會先請他加）。
   const askLine = c.country === "TW"
-    ? `<p class="nudge line-ask"><a href="https://line.me/R/oaMessage/${encodeURIComponent("@tennisnut")}/?${encodeURIComponent(`${c.name}現在能打嗎`)}" target="_blank" rel="noopener">在 LINE 問 Tennis Nut「${h(c.name)}現在能打嗎」</a>，隨時看得到場況。</p>`
+    ? `<p class="nudge line-ask">沒裝 App 的話，也可以<a href="https://line.me/R/oaMessage/${encodeURIComponent("@tennisnut")}/?${encodeURIComponent(`${c.name}現在能打嗎`)}" target="_blank" rel="noopener">在 LINE 問「${h(c.name)}現在能打嗎」</a>。</p>`
     : "";
   const liveHtml = live && live.playing_now > 0
     ? `<p class="live"><span class="pulse"></span>現在 ${live.playing_now} 人在這裡打球</p>`
@@ -171,7 +171,7 @@ function page({ c, now, closures, hits, live, nearby, players, tr = {} }) {
         return `<li><span class="dt">${h(hitWhen(x.starts_at))}</span>` +
           `<span class="meta">${h(HIT_FORMATS[x.format] || x.format || "")}` +
           (x.beginners_welcome ? " · 新手可" : "") + `</span><span class="n">${h(n)}</span></li>`;
-      }).join("") + `</ul><p class="nudge">用 Tennis Nut 就能報名參加。</p></section>`
+      }).join("") + `</ul><p class="nudge">用 <a href="/install">Tennis Nut App</a> 就能報名參加。</p></section>`
     : "";
 
   // ── 資訊 ──
@@ -194,6 +194,18 @@ function page({ c, now, closures, hits, live, nearby, players, tr = {} }) {
   if (c.tel) contact.push(`<a href="tel:${h(c.tel.replace(/[^\d+]/g, ""))}">電話 ${h(c.tel)}</a>`);
   if (site) contact.push(`<a href="${h(site)}" target="_blank" rel="noopener nofollow">官網</a>`);
   if (booking) contact.push(`<a href="${h(booking)}" target="_blank" rel="noopener nofollow">線上預約</a>`);
+
+  // 球友拍的球場照片：只有 AI 看過、沒有人入鏡的（public_court_photos，Kayson 12-05）。
+  // 縮圖走 Storage 的轉圖網址，點了開原圖。
+  const thumb = (u) => u.includes("/object/public/")
+    ? u.replace("/object/public/", "/render/image/public/") + "?width=480&height=360&resize=cover&quality=70"
+    : u;
+  const photosHtml = photos.length
+    ? `<section><h2>球場照片</h2><div class="photos">` + photos.map((p) =>
+        `<a href="${h(p.photo_url)}" target="_blank" rel="noopener">` +
+        `<img src="${h(thumb(p.photo_url))}" alt="${h(c.name)}的照片" loading="lazy" width="240" height="180" /></a>`
+      ).join("") + `</div><p class="nudge">球友在現場拍的。在 <a href="/install">Tennis Nut App</a> 也能上傳這座球場的照片。</p></section>`
+    : "";
 
   const nearbyHtml = nearby.length
     ? `<section><h2>附近的球場</h2><ul class="nearby">` + nearby.map((n) => {
@@ -266,6 +278,10 @@ function page({ c, now, closures, hits, live, nearby, players, tr = {} }) {
     .tr-note { margin: 4px 0 0; color: var(--text-tertiary); font-size: 12px; text-align: right; }
     .verified { color: var(--accent-d); font-size: 14px; margin: 12px 0 0; }
     .players { color: var(--accent-d); font-weight: 600; margin: -6px 0 14px; }
+    .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; }
+    .photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+                  border-radius: 8px; background: var(--tint); }
+    .nudge a { color: var(--accent-d); font-weight: 600; }
     .closures, .hits, .nearby { list-style: none; margin: 0; padding: 0; }
     .closures li + li, .hits li + li, .nearby li + li { border-top: 1px solid var(--border);
                                                         margin-top: 10px; padding-top: 10px; }
@@ -332,10 +348,12 @@ function page({ c, now, closures, hits, live, nearby, players, tr = {} }) {
     <section>
       <h2>封閉期間</h2>
       ${closureHtml}
-      <p class="nudge">在 Tennis Nut 把這座球場加入最愛，有封場或比賽時會通知你。</p>
+      <p class="nudge">在 <a href="/install">Tennis Nut App</a> 把這座球場加入最愛，有封場或比賽時會通知你。</p>
     </section>
 
     ${hitsHtml}
+
+    ${photosHtml}
 
     <section>
       <h2>球場資訊</h2>
@@ -410,7 +428,7 @@ export default async function handler(req, res) {
   const box = 0.03; // 約 3 公里見方
   const needsTr = LOCAL_LANG[c.country] && LOCAL_LANG[c.country] !== "zh" &&
     (c.hours_text || c.pricing_note || c.opening_notes);
-  const [closures, hits, live, around, footprints, tr] = await Promise.all([
+  const [closures, hits, live, around, footprints, photos, tr] = await Promise.all([
     rpcOr("court_closures_for", { p_court_ids: [id] }, []),
     rpcOr("public_hits_at_court", { p_court_id: id }, []),
     rpcOr("court_live_activity", { p_court_id: id }, []),
@@ -419,6 +437,7 @@ export default async function handler(req, res) {
          `&lng=gte.${c.lng - box}&lng=lte.${c.lng + box}&id=neq.${id}&limit=200`).catch(() => []),
     // 只有總數，說不出任何人是誰（20261004191116 開給 anon）。
     rpcOr("court_footprint_count", { p_court_id: id }, []),
+    rpcOr("public_court_photos", { p_court_id: id }, []),
     needsTr ? translateCourtText(id, "zh") : {},
   ]);
 
@@ -433,6 +452,7 @@ export default async function handler(req, res) {
     hits: Array.isArray(hits) ? hits : [],
     live: Array.isArray(live) ? live[0] : null,
     nearby,
+    photos: Array.isArray(photos) ? photos : [],
     players: Array.isArray(footprints) ? (footprints[0]?.total ?? 0) : 0,
   });
 
