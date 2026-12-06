@@ -3,9 +3,9 @@
   <rect x="8" y="8" width="344" height="314" rx="30" fill="#E8EDE6"/>
   <rect x="154.0" y="20" width="52" height="5" rx="2.5" fill="#C9C5B8"/>
   <rect x="22" y="40" width="92" height="30" rx="15" fill="#00695F"/>
-  <text x="68" y="60" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">球友動態</text>
+  <text x="68" y="60" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">今天誰在打</text>
   <rect x="122" y="40" width="66" height="30" rx="15" fill="#FFFFFF" stroke="#ECEAE2"/>
-  <text x="155.0" y="60" font-size="12" fill="#6E776F" font-weight="600" text-anchor="middle">找球友</text>
+  <text x="155.0" y="60" font-size="12" fill="#6E776F" font-weight="600" text-anchor="middle">約球</text>
   <rect x="196" y="40" width="54" height="30" rx="15" fill="#FFFFFF" stroke="#ECEAE2"/>
   <text x="223.0" y="60" font-size="12" fill="#6E776F" font-weight="600" text-anchor="middle">最愛</text>
   <rect x="258" y="40" width="54" height="30" rx="15" fill="#FFFFFF" stroke="#ECEAE2"/>
