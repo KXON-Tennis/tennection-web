@@ -180,6 +180,7 @@ PRODUCTS = [
       specs={'zh':[('大小','約 10～11 cm'),('材質','規劃中：短毛絨、高回彈填充、立體刺繡縫線'),('配件','掛扣、透明娃包')],
              'en':[('Size','About 10–11 cm'),('Materials','Planned: short-pile plush, high-rebound filling, raised embroidered seam'),('Comes with','Clip and clear carry case')]}),
  dict(id='beanie', planned='beanie_knit', line_msg='我想要毛帽', live=False, funding=True, ratio='57 / 62', render=True,
+      cover='beanie_trio.jpg', card_contain=True, card_bg='#E5E0DC',
       name={'zh':'Tennis Nut 經典針織毛帽','en':'Tennis Nut classic knit beanie'},
       price={'zh':'NT$590<small>預估</small>','en':'NT$590<small>est.</small>'},
       deal={'zh':'用 300 顆堅果折 NT$100，實付 NT$490','en':'300 nuts take NT$100 off: you pay NT$490'},
@@ -243,7 +244,7 @@ def status_label(p, t):
 
 def card(p, L):
     t = T[L]
-    f = p['imgs'][0][0]
+    f = p.get('cover') or p['imgs'][0][0]
     if p.get('price'):
         price = f'<p class="c-price">{p["price"][L]}</p>'
         deal = '' if p['live'] else f'<p class="c-deal">{t["nuts_ok"]}</p>'
@@ -251,7 +252,7 @@ def card(p, L):
         price, deal = f'<p class="c-price tbd">{t["tbd"]}</p>', ''
     pos = f' style="object-position:{p["card_pos"]}"' if p.get('card_pos') else ''
     if p.get('card_bg'):
-        pos = f' style="background:{p["card_bg"]};padding:0"'
+        pos = f' style="background:{p["card_bg"]};padding:0"'  # 封面圖兩邊留的底色跟圖接起來
     fit = ' contain' if p.get('card_contain') else ''
     return (f'      <a class="card" href="#{p["id"]}" data-open="{p["id"]}">\n'
             f'        <img class="c-img{fit}" src="/merch/{f}" alt="" loading="lazy"{pos} />\n'
