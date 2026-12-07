@@ -7,7 +7,7 @@ WEB = '/Users/kaysoncho/dev/tennection-web'
 
 STYLE = """  <style>
     .merch-lede { font-size: 17px; }
-    .merch-hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 52%;
+    .merch-hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 50%;
                   border-radius: 16px; display: block; margin: 14px 0 8px; }
     .product { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start;
                padding: 36px 0; border-top: 1px solid #E4E6E0; }
@@ -94,7 +94,7 @@ T = {
  'zh': dict(
   h1='Tennis Nut 周邊',
   lede='Tennis Nut 的堅果，能在球場打球、回報球場資訊獲得，除了用於專家諮詢。現在這些堅果可以換實體的東西，寄到你家。',
-  hero_alt='Tennis Nut 貼紙貼在球拍與球袋上',
+  hero_alt='Tennis Nut 周邊平放在藍色球場上：外套、排汗衫、毛帽、娃娃吊飾、鑰匙圈與貼紙',
   live='開放兌換', signup='開放登記', funding='募資籌備中', count='已有 {n} 人登記', tbd='售價打樣後公布', nuts_ok='可用堅果折抵', close='關閉',
   render='設計圖，打樣後會換成實拍。',
   cta_live='到 App 兌換', cta_signup='到 App 登記', cta_funding='到 LINE 登記',
@@ -112,7 +112,7 @@ T = {
  'en': dict(
   h1='Tennis Nut merch',
   lede='You earn nuts in Tennis Nut by playing at courts and reporting court info, and they already go toward expert consultations. Now they also get you real things, mailed to you.',
-  hero_alt='Tennis Nut stickers on a racket and bag',
+  hero_alt='Tennis Nut merch laid out on a blue court: jacket, tees, beanies, plush charm, keychain and stickers',
   live='Available now', signup='Open for sign-ups', funding='Crowdfunding in prep', count='{n} signed up so far', tbd='Price after sampling', nuts_ok='Nuts can take money off', close='Close',
   render='Design renders. We\'ll swap in photos once samples are made.',
   cta_live='Trade in the app', cta_signup='Sign up in the app', cta_funding='Sign up on LINE',
@@ -276,7 +276,7 @@ def article(L):
     return f'''  <article class="container guide">
     <h1>{t["h1"]}</h1>
     <p class="merch-lede">{t["lede"]}</p>
-    <img class="merch-hero" src="/merch/stickers_scene.jpg" alt="{t["hero_alt"]}" />
+    <img class="merch-hero" src="/merch/collection_court.jpg" alt="{t["hero_alt"]}" />
 
     <div class="grid">
 {chr(10).join(card(p, L) for p in PRODUCTS)}
