@@ -7,6 +7,83 @@
   ],
   "releases": [
     {
+      "build": 3060,
+      "version": "1.61.0",
+      "date": "2026-12-08",
+      "title": "第 1.61 版更新：推播自己選，約球看得到對方看到了沒",
+      "summary": "鈴鐺右上角可以一類一類關掉推播；指名約人之後，看得到對方看到了沒；對方說好幾個縣市都可以時，挑球場直接列那些縣市的球場。Nutty 貼圖也整套換新。",
+      "highlights": [
+        {
+          "emoji": "🔔",
+          "title": "推播一類一類選",
+          "body": "鈴鐺右上角的調整圖示可以分別關掉四類：最愛球場的狀態更新、最愛球場有人在打、好友在打球、有人有空。關掉只是不震動，鈴鐺裡照樣看得到。\n\n約球、私訊、球隊、好友邀請、專家諮詢一定會推。設定頁的通知卡也有同一組開關。"
+        },
+        {
+          "emoji": "👀",
+          "title": "約球看得到對方看到了沒",
+          "body": "指名約人之後，首頁「即將打球」和球場的約球卡上會寫「還沒看到」「已看到」或「已婉拒」，不用再猜對方是沒看到還是不想來。"
+        },
+        {
+          "emoji": "🗺️",
+          "title": "好幾個縣市都可以，就列那些縣市的球場",
+          "body": "對方說「台北市、新北市都可以」時，挑球場會分縣市列出來，你常去的排在最前面、標一顆星。"
+        },
+        {
+          "emoji": "🌰",
+          "title": "Nutty 貼圖整套換新",
+          "body": "基本款免費，受傷關心款和球友語錄用堅果解鎖。貼圖選單裡也可以投稿一句球場上的口頭禪，說不定就做成下一張貼圖。"
+        },
+        {
+          "emoji": "👑",
+          "title": "勝場王換上全息獎盃",
+          "body": "沉浸模式裡的勝場王換成自轉的立體金獎盃加全息頭像。"
+        }
+      ],
+      "fixes": [
+        "同一位好友打球，一天只推一次；同一次到場不會連震好幾下",
+        "閒聊點開看得到還剩多久消失，過期的那則會從首頁拿掉",
+        "縣市的球場清單，最近有人回報的排在前面",
+        "周邊兌換頁換上新封面"
+      ],
+      "en": {
+        "title": "v1.61 · Choose your pushes, and see whether your invite was seen",
+        "summary": "Turn off pushes one kind at a time from the bell. After you invite someone to a hit, see whether they've seen it. When someone is free anywhere in several cities, picking a court lists those cities' courts. And a whole new set of Nutty stickers.",
+        "highlights": [
+          {
+            "emoji": "🔔",
+            "title": "Choose which pushes you get",
+            "body": "The adjust icon at the top right of the bell lets you turn off four kinds separately: status updates at your courts, someone playing at your courts, friends playing, and someone free to play. Turned off, they still show in the bell — your phone just won't buzz.\n\nHits, messages, teams, friend requests and consultations always come through. The same switches are in Settings under Notifications."
+          },
+          {
+            "emoji": "👀",
+            "title": "See whether your invite was seen",
+            "body": "After you invite someone to a hit, Upcoming hits on Home and the hit card at the court show \"hasn't seen it yet\", \"has seen it\" or \"declined\" — no more guessing whether they missed it or just can't make it."
+          },
+          {
+            "emoji": "🗺️",
+            "title": "Free in several cities? Pick from those cities",
+            "body": "When someone says anywhere in Taipei or New Taipei works, picking a court lists each city's courts, with the ones you play at first and starred."
+          },
+          {
+            "emoji": "🌰",
+            "title": "A whole new set of Nutty stickers",
+            "body": "The basic set is free; the get-well set and the court-quotes set unlock with nuts. You can also suggest a line from the court in the sticker menu — it might become the next sticker."
+          },
+          {
+            "emoji": "👑",
+            "title": "A holographic look for court kings",
+            "body": "Court kings in Immersive mode now get a spinning 3D gold trophy and a holographic avatar."
+          }
+        ],
+        "fixes": [
+          "A friend playing now pushes once a day, and one visit no longer buzzes several times",
+          "Status posts show how long they have left, and expired ones leave Home",
+          "City court lists put courts with recent reports first",
+          "A new cover on the merch page"
+        ]
+      }
+    },
+    {
       "build": 3000,
       "version": "1.56.0",
       "date": "2026-12-03",
@@ -1853,8 +1930,8 @@
       "icon": "📖",
       "image": "/shot-2690-bag.jpg",
       "verified": {
-        "build": "2980",
-        "date": "2026-12-01"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -1863,8 +1940,8 @@
       "href": "/line",
       "icon": "💬",
       "verified": {
-        "build": "2980",
-        "date": "2026-12-01"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -1874,8 +1951,8 @@
       "icon": "🚀",
       "image": "/og-getting-started.png",
       "verified": {
-        "build": "2980",
-        "date": "2026-12-01"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -1884,8 +1961,8 @@
       "href": "/with-friends",
       "icon": "👥",
       "verified": {
-        "build": "3000",
-        "date": "2026-12-03"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -1894,8 +1971,8 @@
       "href": "/beginners",
       "icon": "🌱",
       "verified": {
-        "build": "3000",
-        "date": "2026-12-03"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -1904,8 +1981,8 @@
       "href": "/add-friend",
       "icon": "🤝",
       "verified": {
-        "build": "2980",
-        "date": "2026-12-01"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -1914,8 +1991,8 @@
       "href": "/hit",
       "icon": "🎾",
       "verified": {
-        "build": "2980",
-        "date": "2026-12-01"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -1924,8 +2001,8 @@
       "href": "/consultation",
       "icon": "💬",
       "verified": {
-        "build": "2980",
-        "date": "2026-12-01"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -1934,8 +2011,8 @@
       "href": "/consultation-flow",
       "icon": "🧭",
       "verified": {
-        "build": "2980",
-        "date": "2026-12-01"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -1944,8 +2021,8 @@
       "href": "/nuts",
       "icon": "🌰",
       "verified": {
-        "build": "2980",
-        "date": "2026-12-01"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -1954,8 +2031,8 @@
       "href": "/passport",
       "icon": "🛂",
       "verified": {
-        "build": "2980",
-        "date": "2026-12-01"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -1964,8 +2041,8 @@
       "href": "/favourites",
       "icon": "❤️",
       "verified": {
-        "build": "2980",
-        "date": "2026-12-01"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -1974,8 +2051,8 @@
       "href": "/live-presence",
       "icon": "📍",
       "verified": {
-        "build": "2980",
-        "date": "2026-12-01"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -1984,8 +2061,8 @@
       "href": "/friends",
       "icon": "👥",
       "verified": {
-        "build": "2980",
-        "date": "2026-12-01"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -1994,8 +2071,8 @@
       "href": "/practice-log",
       "icon": "📓",
       "verified": {
-        "build": "2980",
-        "date": "2026-12-01"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -2004,8 +2081,8 @@
       "href": "/teams",
       "icon": "🏳️",
       "verified": {
-        "build": "2980",
-        "date": "2026-12-01"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -2014,8 +2091,8 @@
       "href": "/match-log",
       "icon": "🏆",
       "verified": {
-        "build": "2980",
-        "date": "2026-12-01"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -2024,8 +2101,8 @@
       "href": "/gear-posts",
       "icon": "🎾",
       "verified": {
-        "build": "2980",
-        "date": "2026-12-01"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     },
     {
@@ -2034,8 +2111,8 @@
       "href": "/dev-chat",
       "icon": "💬",
       "verified": {
-        "build": "2980",
-        "date": "2026-12-01"
+        "build": "3060",
+        "date": "2026-12-08"
       }
     }
   ]
