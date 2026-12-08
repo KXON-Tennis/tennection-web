@@ -7,7 +7,7 @@ WEB = '/Users/kaysoncho/dev/tennection-web'
 
 STYLE = """  <style>
     .merch-lede { font-size: 17px; }
-    .merch-hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 50%;
+    .merch-hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 95% 50%;
                   border-radius: 16px; display: block; margin: 14px 0 8px; }
     .product { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start;
                padding: 36px 0; border-top: 1px solid #E4E6E0; }
@@ -276,7 +276,7 @@ def article(L):
     return f'''  <article class="container guide">
     <h1>{t["h1"]}</h1>
     <p class="merch-lede">{t["lede"]}</p>
-    <img class="merch-hero" src="/merch/collection_court.jpg" alt="{t["hero_alt"]}" />
+    <img class="merch-hero" src="/merch/collection_court_wide.jpg" alt="{t["hero_alt"]}" />
 
     <div class="grid">
 {chr(10).join(card(p, L) for p in PRODUCTS)}
