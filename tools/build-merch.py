@@ -1,6 +1,6 @@
 """Rewrite the <style> and <article> of tennection-web merch.html / en/merch.html
 from one data set so both languages stay in step."""
-import re, sys, html
+import re, sys, html, json
 from urllib.parse import quote
 
 WEB = '/Users/kaysoncho/dev/tennection-web'
@@ -38,6 +38,22 @@ STYLE = """  <style>
     .cta { display: inline-block; margin-top: 20px; padding: 11px 22px; border-radius: 999px;
            background: #007C72; color: #fff !important; font-weight: 700; text-decoration: none; }
     .cta:hover { background: #00695F; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; }
+    .cta-row .cta { margin-top: 0; }
+    .cta.ghost { background: #fff; color: #007C72 !important; border: 1.5px solid #007C72; cursor: pointer; font: inherit; font-weight: 700; }
+    .cta.ghost:hover { background: #EEF7F5; }
+    .gs { margin-top: 16px; padding: 16px; border-radius: 14px; background: #F1F5F2; display: grid; gap: 10px; }
+    .gs[hidden] { display: none; }
+    .gs label { display: grid; gap: 4px; font-size: 14px; color: var(--text-secondary); }
+    .gs input, .gs select { font: inherit; padding: 9px 10px; border: 1px solid #D5DAD3; border-radius: 10px; background: #fff; color: inherit; }
+    .gs .gs-lines { display: grid; gap: 8px; }
+    .gs .gs-line { display: grid; grid-template-columns: 1fr 1fr 76px; gap: 8px; }
+    .gs .gs-line.nosize { grid-template-columns: 1fr 76px; }
+    .gs .gs-add { justify-self: start; background: none; border: 0; color: #007C72; font: inherit; font-weight: 600; cursor: pointer; padding: 0; }
+    .gs .gs-hint { font-size: 13px; color: var(--text-secondary); margin: 0; }
+    .gs .gs-msg { font-weight: 600; margin: 0; }
+    .gs .gs-msg.err { color: #B3261E; }
+    .gs .gs-msg.ok { color: #007C72; }
     .how { margin-top: 12px; padding: 24px; border-radius: 16px; background: #F1F5F2; }
     .how h2 { margin-top: 0; }
     .how ol { padding-left: 1.3em; margin: 8px 0 0; }
@@ -97,17 +113,21 @@ T = {
   hero_alt='Tennis Nut 周邊平放在藍色球場上：外套、排汗衫、毛帽、娃娃吊飾、鑰匙圈與貼紙',
   live='開放兌換', signup='開放登記', funding='募資籌備中', count='已有 {n} 人登記', tbd='售價打樣後公布', nuts_ok='可用堅果折抵', close='關閉',
   render='設計圖，打樣後會換成實拍。',
-  cta_live='到 App 兌換', cta_signup='到 App 登記', cta_funding='到 LINE 登記',
+  cta_live='到 App 兌換', cta_signup='用 App 登記', cta_guest='沒有 App？用 Email 登記',
+  gs_name='名字', gs_email='Email（開放付款時通知你）', gs_region='地區', gs_regions=[('TW','台灣'),('HK','香港'),('OT','其他')],
+  gs_color='顏色', gs_size='尺寸', gs_qty='件數', gs_add='＋ 再加一個顏色／尺寸', gs_note='備註（選填）', gs_send='送出登記',
+  gs_hint='有 App 的話請在 App 登記就好，不用兩邊都登記。登記不用付錢。開放付款時會寄信給你，香港與其他地區也能刷卡付款，到時候再決定要不要買。',
+  gs_ok='登記好了！開放付款時會寄信到 {email}。同一個 Email 再送一次就是修改。', gs_err='沒送出去：', gs_errs={'bad_email':'Email 格式不對','bad_name':'請填名字','merch_limit_reached':'一個人最多 20 件','merch_unavailable':'這個品項目前沒有開放登記'},
   sizes='尺寸表（cm）', size='尺寸', chest='胸寬', length='衣長',
   color='顏色',
   how_h='怎麼換、怎麼登記',
   how=['打開 App：<b>我的堅果 → 堅果用途 → Tennis Nut 周邊</b>。',
        '貼紙直接用堅果換，填地址就寄出。',
        '排汗衫、吊飾先登記想要幾件，不用付錢。數量夠了才打樣、開放預購，開賣時通知你，到時候再決定要不要買。',
-       '外套、橡果娃娃吊飾、毛帽還在募資準備。娃娃吊飾在 App 的「Tennis Nut 周邊」登記，或在 <a href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">LINE</a> 跟 Tennis Nut 說「我想要娃娃吊飾」；毛帽在 LINE 說「我想要毛帽」（App 下一版也能登記）；外套在 LINE 說「我想要外套」。登記不用付錢；人數夠了才打樣，開放時通知你。'],
+       '沒有 App 也能登記：打開商品，按「沒有 App？用 Email 登記」，填名字、Email 和想要的顏色尺寸。香港與其他地區的球友也可以。開放付款時寄信通知你。'],
   as_aria='從 App Store 下載 Tennis Nut', as_alt='從 App Store 下載',
   gp_aria='在 Google Play 下載 Tennis Nut', gp_alt='在 Google Play 下載',
-  foot='想要別的顏色或品項？<a class="line-inline" href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">在 LINE 🌰</a> 說一聲，或寄信到 <a href="mailto:kaysoncho@gmail.com">kaysoncho@gmail.com</a>。',
+  foot='想要別的顏色或品項？寄信到 <a href="mailto:kaysoncho@gmail.com">kaysoncho@gmail.com</a> 跟我們說。',
  ),
  'en': dict(
   h1='Tennis Nut merch',
@@ -115,17 +135,21 @@ T = {
   hero_alt='Tennis Nut merch laid out on a blue court: jacket, tees, beanies, plush charm, keychain and stickers',
   live='Available now', signup='Open for sign-ups', funding='Crowdfunding in prep', count='{n} signed up so far', tbd='Price after sampling', nuts_ok='Nuts can take money off', close='Close',
   render='Design renders. We\'ll swap in photos once samples are made.',
-  cta_live='Trade in the app', cta_signup='Sign up in the app', cta_funding='Sign up on LINE',
+  cta_live='Trade in the app', cta_signup='Sign up in the app', cta_guest='No app? Sign up with email',
+  gs_name='Name', gs_email='Email (we\'ll tell you when payment opens)', gs_region='Where you are', gs_regions=[('TW','Taiwan'),('HK','Hong Kong'),('OT','Elsewhere')],
+  gs_color='Colour', gs_size='Size', gs_qty='Qty', gs_add='+ Add another colour / size', gs_note='Note (optional)', gs_send='Sign up',
+  gs_hint='Already have the app? Sign up there instead — no need to do both. Signing up is free. When payment opens we\'ll email you; cards work from Hong Kong and elsewhere too. You decide then.',
+  gs_ok='You\'re signed up! We\'ll email {email} when payment opens. Sending again with the same email updates it.', gs_err='Didn\'t go through: ', gs_errs={'bad_email':'Check the email address','bad_name':'Please add your name','merch_limit_reached':'Up to 20 pieces per person','merch_unavailable':'This item isn\'t open for sign-ups right now'},
   sizes='Size chart (cm)', size='Size', chest='Chest width', length='Length',
   color='Colour',
   how_h='How to trade or sign up',
   how=['Open the app: <b>My nuts → What nuts are for → Tennis Nut merch</b>.',
        'Stickers: trade nuts, add your address, and we mail it.',
        'Tee and keychain: sign up for how many you want. It\'s free. Once enough people sign up we make samples and open pre-orders, let you know, and you decide then.',
-       'Jacket, acorn plush charm and beanie: crowdfunding is still being prepared. For the plush charm, sign up in the app under <b>Tennis Nut merch</b> or message Tennis Nut on <a href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">LINE</a>; for the beanie, say “I want the beanie” (我想要毛帽) on LINE — the next app version adds it too; for the jacket, message us on LINE. Signing up is free. We make samples once enough people sign up and let you know when it opens.'],
+       'No app? Open an item and tap <b>No app? Sign up with email</b> — add your name, email and the colour and size you want. Players in Hong Kong and elsewhere are welcome. We\'ll email you when payment opens.'],
   as_aria='Download Tennis Nut on the App Store', as_alt='Download on the App Store',
   gp_aria='Get Tennis Nut on Google Play', gp_alt='Get it on Google Play',
-  foot='Want another colour or item? Tell us <a class="line-inline" href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">on LINE 🌰</a> or email <a href="mailto:kaysoncho@gmail.com">kaysoncho@gmail.com</a>.',
+  foot='Want another colour or item? Email us at <a href="mailto:kaysoncho@gmail.com">kaysoncho@gmail.com</a>.',
  ),
 }
 
@@ -155,7 +179,7 @@ PRODUCTS = [
       imgs=[('keychain_pvc_teal.jpg',{'zh':'青綠','en':'Teal'})],
       specs={'zh':[('材質','軟膠（PVC），掛在球袋上不刮球拍'),('大小','約 3.7 × 4 cm'),('開做','登記滿 50 個')],
              'en':[('Material','Soft PVC; hangs on your bag without scratching your racket'),('Size','About 3.7 × 4 cm'),('Made when','50 sign-ups')]}),
- dict(id='jacket', planned='jacket_tennis', line_msg='我想要外套', live=False, funding=True, ratio='3 / 2', render=True,
+ dict(id='jacket', planned='jacket_tennis', live=False, funding=True, ratio='3 / 2', render=True,
       name={'zh':'Tennis Nut 白綠拼色網球機能外套','en':'Tennis Nut white & green tennis jacket'},
       desc={'zh':['從球場出發，為每一次練球與移動設計。外套採用白色上身搭配深綠拼接，搭配立領、全開拉鍊與雙側口袋，呈現俐落的網球運動風格，也融入 Tennis Nut 的品牌識別。',
                   '目前規劃以霧面、具彈性的機能布料製作，並開發適合男女穿著的版型。這次募資將支持樣衣開發與後續製作；實際布料、尺寸、售價與生產安排，將在打樣確認後更新。',
@@ -166,7 +190,7 @@ PRODUCTS = [
       imgs=[('jacket_white_green_matte.jpg',{'zh':'正面與背面','en':'Front and back'})],
       specs={'zh':[('設計','立領、全開拉鍊、雙側口袋'),('布料','規劃中：霧面、具彈性的機能布'),('版型','開發男女版型'),('售價','打樣確認後公布')],
              'en':[('Design','Stand collar, full zip, two side pockets'),('Fabric','Planned: matte, stretchy performance fabric'),('Fit','Men\'s and women\'s fits in development'),('Price','Announced after sampling')]}),
- dict(id='acorn', planned='plush_acorn', line_msg='我想要娃娃吊飾', live=False, funding=True, card_pos='25% 60%', ratio='3 / 2', render=True,
+ dict(id='acorn', planned='plush_acorn', live=False, funding=True, card_pos='25% 60%', ratio='3 / 2', render=True,
       name={'zh':'Tennis Nut 網球橡果娃娃吊飾','en':'Tennis Nut acorn tennis-ball plush charm'},
       price={'zh':'NT$890<small>預估</small>','en':'NT$890<small>est.</small>'},
       deal={'zh':'用 300 顆堅果折 NT$100，實付 NT$790；最多 600 顆折 NT$200，實付 NT$690','en':'300 nuts take NT$100 off (you pay NT$790); up to 600 nuts take NT$200 off (you pay NT$690)'},
@@ -179,7 +203,7 @@ PRODUCTS = [
       imgs=[('plush_acorn_clip.jpg',{'zh':'示意：單隻與透明娃包（銀色金屬扣）','en':'Mock-up: on its own and in the clear case with a silver metal clasp'})],
       specs={'zh':[('大小','約 10～11 cm'),('材質','規劃中：短毛絨、高回彈填充、立體刺繡縫線'),('配件','銀色金屬扣、透明娃包')],
              'en':[('Size','About 10–11 cm'),('Materials','Planned: short-pile plush, high-rebound filling, raised embroidered seam'),('Comes with','Silver metal clasp and clear carry case')]}),
- dict(id='beanie', planned='beanie_knit', line_msg='我想要毛帽', live=False, funding=True, ratio='57 / 62', render=True,
+ dict(id='beanie', planned='beanie_knit', live=False, funding=True, ratio='57 / 62', render=True,
       cover='beanie_trio.jpg', card_contain=True, card_bg='#E5E0DC',
       name={'zh':'Tennis Nut 經典針織毛帽','en':'Tennis Nut classic knit beanie'},
       price={'zh':'NT$590<small>預估</small>','en':'NT$590<small>est.</small>'},
@@ -227,14 +251,25 @@ def product(p, L):
         for s, c, l in SIZES:
             out.append(f'          <tr><td>{s}</td><td>{c}</td><td>{l}</td></tr>')
         out.append('        </table></details>')
-    if p.get('funding'):
-        href = 'https://line.me/R/oaMessage/@tennisnut/?' + quote(p['line_msg']) if p.get('line_msg') else 'https://line.me/R/ti/p/@tennisnut'
-        label = p['cta'][L] if p.get('cta') else t['cta_funding']
-        out.append(f'        <a class="cta" href="{href}" target="_blank" rel="noopener">{label}</a>')
-    else:
+    if p['live'] or not p.get('planned'):
         out.append(f'        <a class="cta" href="#app">{t["cta_live"] if p["live"] else t["cta_signup"]}</a>')
+    else:
+        # 周邊不走 LINE（12-10）：App 使用者在 App 登記，其他人（含香港）在這裡用 Email 登記。
+        out.append('        <div class="cta-row">')
+        out.append(f'          <a class="cta" href="#app">{t["cta_signup"]}</a>')
+        out.append(f'          <button type="button" class="cta ghost" data-guest="{p["planned"]}">{t["cta_guest"]}</button>')
+        out.append('        </div>')
+        out.append(f'        <form class="gs" data-item="{p["planned"]}" hidden></form>')
     out += ['      </div>', '    </div>']
     return '\n'.join(out)
+
+def gs_json(t, L):
+    keys = dict(name='gs_name', email='gs_email', region='gs_region', regions='gs_regions', color='gs_color',
+                size='gs_size', qty='gs_qty', add='gs_add', note='gs_note', send='gs_send', hint='gs_hint',
+                ok='gs_ok', err='gs_err', errs='gs_errs')
+    d = {k: t[v] for k, v in keys.items()}
+    d['lang'] = 'zh' if L == 'zh' else 'en'
+    return json.dumps(d, ensure_ascii=False).replace('{', '{{').replace('}', '}}') if False else json.dumps(d, ensure_ascii=False)
 
 def count_el(p, cls):
     return f'<p class="{cls}" data-count="{p["planned"]}" hidden></p>' if p.get('planned') else ''
@@ -300,6 +335,7 @@ def article(L):
   </article>
   <script>
     var ANON = 'sb_publishable_-M3m33CyJIROw7mP2x0Sxg_pPErO_oc', COUNT = '{t["count"]}';
+    var GS = {gs_json(t, L)};
     (function () {{
       function dlg(id) {{ var d = id && document.getElementById(id); return d && d.tagName === 'DIALOG' ? d : null; }}
       function open(id) {{
@@ -335,6 +371,84 @@ def article(L):
           if (!row.people) return;
           document.querySelectorAll('[data-count="' + row.item_id + '"]').forEach(function (el) {{
             el.textContent = COUNT.replace('{{n}}', row.people); el.hidden = false;
+          }});
+        }});
+      }}).catch(function () {{}});
+    }})();
+    // 沒有 App 的球友用 Email 登記（12-10）：品項、顏色、尺寸讀伺服器（public_merch_items），
+    // 沒開放登記的品項把按鈕收起來。送出走 public_merch_signup。
+    (function () {{
+      var API = 'https://dwjwisgbpnrxtcvpbkec.supabase.co/rest/v1/rpc/';
+      function rpc(name, body) {{
+        return fetch(API + name, {{ method: 'POST', body: JSON.stringify(body || {{}}),
+          headers: {{ apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' }} }});
+      }}
+      function el(tag, attrs, kids) {{
+        var e = document.createElement(tag);
+        Object.keys(attrs || {{}}).forEach(function (k) {{ if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }});
+        (kids || []).forEach(function (c) {{ e.appendChild(c); }});
+        return e;
+      }}
+      function cname(it, c) {{ var n = (it.color_names || {{}})[c]; return (n && (n[GS.lang] || n.zh)) || c; }}
+      function line(it) {{
+        var oneSize = it.sizes.length === 1;
+        var color = el('select', {{ 'aria-label': GS.color, name: 'color' }}, it.colors.map(function (c) {{ return el('option', {{ value: c, text: cname(it, c) }}); }}));
+        var size = el('select', {{ 'aria-label': GS.size, name: 'size' }}, it.sizes.map(function (z) {{ return el('option', {{ value: z, text: z }}); }}));
+        var qty = el('input', {{ type: 'number', min: '1', max: '20', value: '1', 'aria-label': GS.qty, name: 'qty' }});
+        var row = el('div', {{ 'class': 'gs-line' + (oneSize ? ' nosize' : '') }}, oneSize ? [color, qty] : [color, size, qty]);
+        if (it.colors.length === 1 && oneSize) color.hidden = true;
+        return row;
+      }}
+      function build(form, it) {{
+        var lines = el('div', {{ 'class': 'gs-lines' }}, [line(it)]);
+        var add = el('button', {{ type: 'button', 'class': 'gs-add', text: GS.add }});
+        add.addEventListener('click', function () {{ lines.appendChild(line(it)); }});
+        var region = el('select', {{ name: 'region' }}, GS.regions.map(function (r) {{ return el('option', {{ value: r[0], text: r[1] }}); }}));
+        var msg = el('p', {{ 'class': 'gs-msg', 'aria-live': 'polite' }});
+        var send = el('button', {{ type: 'submit', 'class': 'cta', text: GS.send }});
+        [
+          el('p', {{ 'class': 'gs-hint', text: GS.hint }}),
+          el('label', {{}}, [document.createTextNode(GS.name), el('input', {{ name: 'name', required: '', maxlength: '50', autocomplete: 'name' }})]),
+          el('label', {{}}, [document.createTextNode(GS.email), el('input', {{ name: 'email', type: 'email', required: '', maxlength: '120', autocomplete: 'email' }})]),
+          el('label', {{}}, [document.createTextNode(GS.region), region]),
+          el('div', {{ 'class': 'gs-hint', text: (it.sizes.length === 1 ? GS.color : GS.color + ' · ' + GS.size) + ' · ' + GS.qty }}),
+          lines, add,
+          el('label', {{}}, [document.createTextNode(GS.note), el('input', {{ name: 'note', maxlength: '300' }})]),
+          send, msg
+        ].forEach(function (c) {{ form.appendChild(c); }});
+        form.addEventListener('submit', function (e) {{
+          e.preventDefault();
+          var f = form.elements, ls = [];
+          lines.querySelectorAll('.gs-line').forEach(function (r) {{
+            ls.push({{ color: r.querySelector('[name=color]').value,
+                       size: r.querySelector('[name=size]') ? r.querySelector('[name=size]').value : it.sizes[0],
+                       quantity: parseInt(r.querySelector('[name=qty]').value, 10) || 0 }});
+          }});
+          send.disabled = true; msg.className = 'gs-msg'; msg.textContent = '';
+          rpc('public_merch_signup', {{ p_item_id: it.id, p_name: f.name.value, p_email: f.email.value,
+            p_region: f.region.value, p_lines: ls, p_note: f.note.value, p_lang: GS.lang }})
+            .then(function (r) {{ return r.ok ? null : r.json().then(function (j) {{ return (j && j.message) || 'error'; }}); }})
+            .then(function (err) {{
+              send.disabled = false;
+              if (!err) {{ msg.className = 'gs-msg ok'; msg.textContent = GS.ok.replace('{{email}}', f.email.value.trim()); return; }}
+              var k = Object.keys(GS.errs).filter(function (k) {{ return err.indexOf(k) >= 0; }})[0];
+              msg.className = 'gs-msg err'; msg.textContent = GS.err + (k ? GS.errs[k] : err);
+            }})
+            .catch(function () {{ send.disabled = false; msg.className = 'gs-msg err'; msg.textContent = GS.err + 'network'; }});
+        }});
+      }}
+      var btns = document.querySelectorAll('[data-guest]');
+      btns.forEach(function (b) {{ b.hidden = true; }});
+      rpc('public_merch_items').then(function (r) {{ return r.ok ? r.json() : []; }}).then(function (items) {{
+        var by = {{}}; items.forEach(function (it) {{ by[it.id] = it; }});
+        btns.forEach(function (b) {{
+          var it = by[b.dataset.guest]; if (!it) return;
+          b.hidden = false;
+          var form = b.closest('.p-body, .product, dialog').querySelector('form.gs[data-item="' + it.id + '"]');
+          b.addEventListener('click', function () {{
+            if (!form.childNodes.length) build(form, it);
+            form.hidden = !form.hidden;
+            if (!form.hidden) form.querySelector('input').focus();
           }});
         }});
       }}).catch(function () {{}});

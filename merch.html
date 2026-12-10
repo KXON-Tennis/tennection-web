@@ -59,6 +59,22 @@
     .cta { display: inline-block; margin-top: 20px; padding: 11px 22px; border-radius: 999px;
            background: #007C72; color: #fff !important; font-weight: 700; text-decoration: none; }
     .cta:hover { background: #00695F; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; }
+    .cta-row .cta { margin-top: 0; }
+    .cta.ghost { background: #fff; color: #007C72 !important; border: 1.5px solid #007C72; cursor: pointer; font: inherit; font-weight: 700; }
+    .cta.ghost:hover { background: #EEF7F5; }
+    .gs { margin-top: 16px; padding: 16px; border-radius: 14px; background: #F1F5F2; display: grid; gap: 10px; }
+    .gs[hidden] { display: none; }
+    .gs label { display: grid; gap: 4px; font-size: 14px; color: var(--text-secondary); }
+    .gs input, .gs select { font: inherit; padding: 9px 10px; border: 1px solid #D5DAD3; border-radius: 10px; background: #fff; color: inherit; }
+    .gs .gs-lines { display: grid; gap: 8px; }
+    .gs .gs-line { display: grid; grid-template-columns: 1fr 1fr 76px; gap: 8px; }
+    .gs .gs-line.nosize { grid-template-columns: 1fr 76px; }
+    .gs .gs-add { justify-self: start; background: none; border: 0; color: #007C72; font: inherit; font-weight: 600; cursor: pointer; padding: 0; }
+    .gs .gs-hint { font-size: 13px; color: var(--text-secondary); margin: 0; }
+    .gs .gs-msg { font-weight: 600; margin: 0; }
+    .gs .gs-msg.err { color: #B3261E; }
+    .gs .gs-msg.ok { color: #007C72; }
     .how { margin-top: 12px; padding: 24px; border-radius: 16px; background: #F1F5F2; }
     .how h2 { margin-top: 0; }
     .how ol { padding-left: 1.3em; margin: 8px 0 0; }
@@ -239,7 +255,11 @@
           <tr><td>3XL</td><td>64</td><td>80</td></tr>
           <tr><td>5XL</td><td>72</td><td>84</td></tr>
         </table></details>
-        <a class="cta" href="#app">到 App 登記</a>
+        <div class="cta-row">
+          <a class="cta" href="#app">用 App 登記</a>
+          <button type="button" class="cta ghost" data-guest="tee_dryfit">沒有 App？用 Email 登記</button>
+        </div>
+        <form class="gs" data-item="tee_dryfit" hidden></form>
       </div>
     </div>
     </dialog>
@@ -260,7 +280,11 @@
           <li><b>大小</b><span>約 3.7 × 4 cm</span></li>
           <li><b>開做</b><span>登記滿 50 個</span></li>
         </ul>
-        <a class="cta" href="#app">到 App 登記</a>
+        <div class="cta-row">
+          <a class="cta" href="#app">用 App 登記</a>
+          <button type="button" class="cta ghost" data-guest="keychain_pvc">沒有 App？用 Email 登記</button>
+        </div>
+        <form class="gs" data-item="keychain_pvc" hidden></form>
       </div>
     </div>
     </dialog>
@@ -283,7 +307,11 @@
           <li><b>版型</b><span>開發男女版型</span></li>
           <li><b>售價</b><span>打樣確認後公布</span></li>
         </ul>
-        <a class="cta" href="https://line.me/R/oaMessage/@tennisnut/?%E6%88%91%E6%83%B3%E8%A6%81%E5%A4%96%E5%A5%97" target="_blank" rel="noopener">到 LINE 登記</a>
+        <div class="cta-row">
+          <a class="cta" href="#app">用 App 登記</a>
+          <button type="button" class="cta ghost" data-guest="jacket_tennis">沒有 App？用 Email 登記</button>
+        </div>
+        <form class="gs" data-item="jacket_tennis" hidden></form>
       </div>
     </div>
     </dialog>
@@ -307,7 +335,11 @@
           <li><b>材質</b><span>規劃中：短毛絨、高回彈填充、立體刺繡縫線</span></li>
           <li><b>配件</b><span>銀色金屬扣、透明娃包</span></li>
         </ul>
-        <a class="cta" href="https://line.me/R/oaMessage/@tennisnut/?%E6%88%91%E6%83%B3%E8%A6%81%E5%A8%83%E5%A8%83%E5%90%8A%E9%A3%BE" target="_blank" rel="noopener">到 LINE 登記</a>
+        <div class="cta-row">
+          <a class="cta" href="#app">用 App 登記</a>
+          <button type="button" class="cta ghost" data-guest="plush_acorn">沒有 App？用 Email 登記</button>
+        </div>
+        <form class="gs" data-item="plush_acorn" hidden></form>
       </div>
     </div>
     </dialog>
@@ -336,7 +368,11 @@
           <li><b>顏色</b><span>乳白、黑、墨綠</span></li>
           <li><b>尺寸</b><span>成人中性款；帽圍、帽深打樣後公布</span></li>
         </ul>
-        <a class="cta" href="https://line.me/R/oaMessage/@tennisnut/?%E6%88%91%E6%83%B3%E8%A6%81%E6%AF%9B%E5%B8%BD" target="_blank" rel="noopener">到 LINE 登記</a>
+        <div class="cta-row">
+          <a class="cta" href="#app">用 App 登記</a>
+          <button type="button" class="cta ghost" data-guest="beanie_knit">沒有 App？用 Email 登記</button>
+        </div>
+        <form class="gs" data-item="beanie_knit" hidden></form>
       </div>
     </div>
     </dialog>
@@ -347,7 +383,7 @@
         <li>打開 App：<b>我的堅果 → 堅果用途 → Tennis Nut 周邊</b>。</li>
         <li>貼紙直接用堅果換，填地址就寄出。</li>
         <li>排汗衫、吊飾先登記想要幾件，不用付錢。數量夠了才打樣、開放預購，開賣時通知你，到時候再決定要不要買。</li>
-        <li>外套、橡果娃娃吊飾、毛帽還在募資準備。娃娃吊飾在 App 的「Tennis Nut 周邊」登記，或在 <a href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">LINE</a> 跟 Tennis Nut 說「我想要娃娃吊飾」；毛帽在 LINE 說「我想要毛帽」（App 下一版也能登記）；外套在 LINE 說「我想要外套」。登記不用付錢；人數夠了才打樣，開放時通知你。</li>
+        <li>沒有 App 也能登記：打開商品，按「沒有 App？用 Email 登記」，填名字、Email 和想要的顏色尺寸。香港與其他地區的球友也可以。開放付款時寄信通知你。</li>
       </ol>
       <p class="as-badge-wrap">
         <a class="as-badge" href="https://apps.apple.com/app/id6761720650" target="_blank" rel="noopener" aria-label="從 App Store 下載 Tennis Nut"><img src="/app-store-badge-en.svg" alt="從 App Store 下載" width="150" height="50" /></a>
@@ -356,11 +392,12 @@
     </section>
 
     <div class="guide-foot">
-      想要別的顏色或品項？<a class="line-inline" href="https://line.me/R/ti/p/@tennisnut" target="_blank" rel="noopener">在 LINE 🌰</a> 說一聲，或寄信到 <a href="mailto:kaysoncho@gmail.com">kaysoncho@gmail.com</a>。
+      想要別的顏色或品項？寄信到 <a href="mailto:kaysoncho@gmail.com">kaysoncho@gmail.com</a> 跟我們說。
     </div>
   </article>
   <script>
     var ANON = 'sb_publishable_-M3m33CyJIROw7mP2x0Sxg_pPErO_oc', COUNT = '已有 {n} 人登記';
+    var GS = {"name": "名字", "email": "Email（開放付款時通知你）", "region": "地區", "regions": [["TW", "台灣"], ["HK", "香港"], ["OT", "其他"]], "color": "顏色", "size": "尺寸", "qty": "件數", "add": "＋ 再加一個顏色／尺寸", "note": "備註（選填）", "send": "送出登記", "hint": "有 App 的話請在 App 登記就好，不用兩邊都登記。登記不用付錢。開放付款時會寄信給你，香港與其他地區也能刷卡付款，到時候再決定要不要買。", "ok": "登記好了！開放付款時會寄信到 {email}。同一個 Email 再送一次就是修改。", "err": "沒送出去：", "errs": {"bad_email": "Email 格式不對", "bad_name": "請填名字", "merch_limit_reached": "一個人最多 20 件", "merch_unavailable": "這個品項目前沒有開放登記"}, "lang": "zh"};
     (function () {
       function dlg(id) { var d = id && document.getElementById(id); return d && d.tagName === 'DIALOG' ? d : null; }
       function open(id) {
@@ -396,6 +433,84 @@
           if (!row.people) return;
           document.querySelectorAll('[data-count="' + row.item_id + '"]').forEach(function (el) {
             el.textContent = COUNT.replace('{n}', row.people); el.hidden = false;
+          });
+        });
+      }).catch(function () {});
+    })();
+    // 沒有 App 的球友用 Email 登記（12-10）：品項、顏色、尺寸讀伺服器（public_merch_items），
+    // 沒開放登記的品項把按鈕收起來。送出走 public_merch_signup。
+    (function () {
+      var API = 'https://dwjwisgbpnrxtcvpbkec.supabase.co/rest/v1/rpc/';
+      function rpc(name, body) {
+        return fetch(API + name, { method: 'POST', body: JSON.stringify(body || {}),
+          headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' } });
+      }
+      function el(tag, attrs, kids) {
+        var e = document.createElement(tag);
+        Object.keys(attrs || {}).forEach(function (k) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); });
+        (kids || []).forEach(function (c) { e.appendChild(c); });
+        return e;
+      }
+      function cname(it, c) { var n = (it.color_names || {})[c]; return (n && (n[GS.lang] || n.zh)) || c; }
+      function line(it) {
+        var oneSize = it.sizes.length === 1;
+        var color = el('select', { 'aria-label': GS.color, name: 'color' }, it.colors.map(function (c) { return el('option', { value: c, text: cname(it, c) }); }));
+        var size = el('select', { 'aria-label': GS.size, name: 'size' }, it.sizes.map(function (z) { return el('option', { value: z, text: z }); }));
+        var qty = el('input', { type: 'number', min: '1', max: '20', value: '1', 'aria-label': GS.qty, name: 'qty' });
+        var row = el('div', { 'class': 'gs-line' + (oneSize ? ' nosize' : '') }, oneSize ? [color, qty] : [color, size, qty]);
+        if (it.colors.length === 1 && oneSize) color.hidden = true;
+        return row;
+      }
+      function build(form, it) {
+        var lines = el('div', { 'class': 'gs-lines' }, [line(it)]);
+        var add = el('button', { type: 'button', 'class': 'gs-add', text: GS.add });
+        add.addEventListener('click', function () { lines.appendChild(line(it)); });
+        var region = el('select', { name: 'region' }, GS.regions.map(function (r) { return el('option', { value: r[0], text: r[1] }); }));
+        var msg = el('p', { 'class': 'gs-msg', 'aria-live': 'polite' });
+        var send = el('button', { type: 'submit', 'class': 'cta', text: GS.send });
+        [
+          el('p', { 'class': 'gs-hint', text: GS.hint }),
+          el('label', {}, [document.createTextNode(GS.name), el('input', { name: 'name', required: '', maxlength: '50', autocomplete: 'name' })]),
+          el('label', {}, [document.createTextNode(GS.email), el('input', { name: 'email', type: 'email', required: '', maxlength: '120', autocomplete: 'email' })]),
+          el('label', {}, [document.createTextNode(GS.region), region]),
+          el('div', { 'class': 'gs-hint', text: (it.sizes.length === 1 ? GS.color : GS.color + ' · ' + GS.size) + ' · ' + GS.qty }),
+          lines, add,
+          el('label', {}, [document.createTextNode(GS.note), el('input', { name: 'note', maxlength: '300' })]),
+          send, msg
+        ].forEach(function (c) { form.appendChild(c); });
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var f = form.elements, ls = [];
+          lines.querySelectorAll('.gs-line').forEach(function (r) {
+            ls.push({ color: r.querySelector('[name=color]').value,
+                       size: r.querySelector('[name=size]') ? r.querySelector('[name=size]').value : it.sizes[0],
+                       quantity: parseInt(r.querySelector('[name=qty]').value, 10) || 0 });
+          });
+          send.disabled = true; msg.className = 'gs-msg'; msg.textContent = '';
+          rpc('public_merch_signup', { p_item_id: it.id, p_name: f.name.value, p_email: f.email.value,
+            p_region: f.region.value, p_lines: ls, p_note: f.note.value, p_lang: GS.lang })
+            .then(function (r) { return r.ok ? null : r.json().then(function (j) { return (j && j.message) || 'error'; }); })
+            .then(function (err) {
+              send.disabled = false;
+              if (!err) { msg.className = 'gs-msg ok'; msg.textContent = GS.ok.replace('{email}', f.email.value.trim()); return; }
+              var k = Object.keys(GS.errs).filter(function (k) { return err.indexOf(k) >= 0; })[0];
+              msg.className = 'gs-msg err'; msg.textContent = GS.err + (k ? GS.errs[k] : err);
+            })
+            .catch(function () { send.disabled = false; msg.className = 'gs-msg err'; msg.textContent = GS.err + 'network'; });
+        });
+      }
+      var btns = document.querySelectorAll('[data-guest]');
+      btns.forEach(function (b) { b.hidden = true; });
+      rpc('public_merch_items').then(function (r) { return r.ok ? r.json() : []; }).then(function (items) {
+        var by = {}; items.forEach(function (it) { by[it.id] = it; });
+        btns.forEach(function (b) {
+          var it = by[b.dataset.guest]; if (!it) return;
+          b.hidden = false;
+          var form = b.closest('.p-body, .product, dialog').querySelector('form.gs[data-item="' + it.id + '"]');
+          b.addEventListener('click', function () {
+            if (!form.childNodes.length) build(form, it);
+            form.hidden = !form.hidden;
+            if (!form.hidden) form.querySelector('input').focus();
           });
         });
       }).catch(function () {});
