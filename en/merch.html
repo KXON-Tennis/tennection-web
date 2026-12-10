@@ -397,7 +397,7 @@
   </article>
   <script>
     var ANON = 'sb_publishable_-M3m33CyJIROw7mP2x0Sxg_pPErO_oc', COUNT = '{n} signed up so far';
-    var GS = {"name": "Name", "email": "Email (we'll tell you when payment opens)", "region": "Where you are", "regions": [["TW", "Taiwan"], ["HK", "Hong Kong"], ["OT", "Elsewhere"]], "color": "Colour", "size": "Size", "qty": "Qty", "add": "+ Add another colour / size", "note": "Note (optional)", "send": "Sign up", "hint": "Already have the app? Sign up there instead — no need to do both. Signing up is free. When payment opens we'll email you; cards work from Hong Kong and elsewhere too. You decide then.", "ok": "You're signed up! We'll email {email} when payment opens. Sending again with the same email updates it.", "err": "Didn't go through: ", "errs": {"bad_email": "Check the email address", "bad_name": "Please add your name", "merch_limit_reached": "Up to 20 pieces per person", "merch_unavailable": "This item isn't open for sign-ups right now"}, "lang": "en"};
+    var GS = {"name": "Name", "email": "Email (we'll tell you when payment opens)", "region": "Where you are", "regions": [["TW", "Taiwan"], ["HK", "Hong Kong"], ["OT", "Elsewhere"]], "color": "Colour", "size": "Size", "qty": "Qty", "add": "+ Add another colour / size", "note": "Note (optional)", "send": "Sign up", "hint": "Already have the app? Sign up there instead — no need to do both. Signing up is free. When payment opens we'll email you; cards work from Hong Kong and elsewhere too. You decide then.", "ok": "You're signed up! We'll email {email} when payment opens. Sending again with the same email updates it.", "err": "Didn't go through: ", "errs": {"bad_email": "Check the email address", "bad_name": "Please add your name", "merch_limit_reached": "Up to 20 pieces per person", "merch_unavailable": "This item isn't open for sign-ups right now", "no_qty": "Add at least one"}, "lang": "en"};
     (function () {
       function dlg(id) { var d = id && document.getElementById(id); return d && d.tagName === 'DIALOG' ? d : null; }
       function open(id) {
@@ -462,9 +462,16 @@
         return row;
       }
       function build(form, it) {
-        var lines = el('div', { 'class': 'gs-lines' }, [line(it)]);
+        // 單一尺寸的（毛帽、娃娃、鑰匙圈）：每個顏色一列直接填件數，不用「再加一個」（Kayson 12-10）。
+        var oneSize = it.sizes.length === 1;
+        var lines = el('div', { 'class': 'gs-lines' }, oneSize ? it.colors.map(function (c) {
+          var q = el('input', { type: 'number', min: '0', max: '20', value: it.colors.length === 1 ? '1' : '0', 'aria-label': GS.qty, name: 'qty' });
+          var hid = el('input', { type: 'hidden', name: 'color', value: c });
+          return el('div', { 'class': 'gs-line nosize' }, [el('span', { text: cname(it, c), style: 'align-self:center' }), hid, q]);
+        }) : [line(it)]);
         var add = el('button', { type: 'button', 'class': 'gs-add', text: GS.add });
         add.addEventListener('click', function () { lines.appendChild(line(it)); });
+        if (oneSize) add.hidden = true;
         var region = el('select', { name: 'region' }, GS.regions.map(function (r) { return el('option', { value: r[0], text: r[1] }); }));
         var msg = el('p', { 'class': 'gs-msg', 'aria-live': 'polite' });
         var send = el('button', { type: 'submit', 'class': 'cta', text: GS.send });
@@ -486,6 +493,8 @@
                        size: r.querySelector('[name=size]') ? r.querySelector('[name=size]').value : it.sizes[0],
                        quantity: parseInt(r.querySelector('[name=qty]').value, 10) || 0 });
           });
+          ls = ls.filter(function (l) { return l.quantity > 0; });
+          if (!ls.length) { msg.className = 'gs-msg err'; msg.textContent = GS.err + GS.errs.no_qty; return; }
           send.disabled = true; msg.className = 'gs-msg'; msg.textContent = '';
           rpc('public_merch_signup', { p_item_id: it.id, p_name: f.name.value, p_email: f.email.value,
             p_region: f.region.value, p_lines: ls, p_note: f.note.value, p_lang: GS.lang })

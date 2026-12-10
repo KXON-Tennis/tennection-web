@@ -117,7 +117,7 @@ T = {
   gs_name='名字', gs_email='Email（開放付款時通知你）', gs_region='地區', gs_regions=[('TW','台灣'),('HK','香港'),('OT','其他')],
   gs_color='顏色', gs_size='尺寸', gs_qty='件數', gs_add='＋ 再加一個顏色／尺寸', gs_note='備註（選填）', gs_send='送出登記',
   gs_hint='有 App 的話請在 App 登記就好，不用兩邊都登記。登記不用付錢。開放付款時會寄信給你，香港與其他地區也能刷卡付款，到時候再決定要不要買。',
-  gs_ok='登記好了！開放付款時會寄信到 {email}。同一個 Email 再送一次就是修改。', gs_err='沒送出去：', gs_errs={'bad_email':'Email 格式不對','bad_name':'請填名字','merch_limit_reached':'一個人最多 20 件','merch_unavailable':'這個品項目前沒有開放登記'},
+  gs_ok='登記好了！開放付款時會寄信到 {email}。同一個 Email 再送一次就是修改。', gs_err='沒送出去：', gs_errs={'bad_email':'Email 格式不對','bad_name':'請填名字','merch_limit_reached':'一個人最多 20 件','merch_unavailable':'這個品項目前沒有開放登記','no_qty':'至少填一件'},
   sizes='尺寸表（cm）', size='尺寸', chest='胸寬', length='衣長',
   color='顏色',
   how_h='怎麼換、怎麼登記',
@@ -139,7 +139,7 @@ T = {
   gs_name='Name', gs_email='Email (we\'ll tell you when payment opens)', gs_region='Where you are', gs_regions=[('TW','Taiwan'),('HK','Hong Kong'),('OT','Elsewhere')],
   gs_color='Colour', gs_size='Size', gs_qty='Qty', gs_add='+ Add another colour / size', gs_note='Note (optional)', gs_send='Sign up',
   gs_hint='Already have the app? Sign up there instead — no need to do both. Signing up is free. When payment opens we\'ll email you; cards work from Hong Kong and elsewhere too. You decide then.',
-  gs_ok='You\'re signed up! We\'ll email {email} when payment opens. Sending again with the same email updates it.', gs_err='Didn\'t go through: ', gs_errs={'bad_email':'Check the email address','bad_name':'Please add your name','merch_limit_reached':'Up to 20 pieces per person','merch_unavailable':'This item isn\'t open for sign-ups right now'},
+  gs_ok='You\'re signed up! We\'ll email {email} when payment opens. Sending again with the same email updates it.', gs_err='Didn\'t go through: ', gs_errs={'bad_email':'Check the email address','bad_name':'Please add your name','merch_limit_reached':'Up to 20 pieces per person','merch_unavailable':'This item isn\'t open for sign-ups right now','no_qty':'Add at least one'},
   sizes='Size chart (cm)', size='Size', chest='Chest width', length='Length',
   color='Colour',
   how_h='How to trade or sign up',
@@ -400,9 +400,16 @@ def article(L):
         return row;
       }}
       function build(form, it) {{
-        var lines = el('div', {{ 'class': 'gs-lines' }}, [line(it)]);
+        // 單一尺寸的（毛帽、娃娃、鑰匙圈）：每個顏色一列直接填件數，不用「再加一個」（Kayson 12-10）。
+        var oneSize = it.sizes.length === 1;
+        var lines = el('div', {{ 'class': 'gs-lines' }}, oneSize ? it.colors.map(function (c) {{
+          var q = el('input', {{ type: 'number', min: '0', max: '20', value: it.colors.length === 1 ? '1' : '0', 'aria-label': GS.qty, name: 'qty' }});
+          var hid = el('input', {{ type: 'hidden', name: 'color', value: c }});
+          return el('div', {{ 'class': 'gs-line nosize' }}, [el('span', {{ text: cname(it, c), style: 'align-self:center' }}), hid, q]);
+        }}) : [line(it)]);
         var add = el('button', {{ type: 'button', 'class': 'gs-add', text: GS.add }});
         add.addEventListener('click', function () {{ lines.appendChild(line(it)); }});
+        if (oneSize) add.hidden = true;
         var region = el('select', {{ name: 'region' }}, GS.regions.map(function (r) {{ return el('option', {{ value: r[0], text: r[1] }}); }}));
         var msg = el('p', {{ 'class': 'gs-msg', 'aria-live': 'polite' }});
         var send = el('button', {{ type: 'submit', 'class': 'cta', text: GS.send }});
@@ -424,6 +431,8 @@ def article(L):
                        size: r.querySelector('[name=size]') ? r.querySelector('[name=size]').value : it.sizes[0],
                        quantity: parseInt(r.querySelector('[name=qty]').value, 10) || 0 }});
           }});
+          ls = ls.filter(function (l) {{ return l.quantity > 0; }});
+          if (!ls.length) {{ msg.className = 'gs-msg err'; msg.textContent = GS.err + GS.errs.no_qty; return; }}
           send.disabled = true; msg.className = 'gs-msg'; msg.textContent = '';
           rpc('public_merch_signup', {{ p_item_id: it.id, p_name: f.name.value, p_email: f.email.value,
             p_region: f.region.value, p_lines: ls, p_note: f.note.value, p_lang: GS.lang }})
