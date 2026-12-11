@@ -117,13 +117,15 @@ T = {
   gs_name='名字', gs_email='Email（開放付款時通知你）', gs_region='地區', gs_regions=[('TW','台灣'),('HK','香港'),('OT','其他')],
   gs_color='顏色', gs_size='尺寸', gs_qty='件數', gs_add='＋ 再加一個顏色／尺寸', gs_note='備註（選填）', gs_send='送出登記',
   gs_hint='有 App 的話請在 App 登記就好，不用兩邊都登記。登記不用付錢。開放付款時會寄信給你，香港與其他地區也能刷卡付款，到時候再決定要不要買。',
+  gs_hints={'tee_dryfit':'有 App 的話請在 App 登記就好（可用堅果折抵），不用兩邊都登記。第一批預購：登記後我們會把付款連結寄到你的 Email，12/18（五）前付款就完成，截止後統一生產。'},
+  gs_oks={'tee_dryfit':'登記好了！付款連結會寄到 {email}，12/18（五）前付款就完成。同一個 Email 再送一次就是修改。'},
   gs_ok='登記好了！開放付款時會寄信到 {email}。同一個 Email 再送一次就是修改。', gs_err='沒送出去：', gs_errs={'bad_email':'Email 格式不對','bad_name':'請填名字','merch_limit_reached':'一個人最多 20 件','merch_unavailable':'這個品項目前沒有開放登記','no_qty':'至少填一件'},
   sizes='尺寸表（cm）', size='尺寸', chest='胸寬', length='衣長',
   color='顏色',
   how_h='怎麼換、怎麼登記',
   how=['打開 App：<b>我的堅果 → 堅果用途 → Tennis Nut 周邊</b>。',
        '貼紙直接用堅果換，填地址就寄出。',
-       '排汗衫、吊飾先登記想要幾件，不用付錢。數量夠了才打樣、開放預購，開賣時通知你，到時候再決定要不要買。',
+       '排汗衫第一批預購中：在 App 登記顏色、尺寸和件數，付款連結會傳到「與開發者的對話」，12/18（五）前付款就完成（可用堅果折抵）。吊飾、娃娃先登記想要幾件，不用付錢，數量夠了才開放預購。',
        '沒有 App 也能登記：打開商品，按「沒有 App？用 Email 登記」，填名字、Email 和想要的顏色尺寸。香港與其他地區的球友也可以。開放付款時寄信通知你。'],
   as_aria='從 App Store 下載 Tennis Nut', as_alt='從 App Store 下載',
   gp_aria='在 Google Play 下載 Tennis Nut', gp_alt='在 Google Play 下載',
@@ -139,13 +141,15 @@ T = {
   gs_name='Name', gs_email='Email (we\'ll tell you when payment opens)', gs_region='Where you are', gs_regions=[('TW','Taiwan'),('HK','Hong Kong'),('OT','Elsewhere')],
   gs_color='Colour', gs_size='Size', gs_qty='Qty', gs_add='+ Add another colour / size', gs_note='Note (optional)', gs_send='Sign up',
   gs_hint='Already have the app? Sign up there instead — no need to do both. Signing up is free. When payment opens we\'ll email you; cards work from Hong Kong and elsewhere too. You decide then.',
+  gs_hints={'tee_dryfit':'Already have the app? Sign up there instead (you can use nuts for money off) — no need to do both. First-batch pre-order: we\'ll email your payment link after you sign up; pay by Fri 12/18 and you\'re done. Production starts after the deadline.'},
+  gs_oks={'tee_dryfit':'You\'re signed up! We\'ll email your payment link to {email}; pay by Fri 12/18. Sending again with the same email updates it.'},
   gs_ok='You\'re signed up! We\'ll email {email} when payment opens. Sending again with the same email updates it.', gs_err='Didn\'t go through: ', gs_errs={'bad_email':'Check the email address','bad_name':'Please add your name','merch_limit_reached':'Up to 20 pieces per person','merch_unavailable':'This item isn\'t open for sign-ups right now','no_qty':'Add at least one'},
   sizes='Size chart (cm)', size='Size', chest='Chest width', length='Length',
   color='Colour',
   how_h='How to trade or sign up',
   how=['Open the app: <b>My nuts → What nuts are for → Tennis Nut merch</b>.',
        'Stickers: trade nuts, add your address, and we mail it.',
-       'Tee and keychain: sign up for how many you want. It\'s free. Once enough people sign up we make samples and open pre-orders, let you know, and you decide then.',
+       'Tee: first-batch pre-orders are open. Sign up in the app with colours, sizes and quantities; your payment link arrives in Chat with the developer. Pay by Fri 12/18 (nuts can take money off). Keychain and plush: sign up for how many you want, free; pre-orders open once enough people sign up.',
        'No app? Open an item and tap <b>No app? Sign up with email</b> — add your name, email and the colour and size you want. Players in Hong Kong and elsewhere are welcome. We\'ll email you when payment opens.'],
   as_aria='Download Tennis Nut on the App Store', as_alt='Download on the App Store',
   gp_aria='Get Tennis Nut on Google Play', gp_alt='Get it on Google Play',
@@ -265,8 +269,8 @@ def product(p, L):
 
 def gs_json(t, L):
     keys = dict(name='gs_name', email='gs_email', region='gs_region', regions='gs_regions', color='gs_color',
-                size='gs_size', qty='gs_qty', add='gs_add', note='gs_note', send='gs_send', hint='gs_hint',
-                ok='gs_ok', err='gs_err', errs='gs_errs')
+                size='gs_size', qty='gs_qty', add='gs_add', note='gs_note', send='gs_send', hint='gs_hint', hints='gs_hints',
+                ok='gs_ok', oks='gs_oks', err='gs_err', errs='gs_errs')
     d = {k: t[v] for k, v in keys.items()}
     d['lang'] = 'zh' if L == 'zh' else 'en'
     return json.dumps(d, ensure_ascii=False).replace('{', '{{').replace('}', '}}') if False else json.dumps(d, ensure_ascii=False)
@@ -414,7 +418,7 @@ def article(L):
         var msg = el('p', {{ 'class': 'gs-msg', 'aria-live': 'polite' }});
         var send = el('button', {{ type: 'submit', 'class': 'cta', text: GS.send }});
         [
-          el('p', {{ 'class': 'gs-hint', text: GS.hint }}),
+          el('p', {{ 'class': 'gs-hint', text: (GS.hints || {{}})[it.id] || GS.hint }}),
           el('label', {{}}, [document.createTextNode(GS.name), el('input', {{ name: 'name', required: '', maxlength: '50', autocomplete: 'name' }})]),
           el('label', {{}}, [document.createTextNode(GS.email), el('input', {{ name: 'email', type: 'email', required: '', maxlength: '120', autocomplete: 'email' }})]),
           el('label', {{}}, [document.createTextNode(GS.region), region]),
@@ -439,7 +443,7 @@ def article(L):
             .then(function (r) {{ return r.ok ? null : r.json().then(function (j) {{ return (j && j.message) || 'error'; }}); }})
             .then(function (err) {{
               send.disabled = false;
-              if (!err) {{ msg.className = 'gs-msg ok'; msg.textContent = GS.ok.replace('{{email}}', f.email.value.trim()); return; }}
+              if (!err) {{ msg.className = 'gs-msg ok'; msg.textContent = ((GS.oks || {{}})[form.dataset.item] || GS.ok).replace('{{email}}', f.email.value.trim()); return; }}
               var k = Object.keys(GS.errs).filter(function (k) {{ return err.indexOf(k) >= 0; }})[0];
               msg.className = 'gs-msg err'; msg.textContent = GS.err + (k ? GS.errs[k] : err);
             }})

@@ -382,7 +382,7 @@
       <ol>
         <li>打開 App：<b>我的堅果 → 堅果用途 → Tennis Nut 周邊</b>。</li>
         <li>貼紙直接用堅果換，填地址就寄出。</li>
-        <li>排汗衫、吊飾先登記想要幾件，不用付錢。數量夠了才打樣、開放預購，開賣時通知你，到時候再決定要不要買。</li>
+        <li>排汗衫第一批預購中：在 App 登記顏色、尺寸和件數，付款連結會傳到「與開發者的對話」，12/18（五）前付款就完成（可用堅果折抵）。吊飾、娃娃先登記想要幾件，不用付錢，數量夠了才開放預購。</li>
         <li>沒有 App 也能登記：打開商品，按「沒有 App？用 Email 登記」，填名字、Email 和想要的顏色尺寸。香港與其他地區的球友也可以。開放付款時寄信通知你。</li>
       </ol>
       <p class="as-badge-wrap">
@@ -397,7 +397,7 @@
   </article>
   <script>
     var ANON = 'sb_publishable_-M3m33CyJIROw7mP2x0Sxg_pPErO_oc', COUNT = '已有 {n} 人登記';
-    var GS = {"name": "名字", "email": "Email（開放付款時通知你）", "region": "地區", "regions": [["TW", "台灣"], ["HK", "香港"], ["OT", "其他"]], "color": "顏色", "size": "尺寸", "qty": "件數", "add": "＋ 再加一個顏色／尺寸", "note": "備註（選填）", "send": "送出登記", "hint": "有 App 的話請在 App 登記就好，不用兩邊都登記。登記不用付錢。開放付款時會寄信給你，香港與其他地區也能刷卡付款，到時候再決定要不要買。", "ok": "登記好了！開放付款時會寄信到 {email}。同一個 Email 再送一次就是修改。", "err": "沒送出去：", "errs": {"bad_email": "Email 格式不對", "bad_name": "請填名字", "merch_limit_reached": "一個人最多 20 件", "merch_unavailable": "這個品項目前沒有開放登記", "no_qty": "至少填一件"}, "lang": "zh"};
+    var GS = {"name": "名字", "email": "Email（開放付款時通知你）", "region": "地區", "regions": [["TW", "台灣"], ["HK", "香港"], ["OT", "其他"]], "color": "顏色", "size": "尺寸", "qty": "件數", "add": "＋ 再加一個顏色／尺寸", "note": "備註（選填）", "send": "送出登記", "hint": "有 App 的話請在 App 登記就好，不用兩邊都登記。登記不用付錢。開放付款時會寄信給你，香港與其他地區也能刷卡付款，到時候再決定要不要買。", "hints": {"tee_dryfit": "有 App 的話請在 App 登記就好（可用堅果折抵），不用兩邊都登記。第一批預購：登記後我們會把付款連結寄到你的 Email，12/18（五）前付款就完成，截止後統一生產。"}, "ok": "登記好了！開放付款時會寄信到 {email}。同一個 Email 再送一次就是修改。", "oks": {"tee_dryfit": "登記好了！付款連結會寄到 {email}，12/18（五）前付款就完成。同一個 Email 再送一次就是修改。"}, "err": "沒送出去：", "errs": {"bad_email": "Email 格式不對", "bad_name": "請填名字", "merch_limit_reached": "一個人最多 20 件", "merch_unavailable": "這個品項目前沒有開放登記", "no_qty": "至少填一件"}, "lang": "zh"};
     (function () {
       function dlg(id) { var d = id && document.getElementById(id); return d && d.tagName === 'DIALOG' ? d : null; }
       function open(id) {
@@ -476,7 +476,7 @@
         var msg = el('p', { 'class': 'gs-msg', 'aria-live': 'polite' });
         var send = el('button', { type: 'submit', 'class': 'cta', text: GS.send });
         [
-          el('p', { 'class': 'gs-hint', text: GS.hint }),
+          el('p', { 'class': 'gs-hint', text: (GS.hints || {})[it.id] || GS.hint }),
           el('label', {}, [document.createTextNode(GS.name), el('input', { name: 'name', required: '', maxlength: '50', autocomplete: 'name' })]),
           el('label', {}, [document.createTextNode(GS.email), el('input', { name: 'email', type: 'email', required: '', maxlength: '120', autocomplete: 'email' })]),
           el('label', {}, [document.createTextNode(GS.region), region]),
@@ -501,7 +501,7 @@
             .then(function (r) { return r.ok ? null : r.json().then(function (j) { return (j && j.message) || 'error'; }); })
             .then(function (err) {
               send.disabled = false;
-              if (!err) { msg.className = 'gs-msg ok'; msg.textContent = GS.ok.replace('{email}', f.email.value.trim()); return; }
+              if (!err) { msg.className = 'gs-msg ok'; msg.textContent = ((GS.oks || {})[form.dataset.item] || GS.ok).replace('{email}', f.email.value.trim()); return; }
               var k = Object.keys(GS.errs).filter(function (k) { return err.indexOf(k) >= 0; })[0];
               msg.className = 'gs-msg err'; msg.textContent = GS.err + (k ? GS.errs[k] : err);
             })

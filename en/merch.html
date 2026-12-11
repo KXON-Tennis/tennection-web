@@ -382,7 +382,7 @@
       <ol>
         <li>Open the app: <b>My nuts → What nuts are for → Tennis Nut merch</b>.</li>
         <li>Stickers: trade nuts, add your address, and we mail it.</li>
-        <li>Tee and keychain: sign up for how many you want. It's free. Once enough people sign up we make samples and open pre-orders, let you know, and you decide then.</li>
+        <li>Tee: first-batch pre-orders are open. Sign up in the app with colours, sizes and quantities; your payment link arrives in Chat with the developer. Pay by Fri 12/18 (nuts can take money off). Keychain and plush: sign up for how many you want, free; pre-orders open once enough people sign up.</li>
         <li>No app? Open an item and tap <b>No app? Sign up with email</b> — add your name, email and the colour and size you want. Players in Hong Kong and elsewhere are welcome. We'll email you when payment opens.</li>
       </ol>
       <p class="as-badge-wrap">
@@ -397,7 +397,7 @@
   </article>
   <script>
     var ANON = 'sb_publishable_-M3m33CyJIROw7mP2x0Sxg_pPErO_oc', COUNT = '{n} signed up so far';
-    var GS = {"name": "Name", "email": "Email (we'll tell you when payment opens)", "region": "Where you are", "regions": [["TW", "Taiwan"], ["HK", "Hong Kong"], ["OT", "Elsewhere"]], "color": "Colour", "size": "Size", "qty": "Qty", "add": "+ Add another colour / size", "note": "Note (optional)", "send": "Sign up", "hint": "Already have the app? Sign up there instead — no need to do both. Signing up is free. When payment opens we'll email you; cards work from Hong Kong and elsewhere too. You decide then.", "ok": "You're signed up! We'll email {email} when payment opens. Sending again with the same email updates it.", "err": "Didn't go through: ", "errs": {"bad_email": "Check the email address", "bad_name": "Please add your name", "merch_limit_reached": "Up to 20 pieces per person", "merch_unavailable": "This item isn't open for sign-ups right now", "no_qty": "Add at least one"}, "lang": "en"};
+    var GS = {"name": "Name", "email": "Email (we'll tell you when payment opens)", "region": "Where you are", "regions": [["TW", "Taiwan"], ["HK", "Hong Kong"], ["OT", "Elsewhere"]], "color": "Colour", "size": "Size", "qty": "Qty", "add": "+ Add another colour / size", "note": "Note (optional)", "send": "Sign up", "hint": "Already have the app? Sign up there instead — no need to do both. Signing up is free. When payment opens we'll email you; cards work from Hong Kong and elsewhere too. You decide then.", "hints": {"tee_dryfit": "Already have the app? Sign up there instead (you can use nuts for money off) — no need to do both. First-batch pre-order: we'll email your payment link after you sign up; pay by Fri 12/18 and you're done. Production starts after the deadline."}, "ok": "You're signed up! We'll email {email} when payment opens. Sending again with the same email updates it.", "oks": {"tee_dryfit": "You're signed up! We'll email your payment link to {email}; pay by Fri 12/18. Sending again with the same email updates it."}, "err": "Didn't go through: ", "errs": {"bad_email": "Check the email address", "bad_name": "Please add your name", "merch_limit_reached": "Up to 20 pieces per person", "merch_unavailable": "This item isn't open for sign-ups right now", "no_qty": "Add at least one"}, "lang": "en"};
     (function () {
       function dlg(id) { var d = id && document.getElementById(id); return d && d.tagName === 'DIALOG' ? d : null; }
       function open(id) {
@@ -476,7 +476,7 @@
         var msg = el('p', { 'class': 'gs-msg', 'aria-live': 'polite' });
         var send = el('button', { type: 'submit', 'class': 'cta', text: GS.send });
         [
-          el('p', { 'class': 'gs-hint', text: GS.hint }),
+          el('p', { 'class': 'gs-hint', text: (GS.hints || {})[it.id] || GS.hint }),
           el('label', {}, [document.createTextNode(GS.name), el('input', { name: 'name', required: '', maxlength: '50', autocomplete: 'name' })]),
           el('label', {}, [document.createTextNode(GS.email), el('input', { name: 'email', type: 'email', required: '', maxlength: '120', autocomplete: 'email' })]),
           el('label', {}, [document.createTextNode(GS.region), region]),
@@ -501,7 +501,7 @@
             .then(function (r) { return r.ok ? null : r.json().then(function (j) { return (j && j.message) || 'error'; }); })
             .then(function (err) {
               send.disabled = false;
-              if (!err) { msg.className = 'gs-msg ok'; msg.textContent = GS.ok.replace('{email}', f.email.value.trim()); return; }
+              if (!err) { msg.className = 'gs-msg ok'; msg.textContent = ((GS.oks || {})[form.dataset.item] || GS.ok).replace('{email}', f.email.value.trim()); return; }
               var k = Object.keys(GS.errs).filter(function (k) { return err.indexOf(k) >= 0; })[0];
               msg.className = 'gs-msg err'; msg.textContent = GS.err + (k ? GS.errs[k] : err);
             })
