@@ -153,7 +153,7 @@ T = {
  ),
 }
 
-SIZES = [('XS',43,60),('S',46,64),('M',50,68),('L',53,70),('XL',56,72),('2XL',60,76),('3XL',64,80),('5XL',72,84)]
+SIZES = [('XS',46.5,64),('S',49.5,67),('M',52,69.5),('L',54.5,72),('XL',56.5,75),('2L',59,78),('3L',61.5,79.5),('4L',64.5,81)]  # 12-11 同 merch_planned.size_chart
 
 PRODUCTS = [
  dict(id='stickers', live=True, card_contain=True, ratio='835 / 900', render=False,
@@ -165,12 +165,12 @@ PRODUCTS = [
              'en':[('Designs','Green and white, each limited'),('Nuts','Only nuts earned by playing and reporting; not the welcome bonus'),('Shipping','Taiwan addresses')]}),
  dict(id='tee', planned='tee_dryfit', live=False, ratio='3 / 2', render=True,
       name={'zh':'Tennis Nut 涼感排汗衫','en':'Tennis Nut dry-fit tee'},
-      price={'zh':'NT$690<small>預估</small>','en':'NT$690<small>est.</small>'},
-      deal={'zh':'用 300 顆堅果折 NT$100，實付 NT$590','en':'300 nuts take NT$100 off: you pay NT$590'},
-      imgs=[('tee_dryfit_white.jpg',{'zh':'白','en':'White'}),('tee_dryfit_emerald.jpg',{'zh':'翡翠綠','en':'Emerald'}),
+      price={'zh':'NT$790<small>第一批預購</small>','en':'NT$790<small>first batch pre-order</small>'},
+      deal={'zh':'App 用 300 顆堅果折 NT$100，實付 NT$690','en':'In the app, 300 nuts take NT$100 off: you pay NT$690'},
+      imgs=[('tee_dryfit_white.jpg',{'zh':'白','en':'White'}),
             ('tee_dryfit_dark_green.jpg',{'zh':'墨綠','en':'Dark green'}),('tee_dryfit_black.jpg',{'zh':'黑','en':'Black'})],
-      specs={'zh':[('布料','涼感排汗布，短袖'),('版型','男女共版 XS–5XL'),('印刷','左胸小 t 標誌；背領一行 YOUR TENNIS LIFE, CONNECTED.'),('開做','每個顏色登記滿 15 件')],
-             'en':[('Fabric','Cooling dry-fit, short sleeve'),('Fit','Unisex, XS–5XL'),('Print','Small t logo on the left chest; YOUR TENNIS LIFE, CONNECTED. across the back collar'),('Made when','A colour reaches 15 sign-ups')]},
+      specs={'zh':[('布料','涼感排汗布，短袖'),('版型','男女共版 XS–4L'),('印刷','左胸小 t 標誌；背領一行 YOUR TENNIS LIFE, CONNECTED.'),('預購','第一批登記和付款到 12/18（五），截止後統一生產'),('寄送','配送 80、特定球場面交免運')],
+             'en':[('Fabric','Cooling dry-fit, short sleeve'),('Fit','Unisex, XS–4L'),('Print','Small t logo on the left chest; YOUR TENNIS LIFE, CONNECTED. across the back collar'),('Pre-order','First batch: sign up and pay by Fri 12/18; made after the deadline'),('Shipping','Delivery NT$80 in Taiwan; free pickup at selected courts')]},
       sizes=True),
  dict(id='keychain', planned='keychain_pvc', live=False, ratio='1 / 1', render=True,
       name={'zh':'Tennis Nut 軟膠吊飾','en':'Tennis Nut soft keychain'},
