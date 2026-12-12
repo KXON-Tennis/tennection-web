@@ -167,6 +167,26 @@ PRODUCTS = [
       imgs=[('sticker_t_teal.jpg',{'zh':'綠','en':'Green'}),('sticker_t_white.jpg',{'zh':'白','en':'White'})],
       specs={'zh':[('款式','綠、白兩款，各自限量'),('堅果','打球、回報賺的才算，註冊禮不算'),('寄送','台灣地址')],
              'en':[('Designs','Green and white, each limited'),('Nuts','Only nuts earned by playing and reporting; not the welcome bonus'),('Shipping','Taiwan addresses')]}),
+ # Nutty LINE 貼圖（12-12 上架）：Kayson 自己畫的，在 LINE 貼圖小舖賣，不走堅果兌換。
+ # 貼圖上的字是中文，只出中文頁（首頁底部連結也只放中文）。
+ dict(id='line-daily', live=True, langs=('zh',), ratio='4 / 3', render=False,
+      name={'zh':'Nutty LINE 貼圖・網球日常'}, card_name={'zh':'Nutty 貼圖・網球日常'},
+      status={'zh':'LINE 販售中'}, thumbs_label={'zh':'預覽'},
+      price={'zh':'NT$42<small>一套 24 張</small>'},
+      deal={'zh':'收到、謝謝、約球嗎、缺一位、搶到場、誰帶球…不打網球也用得到'},
+      imgs=[('line_sticker_daily.jpg',{'zh':'精選'}),('line_sticker_daily_all.jpg',{'zh':'全部 24 張'})],
+      specs={'zh':[('內容','24 張靜態貼圖，主角是 Tennis Nut 的 Nutty'),('購買','LINE 貼圖小舖，買了在 LINE 聊天就能用'),('App 裡','Tennis Nut 的聊天也有 Nutty 貼圖，用堅果解鎖')]},
+      buy=('https://line.me/S/sticker/38659537', {'zh':'在 LINE 貼圖小舖看'})),
+ # Nutty LINE 貼圖（12-12 上架）：Kayson 自己畫的，在 LINE 貼圖小舖賣，不走堅果兌換。
+ # 貼圖上的字是中文，只出中文頁（首頁底部連結也只放中文）。
+ dict(id='line-quotes', live=True, langs=('zh',), ratio='4 / 3', render=False,
+      name={'zh':'Nutty LINE 貼圖・網球語錄'}, card_name={'zh':'Nutty 貼圖・網球語錄'},
+      status={'zh':'LINE 販售中'}, thumbs_label={'zh':'預覽'},
+      price={'zh':'NT$42<small>一套 24 張</small>'},
+      deal={'zh':'玻璃人、聲波攻擊、單反必須繼續存在、想抽爆對面…打球的都懂'},
+      imgs=[('line_sticker_quotes.jpg',{'zh':'精選'}),('line_sticker_quotes_all.jpg',{'zh':'全部 24 張'})],
+      specs={'zh':[('內容','24 張靜態貼圖，主角是 Tennis Nut 的 Nutty'),('購買','LINE 貼圖小舖，買了在 LINE 聊天就能用'),('App 裡','Tennis Nut 的聊天也有 Nutty 貼圖，用堅果解鎖')]},
+      buy=('https://line.me/S/sticker/38659585', {'zh':'在 LINE 貼圖小舖看'})),
  dict(id='tee', planned='tee_dryfit', live=False, ratio='3 / 2', render=True,
       name={'zh':'Tennis Nut 涼感排汗衫','en':'Tennis Nut dry-fit tee'},
       price={'zh':'NT$790<small>第一批預購</small>','en':'NT$790<small>first batch pre-order</small>'},
@@ -230,7 +250,7 @@ def product(p, L):
     out = [f'    <div class="product">', '      <div class="gallery">',
            f'        <img class="gallery-main" src="/merch/{first}" alt="{p["name"][L]}{"：" if L=="zh" else " – "}{cap0[L]}{suffix}" style="aspect-ratio:{p["ratio"]}" />']
     if len(p['imgs']) > 1:
-        out.append(f'        <div class="thumbs" role="group" aria-label="{t["color"]}">')
+        out.append(f'        <div class="thumbs" role="group" aria-label="{p.get("thumbs_label", {}).get(L) or t["color"]}">')
         for i, (f, c) in enumerate(p['imgs']):
             out.append(f'          <button type="button" aria-pressed="{"true" if i==0 else "false"}" data-src="/merch/{f}" data-alt="{p["name"][L]}{"：" if L=="zh" else " – "}{c[L]}{suffix}" title="{c[L]}"><img src="/merch/{f}" alt="{c[L]}" loading="lazy" /></button>')
         out.append('        </div>')
@@ -255,7 +275,9 @@ def product(p, L):
         for s, c, l in SIZES:
             out.append(f'          <tr><td>{s}</td><td>{c}</td><td>{l}</td></tr>')
         out.append('        </table></details>')
-    if p['live'] or not p.get('planned'):
+    if p.get('buy'):
+        out.append(f'        <a class="cta" href="{p["buy"][0]}" target="_blank" rel="noopener">{p["buy"][1][L]}</a>')
+    elif p['live'] or not p.get('planned'):
         out.append(f'        <a class="cta" href="#app">{t["cta_live"] if p["live"] else t["cta_signup"]}</a>')
     else:
         # 周邊不走 LINE（12-10）：App 使用者在 App 登記，其他人（含香港）在這裡用 Email 登記。
@@ -279,6 +301,8 @@ def count_el(p, cls):
     return f'<p class="{cls}" data-count="{p["planned"]}" hidden></p>' if p.get('planned') else ''
 
 def status_label(p, t):
+    if p.get('status'):
+        return p['status']['zh' if t is T['zh'] else 'en']
     return t['live'] if p['live'] else t['funding'] if p.get('funding') else t['signup']
 
 def card(p, L):
@@ -296,7 +320,7 @@ def card(p, L):
     return (f'      <a class="card" href="#{p["id"]}" data-open="{p["id"]}">\n'
             f'        <img class="c-img{fit}" src="/merch/{f}" alt="" loading="lazy"{pos} />\n'
             f'        <div class="c-body">\n'
-            f'          <h2 class="c-name">{p["name"][L]}</h2>\n'
+            f'          <h2 class="c-name">{p.get("card_name", p["name"])[L]}</h2>\n'
             f'          <span class="status{" live" if p["live"] else ""}">{status_label(p, t)}</span>\n'
             f'          {price}{deal}{count_el(p, "c-count")}\n'
             f'        </div>\n'
@@ -318,9 +342,9 @@ def article(L):
     <img class="merch-hero" src="/merch/collection_court_wide.jpg" alt="{t["hero_alt"]}" />
 
     <div class="grid">
-{chr(10).join(card(p, L) for p in PRODUCTS)}
+{chr(10).join(card(p, L) for p in PRODUCTS if L in p.get('langs', (L,)))}
     </div>
-{chr(10).join(dialog(p, L) for p in PRODUCTS)}
+{chr(10).join(dialog(p, L) for p in PRODUCTS if L in p.get('langs', (L,)))}
 
     <section class="how" id="app">
       <h2>{t["how_h"]}</h2>
