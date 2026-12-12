@@ -111,7 +111,7 @@ T = {
   h1='Tennis Nut 周邊',
   lede='Tennis Nut 的堅果，能在球場打球、回報球場資訊獲得，除了用於專家諮詢。現在這些堅果可以換實體的東西，寄到你家。',
   hero_alt='Tennis Nut 周邊平放在藍色球場上：外套、排汗衫、毛帽、娃娃吊飾、鑰匙圈與貼紙',
-  live='開放兌換', signup='開放登記', funding='募資籌備中', count='已有 {n} 人登記', tbd='售價打樣後公布', nuts_ok='可用堅果折抵', close='關閉',
+  live='開放兌換', signup='開放登記', funding='募資籌備中', count='已有 {n} 人登記', goal='已登記 {n} 隻・滿 {g} 隻開做', tbd='售價打樣後公布', nuts_ok='可用堅果折抵', close='關閉',
   render='設計圖，打樣後會換成實拍。',
   cta_live='到 App 兌換', cta_signup='用 App 登記', cta_guest='沒有 App？用 Email 登記',
   gs_name='名字', gs_email='Email（開放付款時通知你）', gs_region='地區', gs_regions=[('TW','台灣'),('HK','香港'),('OT','其他')],
@@ -135,7 +135,7 @@ T = {
   h1='Tennis Nut merch',
   lede='You earn nuts in Tennis Nut by playing at courts and reporting court info, and they already go toward expert consultations. Now they also get you real things, mailed to you.',
   hero_alt='Tennis Nut merch laid out on a blue court: jacket, tees, beanies, plush charm, keychain and stickers',
-  live='Available now', signup='Open for sign-ups', funding='Crowdfunding in prep', count='{n} signed up so far', tbd='Price after sampling', nuts_ok='Nuts can take money off', close='Close',
+  live='Available now', signup='Open for sign-ups', funding='Crowdfunding in prep', count='{n} signed up so far', goal='{n} of {g} signed up — made at {g}', tbd='Price after sampling', nuts_ok='Nuts can take money off', close='Close',
   render='Design renders. We\'ll swap in photos once samples are made.',
   cta_live='Trade in the app', cta_signup='Sign up in the app', cta_guest='No app? Sign up with email',
   gs_name='Name', gs_email='Email (we\'ll tell you when payment opens)', gs_region='Where you are', gs_regions=[('TW','Taiwan'),('HK','Hong Kong'),('OT','Elsewhere')],
@@ -196,6 +196,19 @@ PRODUCTS = [
       specs={'zh':[('布料','涼感排汗布，短袖'),('版型','男女共版 XS–4L'),('印刷','左胸小 t 標誌；背領一行 YOUR TENNIS LIFE, CONNECTED.'),('預購','第一批登記和付款到 12/18（五），截止後統一生產'),('寄送','台灣配送 80 元')],
              'en':[('Fabric','Cooling dry-fit, short sleeve'),('Fit','Unisex, XS–4L'),('Print','Small t logo on the left chest; YOUR TENNIS LIFE, CONNECTED. across the back collar'),('Pre-order','First batch: sign up and pay by Fri 12/18; made after the deadline'),('Shipping','Delivery in Taiwan NT$80')]},
       sizes=True),
+ dict(id='acorn', planned='plush_acorn', live=False, goal=40, card_pos='25% 60%', ratio='3 / 2', render=True,
+      name={'zh':'Tennis Nut 網球橡果娃娃吊飾','en':'Tennis Nut acorn tennis-ball plush charm'},
+      price={'zh':'NT$890<small>預估</small>','en':'NT$890<small>est.</small>'},
+      deal={'zh':'用 300 顆堅果折 NT$100，實付 NT$790；最多 600 顆折 NT$200，實付 NT$690','en':'300 nuts take NT$100 off (you pay NT$790); up to 600 nuts take NT$200 off (you pay NT$690)'},
+      desc={'zh':['把喜歡網球的日常，變成可以帶著走的小夥伴。Nutty 戴著橡果帽、頂著小葉子，以坐姿毛絨玩偶呈現，搭配掛扣與透明娃包，能掛在球袋或日常包包上。',
+                  '目前規劃製作約 10～11 公分的短毛絨吊飾，使用柔軟絨料與高回彈填充，網球上的白色縫線則以立體刺繡呈現。募資將支持樣品開發與後續製作，尺寸、材質與細節會依打樣結果確認後更新。',
+                  '讓 Nutty 陪你去球場，也陪你過日常。'],
+            'en':['A little companion for your tennis days. Nutty, in an acorn cap with a tiny leaf, sits as a soft plush in a clear carry case with a clip, ready to hang on your tennis bag or everyday bag.',
+                  'We plan a 10–11 cm short-pile plush charm with soft fabric and high-rebound filling, and raised embroidery for the white seam on the ball. Crowdfunding will fund the sample and production; size, materials and details will be confirmed after sampling.',
+                  'Let Nutty come to the court with you, and everywhere else.']},
+      imgs=[('plush_acorn_clip.jpg',{'zh':'示意：單隻與透明娃包（銀色金屬扣）','en':'Mock-up: on its own and in the clear case with a silver metal clasp'})],
+      specs={'zh':[('大小','約 10～11 cm'),('材質','規劃中：短毛絨、高回彈填充、立體刺繡縫線'),('配件','銀色金屬扣、透明娃包'),('開做','登記滿 40 隻')],
+             'en':[('Size','About 10–11 cm'),('Materials','Planned: short-pile plush, high-rebound filling, raised embroidered seam'),('Comes with','Silver metal clasp and clear carry case'),('Made when','40 sign-ups')]}),
  dict(id='keychain', planned='keychain_pvc', live=False, ratio='1 / 1', render=True,
       name={'zh':'Tennis Nut 軟膠吊飾','en':'Tennis Nut soft keychain'},
       price={'zh':'NT$249<small>預估</small>','en':'NT$249<small>est.</small>'},
@@ -214,19 +227,6 @@ PRODUCTS = [
       imgs=[('jacket_white_green_matte.jpg',{'zh':'正面與背面','en':'Front and back'})],
       specs={'zh':[('設計','立領、全開拉鍊、雙側口袋'),('布料','規劃中：霧面、具彈性的機能布'),('版型','開發男女版型'),('售價','打樣確認後公布')],
              'en':[('Design','Stand collar, full zip, two side pockets'),('Fabric','Planned: matte, stretchy performance fabric'),('Fit','Men\'s and women\'s fits in development'),('Price','Announced after sampling')]}),
- dict(id='acorn', planned='plush_acorn', live=False, funding=True, card_pos='25% 60%', ratio='3 / 2', render=True,
-      name={'zh':'Tennis Nut 網球橡果娃娃吊飾','en':'Tennis Nut acorn tennis-ball plush charm'},
-      price={'zh':'NT$890<small>預估</small>','en':'NT$890<small>est.</small>'},
-      deal={'zh':'用 300 顆堅果折 NT$100，實付 NT$790；最多 600 顆折 NT$200，實付 NT$690','en':'300 nuts take NT$100 off (you pay NT$790); up to 600 nuts take NT$200 off (you pay NT$690)'},
-      desc={'zh':['把喜歡網球的日常，變成可以帶著走的小夥伴。Nutty 戴著橡果帽、頂著小葉子，以坐姿毛絨玩偶呈現，搭配掛扣與透明娃包，能掛在球袋或日常包包上。',
-                  '目前規劃製作約 10～11 公分的短毛絨吊飾，使用柔軟絨料與高回彈填充，網球上的白色縫線則以立體刺繡呈現。募資將支持樣品開發與後續製作，尺寸、材質與細節會依打樣結果確認後更新。',
-                  '讓 Nutty 陪你去球場，也陪你過日常。'],
-            'en':['A little companion for your tennis days. Nutty, in an acorn cap with a tiny leaf, sits as a soft plush in a clear carry case with a clip, ready to hang on your tennis bag or everyday bag.',
-                  'We plan a 10–11 cm short-pile plush charm with soft fabric and high-rebound filling, and raised embroidery for the white seam on the ball. Crowdfunding will fund the sample and production; size, materials and details will be confirmed after sampling.',
-                  'Let Nutty come to the court with you, and everywhere else.']},
-      imgs=[('plush_acorn_clip.jpg',{'zh':'示意：單隻與透明娃包（銀色金屬扣）','en':'Mock-up: on its own and in the clear case with a silver metal clasp'})],
-      specs={'zh':[('大小','約 10～11 cm'),('材質','規劃中：短毛絨、高回彈填充、立體刺繡縫線'),('配件','銀色金屬扣、透明娃包')],
-             'en':[('Size','About 10–11 cm'),('Materials','Planned: short-pile plush, high-rebound filling, raised embroidered seam'),('Comes with','Silver metal clasp and clear carry case')]}),
  dict(id='beanie', planned='beanie_knit', live=False, funding=True, ratio='57 / 62', render=True,
       cover='beanie_trio.jpg', card_contain=True, card_bg='#E5E0DC',
       name={'zh':'Tennis Nut 經典針織毛帽','en':'Tennis Nut classic knit beanie'},
@@ -298,7 +298,9 @@ def gs_json(t, L):
     return json.dumps(d, ensure_ascii=False).replace('{', '{{').replace('}', '}}') if False else json.dumps(d, ensure_ascii=False)
 
 def count_el(p, cls):
-    return f'<p class="{cls}" data-count="{p["planned"]}" hidden></p>' if p.get('planned') else ''
+    # goal：登記滿幾件開做（12-13 娃娃 40 隻）。要跟 merch_planned.target 一樣，改一邊要改另一邊。
+    g = f' data-goal="{p["goal"]}"' if p.get('goal') else ''
+    return f'<p class="{cls}" data-count="{p["planned"]}"{g} hidden></p>' if p.get('planned') else ''
 
 def status_label(p, t):
     if p.get('status'):
@@ -362,7 +364,7 @@ def article(L):
     </div>
   </article>
   <script>
-    var ANON = 'sb_publishable_-M3m33CyJIROw7mP2x0Sxg_pPErO_oc', COUNT = '{t["count"]}';
+    var ANON = 'sb_publishable_-M3m33CyJIROw7mP2x0Sxg_pPErO_oc', COUNT = '{t["count"]}', GOAL = '{t["goal"]}';
     var GS = {gs_json(t, L)};
     (function () {{
       function dlg(id) {{ var d = id && document.getElementById(id); return d && d.tagName === 'DIALOG' ? d : null; }}
@@ -398,7 +400,9 @@ def article(L):
         rows.forEach(function (row) {{
           if (!row.people) return;
           document.querySelectorAll('[data-count="' + row.item_id + '"]').forEach(function (el) {{
-            el.textContent = COUNT.replace('{{n}}', row.people); el.hidden = false;
+            var g = el.dataset.goal;
+            el.textContent = g ? GOAL.replace('{{n}}', row.pieces).split('{{g}}').join(g) : COUNT.replace('{{n}}', row.people);
+            el.hidden = false;
           }});
         }});
       }}).catch(function () {{}});
