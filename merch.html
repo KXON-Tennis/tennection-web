@@ -44,6 +44,9 @@
     .status { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px;
               border-radius: 999px; background: #E3F1EF; color: #007C72; }
     .status.live { background: #007C72; color: #fff; }
+    .status.soon { background: #fff; color: #7A817C; border: 1px dashed #B8BDB9; }
+    .card.soon .c-img { opacity: .62; filter: grayscale(.35); }
+    .soon-note { margin: 22px 0 0; padding: 12px 14px; border-radius: 12px; background: #F0F1EE; color: #5F6662; font-size: 14.5px; }
     .price { margin: 18px 0 2px; font-size: 30px; font-weight: 800; color: var(--text, #1d2420); letter-spacing: -0.5px; }
     .price small { font-size: 14px; font-weight: 600; color: var(--text-secondary); margin-left: 4px; }
     .nut-deal { margin: 0; color: #007C72; font-weight: 600; font-size: 15px; }
@@ -195,12 +198,12 @@
           <p class="c-price">NT$249<small>預估</small></p><p class="c-deal">可用堅果折抵</p><p class="c-count" data-count="keychain_pvc" hidden></p>
         </div>
       </a>
-      <a class="card" href="#jacket" data-open="jacket">
+      <a class="card soon" href="#jacket" data-open="jacket">
         <img class="c-img" src="/merch/jacket_white_green_matte.jpg" alt="" loading="lazy" />
         <div class="c-body">
           <h2 class="c-name">Tennis Nut 白綠拼色網球機能外套</h2>
-          <span class="status">募資籌備中</span>
-          <p class="c-price tbd">售價打樣後公布</p><p class="c-count" data-count="jacket_tennis" hidden></p>
+          <span class="status soon">還不能登記</span>
+          <p class="c-price tbd">打樣後公布售價、開放登記</p><p class="c-count" data-count="jacket_tennis" hidden></p>
         </div>
       </a>
       <a class="card" href="#beanie" data-open="beanie">
@@ -390,16 +393,16 @@
       </div>
       <div class="info">
         <h2 class="p-name">Tennis Nut 白綠拼色網球機能外套</h2>
-        <span class="status">募資籌備中</span><p class="p-count" data-count="jacket_tennis" hidden></p>
+        <span class="status soon">還不能登記</span><p class="p-count" data-count="jacket_tennis" hidden></p>
         <p class="p-desc">從球場出發，為每一次練球與移動設計。外套採用白色上身搭配深綠拼接，搭配立領、全開拉鍊與雙側口袋，呈現俐落的網球運動風格，也融入 Tennis Nut 的品牌識別。</p>
         <p class="p-desc">目前規劃以霧面、具彈性的機能布料製作，並開發適合男女穿著的版型。這次募資將支持樣衣開發與後續製作；實際布料、尺寸、售價與生產安排，將在打樣確認後更新。</p>
-        <p class="p-desc">喜歡這個設計嗎？歡迎留下支持，和我們一起把它從構想帶到球場。</p>
         <ul class="specs">
           <li><b>設計</b><span>立領、全開拉鍊、雙側口袋</span></li>
           <li><b>布料</b><span>規劃中：霧面、具彈性的機能布</span></li>
           <li><b>版型</b><span>開發男女版型</span></li>
           <li><b>售價</b><span>打樣確認後公布</span></li>
         </ul>
+        <p class="soon-note">還不能登記：打樣確認後公布售價，才會開放登記。</p>
       </div>
     </div>
     </dialog>

@@ -23,6 +23,9 @@ STYLE = """  <style>
     .status { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px;
               border-radius: 999px; background: #E3F1EF; color: #007C72; }
     .status.live { background: #007C72; color: #fff; }
+    .status.soon { background: #fff; color: #7A817C; border: 1px dashed #B8BDB9; }
+    .card.soon .c-img { opacity: .62; filter: grayscale(.35); }
+    .soon-note { margin: 22px 0 0; padding: 12px 14px; border-radius: 12px; background: #F0F1EE; color: #5F6662; font-size: 14.5px; }
     .price { margin: 18px 0 2px; font-size: 30px; font-weight: 800; color: var(--text, #1d2420); letter-spacing: -0.5px; }
     .price small { font-size: 14px; font-weight: 600; color: var(--text-secondary); margin-left: 4px; }
     .nut-deal { margin: 0; color: #007C72; font-weight: 600; font-size: 15px; }
@@ -217,14 +220,17 @@ PRODUCTS = [
       imgs=[('keychain_pvc_teal.jpg',{'zh':'青綠','en':'Teal'})],
       specs={'zh':[('材質','軟膠（PVC），掛在球袋上不刮球拍'),('大小','約 3.7 × 4 cm'),('開做','登記滿 50 個')],
              'en':[('Material','Soft PVC; hangs on your bag without scratching your racket'),('Size','About 3.7 × 4 cm'),('Made when','50 sign-ups')]}),
- dict(id='jacket', planned='jacket_tennis', live=False, funding=True, no_cta=True, ratio='3 / 2', render=True,
+ dict(id='jacket', planned='jacket_tennis', live=False, no_cta=True,
+      status={'zh':'還不能登記','en':'Not open yet'},
+      soon={'zh':'還不能登記：打樣確認後公布售價，才會開放登記。','en':'Not open for sign-ups yet: the price will be announced after sampling, and sign-ups open then.'},
+      card_note={'zh':'打樣後公布售價、開放登記','en':'Price and sign-ups after sampling'}, ratio='3 / 2', render=True,
       name={'zh':'Tennis Nut 白綠拼色網球機能外套','en':'Tennis Nut white & green tennis jacket'},
       desc={'zh':['從球場出發，為每一次練球與移動設計。外套採用白色上身搭配深綠拼接，搭配立領、全開拉鍊與雙側口袋，呈現俐落的網球運動風格，也融入 Tennis Nut 的品牌識別。',
                   '目前規劃以霧面、具彈性的機能布料製作，並開發適合男女穿著的版型。這次募資將支持樣衣開發與後續製作；實際布料、尺寸、售價與生產安排，將在打樣確認後更新。',
-                  '喜歡這個設計嗎？歡迎留下支持，和我們一起把它從構想帶到球場。'],
+                  ],
             'en':['Made for the court and everything around it. A white upper with a deep green panel, stand collar, full-length zip and two side pockets give it a clean tennis look, with the Tennis Nut mark built in.',
                   'We plan to use a matte, stretchy performance fabric and develop fits for both men and women. Crowdfunding will fund the sample and production; fabric, sizes, price and timing will be updated once the sample is confirmed.',
-                  'Like the design? Show your support and help us take it from idea to court.']},
+                  ]},
       imgs=[('jacket_white_green_matte.jpg',{'zh':'正面與背面','en':'Front and back'})],
       specs={'zh':[('設計','立領、全開拉鍊、雙側口袋'),('布料','規劃中：霧面、具彈性的機能布'),('版型','開發男女版型'),('售價','打樣確認後公布')],
              'en':[('Design','Stand collar, full zip, two side pockets'),('Fabric','Planned: matte, stretchy performance fabric'),('Fit','Men\'s and women\'s fits in development'),('Price','Announced after sampling')]}),
@@ -260,7 +266,7 @@ def product(p, L):
         out.append(f'        <p class="render-note">{t["render"]}</p>')
     out += ['      </div>', '      <div class="info">',
             f'        <h2 class="p-name">{p["name"][L]}</h2>',
-            f'        <span class="status{" live" if p["live"] else ""}">{status_label(p, t)}</span>{count_el(p, "p-count", L)}']
+            f'        <span class="status{" live" if p["live"] else " soon" if p.get("no_cta") else ""}">{status_label(p, t)}</span>{count_el(p, "p-count", L)}']
     if p.get('price'):
         out.append(f'        <p class="price">{p["price"][L]}</p>')
     if p.get('deal'):
@@ -280,7 +286,8 @@ def product(p, L):
     if p.get('buy'):
         out.append(f'        <a class="cta" href="{p["buy"][0]}" target="_blank" rel="noopener">{p["buy"][1][L]}</a>')
     elif p.get('no_cta'):
-        pass  # 還沒開放登記（merch_planned.active=false），App 裡也看不到，不放按鈕（12-13）
+        # 還沒開放登記（merch_planned.active=false），App 裡也看不到：不放按鈕，直接寫還不能登記（12-13）
+        out.append(f'        <p class="soon-note">{p["soon"][L]}</p>')
     elif p['live'] or not p.get('planned'):
         out.append(f'        <a class="cta" href="#app">{t["cta_live"] if p["live"] else t["cta_signup"]}</a>')
     else:
@@ -318,16 +325,16 @@ def card(p, L):
         price = f'<p class="c-price">{p["price"][L]}</p>'
         deal = '' if p['live'] else f'<p class="c-deal">{t["nuts_ok"]}</p>'
     else:
-        price, deal = f'<p class="c-price tbd">{t["tbd"]}</p>', ''
+        price, deal = f'<p class="c-price tbd">{p.get("card_note", {}).get(L) or t["tbd"]}</p>', ''
     pos = f' style="object-position:{p["card_pos"]}"' if p.get('card_pos') else ''
     if p.get('card_bg'):
         pos = f' style="background:{p["card_bg"]};padding:0"'  # 封面圖兩邊留的底色跟圖接起來
     fit = ' contain' if p.get('card_contain') else ''
-    return (f'      <a class="card" href="#{p["id"]}" data-open="{p["id"]}">\n'
+    return (f'      <a class="card{" soon" if p.get("no_cta") else ""}" href="#{p["id"]}" data-open="{p["id"]}">\n'
             f'        <img class="c-img{fit}" src="/merch/{f}" alt="" loading="lazy"{pos} />\n'
             f'        <div class="c-body">\n'
             f'          <h2 class="c-name">{p.get("card_name", p["name"])[L]}</h2>\n'
-            f'          <span class="status{" live" if p["live"] else ""}">{status_label(p, t)}</span>\n'
+            f'          <span class="status{" live" if p["live"] else " soon" if p.get("no_cta") else ""}">{status_label(p, t)}</span>\n'
             f'          {price}{deal}{count_el(p, "c-count", L)}\n'
             f'        </div>\n'
             f'      </a>')
