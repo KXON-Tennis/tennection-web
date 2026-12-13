@@ -111,7 +111,7 @@ T = {
   h1='Tennis Nut 周邊',
   lede='Tennis Nut 的堅果，能在球場打球、回報球場資訊獲得，除了用於專家諮詢。現在這些堅果可以換實體的東西，寄到你家。',
   hero_alt='Tennis Nut 周邊平放在藍色球場上：外套、排汗衫、毛帽、娃娃吊飾、鑰匙圈與貼紙',
-  live='開放兌換', signup='開放登記', funding='募資籌備中', count='已有 {n} 人登記', goal='已登記 {n} 隻・滿 {g} 隻開做', tbd='售價打樣後公布', nuts_ok='可用堅果折抵', close='關閉',
+  live='開放兌換', signup='開放登記', funding='募資籌備中', count='已有 {n} 人登記', tbd='售價打樣後公布', nuts_ok='可用堅果折抵', close='關閉',
   render='設計圖，打樣後會換成實拍。',
   cta_live='到 App 兌換', cta_signup='用 App 登記', cta_guest='沒有 App？用 Email 登記',
   gs_name='名字', gs_email='Email（開放付款時通知你）', gs_region='地區', gs_regions=[('TW','台灣'),('HK','香港'),('OT','其他')],
@@ -135,7 +135,7 @@ T = {
   h1='Tennis Nut merch',
   lede='You earn nuts in Tennis Nut by playing at courts and reporting court info, and they already go toward expert consultations. Now they also get you real things, mailed to you.',
   hero_alt='Tennis Nut merch laid out on a blue court: jacket, tees, beanies, plush charm, keychain and stickers',
-  live='Available now', signup='Open for sign-ups', funding='Crowdfunding in prep', count='{n} signed up so far', goal='{n} of {g} signed up — made at {g}', tbd='Price after sampling', nuts_ok='Nuts can take money off', close='Close',
+  live='Available now', signup='Open for sign-ups', funding='Crowdfunding in prep', count='{n} signed up so far', tbd='Price after sampling', nuts_ok='Nuts can take money off', close='Close',
   render='Design renders. We\'ll swap in photos once samples are made.',
   cta_live='Trade in the app', cta_signup='Sign up in the app', cta_guest='No app? Sign up with email',
   gs_name='Name', gs_email='Email (we\'ll tell you when payment opens)', gs_region='Where you are', gs_regions=[('TW','Taiwan'),('HK','Hong Kong'),('OT','Elsewhere')],
@@ -196,7 +196,8 @@ PRODUCTS = [
       specs={'zh':[('布料','涼感排汗布，短袖'),('版型','男女共版 XS–4L'),('印刷','左胸小 t 標誌；背領一行 YOUR TENNIS LIFE, CONNECTED.'),('預購','第一批登記和付款到 12/18（五），截止後統一生產'),('寄送','台灣配送 80 元')],
              'en':[('Fabric','Cooling dry-fit, short sleeve'),('Fit','Unisex, XS–4L'),('Print','Small t logo on the left chest; YOUR TENNIS LIFE, CONNECTED. across the back collar'),('Pre-order','First batch: sign up and pay by Fri 12/18; made after the deadline'),('Shipping','Delivery in Taiwan NT$80')]},
       sizes=True),
- dict(id='acorn', planned='plush_acorn', live=False, goal=40, card_pos='25% 60%', ratio='3 / 2', render=True,
+ dict(id='acorn', planned='plush_acorn', live=False, card_pos='25% 60%', ratio='3 / 2', render=True,
+      goal={'zh':'已登記 {n} 隻・滿 40 隻開做','en':'{n} of 40 signed up — made at 40'},
       name={'zh':'Tennis Nut 網球橡果娃娃吊飾','en':'Tennis Nut acorn tennis-ball plush charm'},
       price={'zh':'NT$890<small>預估</small>','en':'NT$890<small>est.</small>'},
       deal={'zh':'用 300 顆堅果折 NT$100，實付 NT$790；最多 600 顆折 NT$200，實付 NT$690','en':'300 nuts take NT$100 off (you pay NT$790); up to 600 nuts take NT$200 off (you pay NT$690)'},
@@ -216,7 +217,7 @@ PRODUCTS = [
       imgs=[('keychain_pvc_teal.jpg',{'zh':'青綠','en':'Teal'})],
       specs={'zh':[('材質','軟膠（PVC），掛在球袋上不刮球拍'),('大小','約 3.7 × 4 cm'),('開做','登記滿 50 個')],
              'en':[('Material','Soft PVC; hangs on your bag without scratching your racket'),('Size','About 3.7 × 4 cm'),('Made when','50 sign-ups')]}),
- dict(id='jacket', planned='jacket_tennis', live=False, funding=True, ratio='3 / 2', render=True,
+ dict(id='jacket', planned='jacket_tennis', live=False, funding=True, no_cta=True, ratio='3 / 2', render=True,
       name={'zh':'Tennis Nut 白綠拼色網球機能外套','en':'Tennis Nut white & green tennis jacket'},
       desc={'zh':['從球場出發，為每一次練球與移動設計。外套採用白色上身搭配深綠拼接，搭配立領、全開拉鍊與雙側口袋，呈現俐落的網球運動風格，也融入 Tennis Nut 的品牌識別。',
                   '目前規劃以霧面、具彈性的機能布料製作，並開發適合男女穿著的版型。這次募資將支持樣衣開發與後續製作；實際布料、尺寸、售價與生產安排，將在打樣確認後更新。',
@@ -227,8 +228,9 @@ PRODUCTS = [
       imgs=[('jacket_white_green_matte.jpg',{'zh':'正面與背面','en':'Front and back'})],
       specs={'zh':[('設計','立領、全開拉鍊、雙側口袋'),('布料','規劃中：霧面、具彈性的機能布'),('版型','開發男女版型'),('售價','打樣確認後公布')],
              'en':[('Design','Stand collar, full zip, two side pockets'),('Fabric','Planned: matte, stretchy performance fabric'),('Fit','Men\'s and women\'s fits in development'),('Price','Announced after sampling')]}),
- dict(id='beanie', planned='beanie_knit', live=False, funding=True, ratio='57 / 62', render=True,
+ dict(id='beanie', planned='beanie_knit', live=False, ratio='57 / 62', render=True,
       cover='beanie_trio.jpg', card_contain=True, card_bg='#E5E0DC',
+      goal={'zh':'已登記 {n} 頂・每色滿 10 頂開做','en':'{n} signed up — each colour is made at 10'},
       name={'zh':'Tennis Nut 經典針織毛帽','en':'Tennis Nut classic knit beanie'},
       price={'zh':'NT$590<small>預估</small>','en':'NT$590<small>est.</small>'},
       deal={'zh':'用 300 顆堅果折 NT$100，實付 NT$490','en':'300 nuts take NT$100 off: you pay NT$490'},
@@ -239,8 +241,8 @@ PRODUCTS = [
                   'The first run is planned in cream, black and dark green, all unisex adult sizes. The fit is aimed at everyday comfort; materials, circumference and depth will be updated once the sample is confirmed.',
                   'Wear Tennis Nut and bring tennis into what you wear every day.']},
       imgs=[('beanie_cream.jpg',{'zh':'乳白','en':'Cream'}),('beanie_black.jpg',{'zh':'黑','en':'Black'}),('beanie_dark_green.jpg',{'zh':'墨綠','en':'Dark green'})],
-      specs={'zh':[('設計','羅紋針織、反摺帽沿、正面刺繡 t 標誌'),('顏色','乳白、黑、墨綠'),('尺寸','成人中性款；帽圍、帽深打樣後公布')],
-             'en':[('Design','Ribbed knit, fold-over cuff, embroidered t mark on the front'),('Colours','Cream, black, dark green'),('Size','Unisex adult; circumference and depth after sampling')]}),
+      specs={'zh':[('設計','羅紋針織、反摺帽沿、正面刺繡 t 標誌'),('顏色','乳白、黑、墨綠'),('尺寸','成人中性款；帽圍、帽深打樣後公布'),('開做','每個顏色登記滿 10 頂')],
+             'en':[('Design','Ribbed knit, fold-over cuff, embroidered t mark on the front'),('Colours','Cream, black, dark green'),('Size','Unisex adult; circumference and depth after sampling'),('Made when','10 sign-ups per colour')]}),
 ]
 
 def product(p, L):
@@ -258,7 +260,7 @@ def product(p, L):
         out.append(f'        <p class="render-note">{t["render"]}</p>')
     out += ['      </div>', '      <div class="info">',
             f'        <h2 class="p-name">{p["name"][L]}</h2>',
-            f'        <span class="status{" live" if p["live"] else ""}">{status_label(p, t)}</span>{count_el(p, "p-count")}']
+            f'        <span class="status{" live" if p["live"] else ""}">{status_label(p, t)}</span>{count_el(p, "p-count", L)}']
     if p.get('price'):
         out.append(f'        <p class="price">{p["price"][L]}</p>')
     if p.get('deal'):
@@ -277,6 +279,8 @@ def product(p, L):
         out.append('        </table></details>')
     if p.get('buy'):
         out.append(f'        <a class="cta" href="{p["buy"][0]}" target="_blank" rel="noopener">{p["buy"][1][L]}</a>')
+    elif p.get('no_cta'):
+        pass  # 還沒開放登記（merch_planned.active=false），App 裡也看不到，不放按鈕（12-13）
     elif p['live'] or not p.get('planned'):
         out.append(f'        <a class="cta" href="#app">{t["cta_live"] if p["live"] else t["cta_signup"]}</a>')
     else:
@@ -297,9 +301,9 @@ def gs_json(t, L):
     d['lang'] = 'zh' if L == 'zh' else 'en'
     return json.dumps(d, ensure_ascii=False).replace('{', '{{').replace('}', '}}') if False else json.dumps(d, ensure_ascii=False)
 
-def count_el(p, cls):
-    # goal：登記滿幾件開做（12-13 娃娃 40 隻）。要跟 merch_planned.target 一樣，改一邊要改另一邊。
-    g = f' data-goal="{p["goal"]}"' if p.get('goal') else ''
+def count_el(p, cls, L):
+    # goal：開做門檻的進度文字（{n}＝登記件數）。數字要跟 merch_planned.target 一樣，改一邊要改另一邊。
+    g = f' data-goal="{p["goal"]["zh" if L == "zh" else "en"]}"' if p.get('goal') else ''
     return f'<p class="{cls}" data-count="{p["planned"]}"{g} hidden></p>' if p.get('planned') else ''
 
 def status_label(p, t):
@@ -324,7 +328,7 @@ def card(p, L):
             f'        <div class="c-body">\n'
             f'          <h2 class="c-name">{p.get("card_name", p["name"])[L]}</h2>\n'
             f'          <span class="status{" live" if p["live"] else ""}">{status_label(p, t)}</span>\n'
-            f'          {price}{deal}{count_el(p, "c-count")}\n'
+            f'          {price}{deal}{count_el(p, "c-count", L)}\n'
             f'        </div>\n'
             f'      </a>')
 
@@ -364,7 +368,7 @@ def article(L):
     </div>
   </article>
   <script>
-    var ANON = 'sb_publishable_-M3m33CyJIROw7mP2x0Sxg_pPErO_oc', COUNT = '{t["count"]}', GOAL = '{t["goal"]}';
+    var ANON = 'sb_publishable_-M3m33CyJIROw7mP2x0Sxg_pPErO_oc', COUNT = '{t["count"]}';
     var GS = {gs_json(t, L)};
     (function () {{
       function dlg(id) {{ var d = id && document.getElementById(id); return d && d.tagName === 'DIALOG' ? d : null; }}
@@ -401,7 +405,7 @@ def article(L):
           if (!row.people) return;
           document.querySelectorAll('[data-count="' + row.item_id + '"]').forEach(function (el) {{
             var g = el.dataset.goal;
-            el.textContent = g ? GOAL.replace('{{n}}', row.pieces).split('{{g}}').join(g) : COUNT.replace('{{n}}', row.people);
+            el.textContent = g ? g.replace('{{n}}', row.pieces) : COUNT.replace('{{n}}', row.people);
             el.hidden = false;
           }});
         }});
