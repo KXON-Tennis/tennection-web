@@ -54,6 +54,10 @@
   ],
   "rewrites": [
     {
+      "source": "/invite/og.jpg",
+      "destination": "/api/hit-invite-og"
+    },
+    {
       "source": "/invite",
       "destination": "/api/hit-invite"
     },

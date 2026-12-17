@@ -7,5 +7,9 @@
     "updates": "node build-updates.mjs",
     "courts": "node tools/build-courts-snapshot.mjs",
     "ship": "node build-updates.mjs && node tools/build-courts-snapshot.mjs && npx vercel deploy --prod --yes --scope kaysons-projects-cdc6b637"
+  },
+  "dependencies": {
+    "@vercel/og": "1.2.0",
+    "sharp": "0.35.6"
   }
 }
