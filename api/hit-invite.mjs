@@ -6,9 +6,9 @@
 //
 // 在伺服器端組 HTML：LINE 的預覽只讀回應本身，不跑 JavaScript。
 
-import { APP_STORE_ID, COND, HIT_FORMATS, SITE, SURFACES, condEntries, escapeHtml as h, statusFresh }
+import { APP_STORE_ID, COND, SITE, SURFACES, condEntries, escapeHtml as h, statusFresh }
   from "./_lib/courts.mjs";
-import { HIT_LANG, ZONES, hitCourt, loadHit, nutPlayers, when } from "./_lib/hit-invite.mjs";
+import { HIT_LANG, ZONES, hitCourt, loadHit, nutPlayers, playType, when } from "./_lib/hit-invite.mjs";
 
 // 來源名稱跟球場頁分開，App Store Connect 與 Play Console 才看得出是約球帶來的。
 const APP_STORE = `https://apps.apple.com/app/apple-store/id${APP_STORE_ID}?pt=128739192&ct=hit-invite&mt=8`;
@@ -26,7 +26,6 @@ const T = {
     join: "已經有 App，我要去", limits: { female: "限女生", male: "限男生" },
     now: "現在的場況", conds: {},
     beginners: "歡迎第一次打的人",
-    formats: HIT_FORMATS,
     balls: { yellow: "一般黃球", green: "綠球", orange: "橘球", red: "紅球" },
     surfaces: SURFACES,
     courts: (n) => `${n} 面球場`, lights: "夜間照明", indoor: "室內",
@@ -46,8 +45,6 @@ const T = {
     join: "I have the app, I'm in", limits: { female: "Women only", male: "Men only" },
     now: "Right now", conds: { playable: "Playable", occupied: "Full", wet: "Wet", damaged: "Damaged", closed: "Closed" },
     beginners: "First-timers welcome",
-    formats: { rally: "Long rallies", crosscourt: "Crosscourt", serve_return: "Serve and return",
-      points: "Play points", free: "Just hit" },
     balls: { yellow: "Regular yellow", green: "Green dot", orange: "Orange dot", red: "Red dot" },
     surfaces: { hard: "Hard", clay: "Clay", grass: "Grass", artificial_grass: "Artificial grass",
       omni: "Omni", concrete: "Concrete", pu: "PU", carpet: "Carpet" },
@@ -171,12 +168,13 @@ export default async function handler(req, res) {
   // 「自訂」本身沒有意義，主揪寫的內容在備註裡。
   const note = String(hit.note || "").trim();
   const format = t.formats[hit.format] || note;
+  const play = [playType(hit, t), format].filter(Boolean).join(" · ");
   const going = [t.going(hit.participant_count || 0, hit.capacity), t.limits[hit.gender_limit]].filter(Boolean).join(" · ");
   const title = zone ? `${at} · ${hit.court_name}` : hit.court_name;
-  const desc = [t.from(hit.host_name), going, format, t.dur(hit.duration_min)].filter(Boolean).join(" · ");
+  const desc = [t.from(hit.host_name), play, going, t.dur(hit.duration_min)].filter(Boolean).join(" · ");
   const spec = [hit.court_city, t.surfaces[court.surface_code], court.court_count && t.courts(court.court_count),
     court.light && t.lights, court.is_indoor && t.indoor].filter(Boolean).join(" · ");
-  const facts = [[t.play, format], [t.ball, t.balls[hit.ball]]].filter(([, v]) => v);
+  const facts = [[t.play, play], [t.ball, t.balls[hit.ball]]].filter(([, v]) => v);
 
   res.statusCode = 200;
   res.end(shell({

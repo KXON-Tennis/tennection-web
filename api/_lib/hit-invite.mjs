@@ -1,6 +1,6 @@
 // 約球邀請頁（hit-invite）與它的預覽圖（hit-invite-og）共用：讀那一場、時區、人數與球友數的寫法。
 
-import { SUPABASE_URL, ANON, rest, rpcOr } from "./courts.mjs";
+import { SUPABASE_URL, ANON, HIT_FORMATS, rest, rpcOr } from "./courts.mjs";
 
 // 時間用球場當地的時區。只列全國同一個時區的；其他國家由瀏覽器換成看的人的時區。
 export const ZONES = { TW: "Asia/Taipei", HK: "Asia/Hong_Kong", MO: "Asia/Macau", SG: "Asia/Singapore",
@@ -12,17 +12,26 @@ export const HIT_LANG = {
     going: (n, cap) => (cap ? (n >= cap ? `${n}/${cap} 人，已額滿` : `${n}/${cap} 人，還缺 ${cap - n} 人`) : `${n} 人要去`),
     // 預覽圖用的短版：字要大，只講最能讓人回覆的那一句。
     need: (n, cap) => (cap ? (n >= cap ? "已額滿" : `還缺 ${cap - n} 人`) : `${n} 人要去`),
-    players: (n) => `${n} 位 Nut 球友打過`,
+    // 收到的人多半沒聽過 Nut，寫成一看就懂的話（Kayson 12-17）。
+    players: (n) => `${n} 位球友在這裡打過球`,
+    types: { 2: "單打", 4: "雙打" }, formats: HIT_FORMATS,
   },
   en: {
     locale: "en",
     going: (n, cap) => (cap ? (n >= cap ? `${n}/${cap}, full` : `${n}/${cap} going, ${cap - n} more needed`) : `${n} going`),
     need: (n, cap) => (cap ? (n >= cap ? "Full" : `${cap - n} more needed`) : `${n} going`),
-    players: (n) => `Played by ${n} Nut players`,
+    players: (n) => `${n} players have played here`,
+    types: { 2: "Singles", 4: "Doubles" },
+    formats: { rally: "Long rallies", crosscourt: "Crosscourt", serve_return: "Serve and return",
+      points: "Play points", free: "Just hit" },
   },
 };
 
-/** 滿這個數才寫「N 位 Nut 球友打過」：1、2 位寫出來反而像沒人去。 */
+/** 單打還是雙打。App 的人數上限就是從這個選擇來的（create_hit_sheet `_capacity`：只選單打＝2、
+ *  只選雙打＝4），兩種都選或都沒選就沒有上限，這裡也不寫。 */
+export const playType = (hit, t) => t.types[hit.capacity] || "";
+
+/** 滿這個數才寫「N 位球友在這裡打過球」：1、2 位寫出來反而像沒人去。 */
 const MIN_PLAYERS = 3;
 
 export function when(iso, locale, timeZone) {

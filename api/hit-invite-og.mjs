@@ -1,5 +1,6 @@
-// /invite/og.jpg?t=<token> —— 約球邀請傳到 LINE 時的預覽圖：球場空拍上面疊時間、球場、還缺幾人、
-// 幾位 Nut 球友打過（Kayson 12-17）。在聊天室裡只有手掌寬，所以就三行，不再加。
+// /invite/og.jpg?t=<token> —— 約球邀請傳到 LINE 時的預覽圖：球場空拍上面疊時間、球場、單打或雙打、
+// 還缺幾人（Kayson 12-17）。在聊天室裡只有手掌寬，所以就三行。幾位球友打過放右上角，跟人數分開，
+// 免得「還缺 2 人 · 3 位球友」被看成已經有 3 個人要來。
 //
 // LINE 會留著傳出去那一刻的圖，之後有人報名圖不會變；點進去的頁面才是即時的。
 // 任何一步失敗都退回球場空拍（/courts/<id>/og.jpg），不讓預覽變成空白。
@@ -7,7 +8,7 @@
 import { ImageResponse } from "@vercel/og";
 import sharp from "sharp";
 import { MAPBOX_TOKEN, SITE } from "./_lib/courts.mjs";
-import { HIT_LANG, ZONES, hitCourt, loadHit, nutPlayers, when } from "./_lib/hit-invite.mjs";
+import { HIT_LANG, ZONES, hitCourt, loadHit, nutPlayers, playType, when } from "./_lib/hit-invite.mjs";
 
 // 漸層蓋住了空拍圖自己的 Mapbox 標誌，出處另外寫上。
 const CREDIT = "© Mapbox © Maxar";
@@ -49,8 +50,9 @@ export default async function handler(req, res) {
     const zone = ZONES[court.country];
     // 不知道當地時區就不寫時間，寧可少一行也不要寫錯。
     const at = zone ? when(hit.starts_at, t.locale, zone) : "";
-    const foot = [t.need(hit.participant_count || 0, hit.capacity), players && t.players(players)]
+    const foot = [playType(hit, t) || t.formats[hit.format], t.need(hit.participant_count || 0, hit.capacity)]
       .filter(Boolean).join(" · ");
+    const been = players ? t.players(players) : "";
     const at6 = (n) => (+n).toFixed(5);
     const [bg, logo, data] = await Promise.all([
       // 圖釘往上移：下半張是字。
@@ -58,7 +60,7 @@ export default async function handler(req, res) {
         `${at6(hit.court_lng)},${at6(hit.court_lat - 0.0003)},18,0/1200x630?access_token=${MAPBOX_TOKEN}`,
         { Referer: `${SITE}/invite` }),
       dataUri(`${SITE}/wordmark-glow.png`),
-      font(at + hit.court_name + foot + CREDIT + "…"),
+      font(at + hit.court_name + foot + been + CREDIT + "…"),
     ]);
 
     const image = new ImageResponse(
@@ -67,13 +69,15 @@ export default async function handler(req, res) {
         el("div", { position: "absolute", top: 0, left: 0, width: 1200, height: 630, display: "flex",
           backgroundImage: "linear-gradient(180deg, rgba(0,40,37,0.15) 0%, rgba(0,40,37,0.35) 35%, rgba(0,40,37,0.94) 72%)" }),
         el("img", { position: "absolute", top: 36, left: 48 }, undefined, { src: logo, width: 244, height: 72 }),
+        been && el("div", { position: "absolute", top: 44, right: 48, display: "flex", padding: "10px 24px", borderRadius: 999,
+          background: "rgba(0,40,37,0.82)", color: "#fff", fontSize: 32, lineHeight: 1.3 }, been),
         el("div", { position: "absolute", left: 56, right: 56, bottom: 44, display: "flex", flexDirection: "column", color: "#fff" }, [
           at && el("div", { display: "flex", fontSize: 92, lineHeight: 1.2 }, at),
           el("div", { display: "block", fontSize: 58, lineHeight: 1.35, lineClamp: 1 }, hit.court_name),
-          el("div", { display: "flex", fontSize: 46, lineHeight: 1.4, marginTop: 8, color: "#DDF247" }, foot),
+          el("div", { display: "flex", fontSize: 54, lineHeight: 1.35, marginTop: 8, color: "#DDF247" }, foot),
         ].filter(Boolean)),
         el("div", { position: "absolute", right: 20, bottom: 12, display: "flex", fontSize: 16, color: "rgba(255,255,255,0.6)" }, CREDIT),
-      ]),
+      ].filter(Boolean)),
       { width: 1200, height: 630, fonts: [{ name: "N", data, weight: 700 }] },
     );
     // PNG 有 1.6 MB，有些聊天軟體會放棄抓；轉成 JPG 大約十分之一。
