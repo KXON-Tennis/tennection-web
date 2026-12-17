@@ -13,6 +13,10 @@ import { APP_STORE_ID, HIT_FORMATS, SITE, SURFACES, SUPABASE_URL, ANON, escapeHt
 const APP_STORE = `https://apps.apple.com/app/apple-store/id${APP_STORE_ID}?pt=128739192&ct=hit-invite&mt=8`;
 const PLAY_STORE = "https://play.google.com/store/apps/details?id=com.tns.passport&utm_source=hit-invite";
 
+// App 從哪一版起接得住 tnsdiaryapp://hit?t=：3110 之後的下一版。那一版兩個商店都上架後改成
+// true——舊版 Android 點了完全沒反應，比沒有按鈕更糟。
+const APP_JOIN = false;
+
 // 時間用球場當地的時區。只列全國同一個時區的；其他國家由瀏覽器換成看的人的時區。
 const ZONES = { TW: "Asia/Taipei", HK: "Asia/Hong_Kong", MO: "Asia/Macau", SG: "Asia/Singapore",
   JP: "Asia/Tokyo", KR: "Asia/Seoul", TH: "Asia/Bangkok", MY: "Asia/Kuala_Lumpur" };
@@ -22,7 +26,8 @@ const T = {
     locale: "zh-Hant",
     from: (n) => (n ? `${n} 約你打球` : "有人約你打球"),
     dur: (m) => (m % 60 === 0 ? `打 ${m / 60} 小時` : `打 ${m} 分鐘`),
-    going: (n) => `${n} 人要去`,
+    going: (n, cap) => (cap ? (n >= cap ? `${n}/${cap} 人，已額滿` : `${n}/${cap} 人，還缺 ${cap - n} 人`) : `${n} 人要去`),
+    join: "已經有 App，我要去", limits: { female: "限女生", male: "限男生" },
     beginners: "歡迎第一次打的人",
     formats: HIT_FORMATS,
     balls: { yellow: "一般黃球", green: "綠球", orange: "橘球", red: "紅球" },
@@ -41,7 +46,8 @@ const T = {
     locale: "en",
     from: (n) => (n ? `${n} invited you to play tennis` : "You're invited to play tennis"),
     dur: (m) => (m % 60 === 0 ? `${m / 60} hour${m === 60 ? "" : "s"}` : `${m} minutes`),
-    going: (n) => `${n} going`,
+    going: (n, cap) => (cap ? (n >= cap ? `${n}/${cap}, full` : `${n}/${cap} going, ${cap - n} more needed`) : `${n} going`),
+    join: "I have the app, I'm in", limits: { female: "Women only", male: "Men only" },
     beginners: "First-timers welcome",
     formats: { rally: "Long rallies", crosscourt: "Crosscourt", serve_return: "Serve and return",
       points: "Play points", free: "Just hit" },
@@ -177,8 +183,10 @@ export default async function handler(req, res) {
 
   const zone = ZONES[court.country];
   const at = when(hit.starts_at, t.locale, zone || "UTC");
-  const format = t.formats[hit.format];
-  const going = t.going(hit.participant_count || 0);
+  // 「自訂」本身沒有意義，主揪寫的內容在備註裡。
+  const note = String(hit.note || "").trim();
+  const format = t.formats[hit.format] || note;
+  const going = [t.going(hit.participant_count || 0, hit.capacity), t.limits[hit.gender_limit]].filter(Boolean).join(" · ");
   const title = zone ? `${at} · ${hit.court_name}` : hit.court_name;
   const desc = [t.from(hit.host_name), format, t.dur(hit.duration_min), going].filter(Boolean).join(" · ");
   const spec = [hit.court_city, t.surfaces[court.surface_code], court.court_count && t.courts(court.court_count),
@@ -193,6 +201,7 @@ export default async function handler(req, res) {
       <h1>${zone ? h(at) : `<time data-local datetime="${h(hit.starts_at)}">${h(at)} UTC</time>`}</h1>
       <p class="sub">${h([t.dur(hit.duration_min), going].join(" · "))}</p>
       <dl>${facts.map(([k, v]) => `<dt>${h(k)}</dt><dd>${h(v)}</dd>`).join("")}</dl>
+      ${note && note !== format ? `<p class="sub" style="margin-top:12px">${h(note)}</p>` : ""}
       ${hit.beginners_welcome ? `<p class="sub" style="margin-top:12px">🌱 ${h(t.beginners)}</p>` : ""}
     </section>
     <section>
@@ -205,6 +214,7 @@ export default async function handler(req, res) {
     </section>
     <section>
       <p class="reply">${h(t.reply(hit.host_name))}</p>
+      ${APP_JOIN ? `<div class="links" style="margin:0 0 14px"><a href="tnsdiaryapp://hit?t=${token}">${h(t.join)}</a></div>` : ""}
       <p class="app">${h(t.app)}</p>
       <div class="badges">
         <a href="${h(APP_STORE)}" target="_blank" rel="noopener"><img src="${t.iosBadge}" alt="${h(t.ios)}" height="46" /></a>
