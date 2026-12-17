@@ -3,6 +3,12 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/hit",
+      "has": [{ "type": "query", "key": "t" }],
+      "destination": "/invite",
+      "permanent": false
+    },
+    {
       "source": "/(.*)",
       "has": [
         {
@@ -47,6 +53,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/invite",
+      "destination": "/api/hit-invite"
+    },
     {
       "source": "/travel/:dest",
       "destination": "/travel"
