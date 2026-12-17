@@ -55,7 +55,7 @@ export default async function handler(req, res) {
     const [bg, logo, data] = await Promise.all([
       // 圖釘往上移：下半張是字。
       dataUri("https://api.mapbox.com/styles/v1/mapbox/satellite-v9/static/" +
-        `${at6(hit.court_lng)},${at6(hit.court_lat - 0.0006)},17,0/1200x630?access_token=${MAPBOX_TOKEN}`,
+        `${at6(hit.court_lng)},${at6(hit.court_lat - 0.0003)},18,0/1200x630?access_token=${MAPBOX_TOKEN}`,
         { Referer: `${SITE}/invite` }),
       dataUri(`${SITE}/wordmark-glow.png`),
       font(at + hit.court_name + foot + CREDIT + "…"),

@@ -190,7 +190,7 @@ export default async function handler(req, res) {
       ${hit.beginners_welcome ? `<p class="sub" style="margin-top:12px">🌱 ${h(t.beginners)}</p>` : ""}
     </section>
     <section class="court">
-      <a class="sat" href="/courts/${hit.court_id}" aria-label="${h(t.court)}"><img src="/courts/${hit.court_id}/og.jpg" alt="" width="1200" height="630" /></a>
+      <a class="sat" href="/courts/${hit.court_id}" aria-label="${h(t.court)}"><img src="/courts/${hit.court_id}/og.jpg?close=1" alt="" width="1200" height="630" /></a>
       <h2>${h(hit.court_name)}</h2>
       <p class="sub">${h(spec)}</p>
       ${players ? `<p class="players">${h(t.players(players))}</p>` : ""}

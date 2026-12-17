@@ -22,8 +22,11 @@ export default async function handler(req, res) {
   if (!c || c.lat == null || c.lng == null) return fallback();
 
   const ll = `${(+c.lng).toFixed(5)},${(+c.lat).toFixed(5)}`;
-  const url = `https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/static/` +
-    `pin-l+007c72(${ll})/${ll},17,0/1200x630?access_token=${MAPBOX_TOKEN}`;
+  // ?close=1：約球邀請頁用的近一倍、沒有圖釘和路名的版本（Kayson 12-17：原本拉太遠）。
+  const view = req.query.close === "1"
+    ? `satellite-v9/static/${ll},18,0`
+    : `satellite-streets-v12/static/pin-l+007c72(${ll})/${ll},17,0`;
+  const url = `https://api.mapbox.com/styles/v1/mapbox/${view}/1200x630?access_token=${MAPBOX_TOKEN}`;
   const r = await fetch(url, { headers: { Referer: `${SITE}/courts/${id}` } }).catch(() => null);
   if (!r || !r.ok) return fallback();
 
