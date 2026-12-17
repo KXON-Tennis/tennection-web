@@ -101,6 +101,9 @@ function shell({ t, lang, token, title, desc, image, body }) {
     .inv dt { color: var(--text-tertiary); }
     .inv dd { margin: 0; color: var(--text-primary); }
     .inv h2 { font-size: 18px; margin: 0 0 4px; }
+    .inv .court { overflow: hidden; }
+    .inv .sat { display: block; margin: -18px -18px 14px; aspect-ratio: 2 / 1; background: var(--tint); }
+    .inv .sat img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .inv .players { margin: 6px 0 0; color: var(--accent-d); font-weight: 600; }
     .inv .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .inv .links a { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
@@ -186,7 +189,8 @@ export default async function handler(req, res) {
       ${note && note !== format ? `<p class="sub" style="margin-top:12px">${h(note)}</p>` : ""}
       ${hit.beginners_welcome ? `<p class="sub" style="margin-top:12px">🌱 ${h(t.beginners)}</p>` : ""}
     </section>
-    <section>
+    <section class="court">
+      <a class="sat" href="/courts/${hit.court_id}" aria-label="${h(t.court)}"><img src="/courts/${hit.court_id}/og.jpg" alt="" width="1200" height="630" /></a>
       <h2>${h(hit.court_name)}</h2>
       <p class="sub">${h(spec)}</p>
       ${players ? `<p class="players">${h(t.players(players))}</p>` : ""}
